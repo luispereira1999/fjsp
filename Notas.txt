@@ -1,0 +1,22 @@
+- fazer verificação da conta do LinkedIn nas definiºçoes
+- fjsp - é preciso limpar os dados de work plan?
+- fjsp - capa - fábrica/exemplo de plano
+- fjsp - print - aplicação/excel/plano
+
+
+
+Proposta de escalonamento
+Carregar dados - workplan
+Guardar dados - workplan
+
+
+
+insertExecution_AtTable ou insertExecution_AtStart_AtTable
+ver todos os // FALTA WORK PLANS ?
+terminar função de clean_attable
+
+
+
+Imagina que és um gestor de uma fábrica e queres organizar os teus colaboradores para a produção de um produto.
+Onde existem vários trabalhos desse produto e tens várias máquinas ao teu dispor. Cada trabalho tem várias operações seguindo uma ordem e algumas operações podem ser feitas em várias máquinas.
+Parece difícil encontrar a melhor maneira de otimizar o tempo total de produção. Esta aplicação tem a solução!
