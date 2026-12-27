@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funções relativas às operações.
+ï»¿/**
+ * @brief	Ficheiro com todas as funÃ§Ãµes relativas Ã s operaÃ§Ãµes.
  * @file	operations.c
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 
@@ -13,16 +13,16 @@
 
 
 /**
- * @brief	Criar nova operação
- * @param	operationID		Identificador da operação
+ * @brief	Criar nova operaÃ§Ã£o
+ * @param	operationID		Identificador da operaÃ§Ã£o
  * @param	jobID			Identificador do trabalho
- * @param	position		Ordem da operação a ser executada
- * @param	name			Nome da operação
- * @return	Nova operação
+ * @param	position		Ordem da operaÃ§Ã£o a ser executada
+ * @param	name			Nome da operaÃ§Ã£o
+ * @return	Nova operaÃ§Ã£o
 */
 Operation* newOperation(Operation* head, int jobID, int position, const char* name)
 {
-	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoção
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoÃ§Ã£o
 	int nextId = 1;
 	while (searchOperation(head, nextId))
 	{
@@ -30,7 +30,7 @@ Operation* newOperation(Operation* head, int jobID, int position, const char* na
 	}
 
 	Operation* new = (Operation*)malloc(sizeof(Operation));
-	if (new == NULL) // se não houver memória para alocar
+	if (new == NULL) // se nÃ£o houver memÃ³ria para alocar
 	{
 		return NULL;
 	}
@@ -40,21 +40,21 @@ Operation* newOperation(Operation* head, int jobID, int position, const char* na
 	new->position = position;
 	strncpy(new->name, name, NAME_SIZE - 1);
 	new->name[NAME_SIZE - 1] = '\0'; // assegura que o nome termina com '\0'
-	new->next = NULL; // o próximo elemento é associado na função insert
+	new->next = NULL; // o prÃ³ximo elemento Ã© associado na funÃ§Ã£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir nova operação no início da lista de operações
- * @param	head	Lista de operações
- * @param	new		Nova operação
- * @return	A lista de operações atualizada
+ * @brief	Inserir nova operaÃ§Ã£o no inÃ­cio da lista de operaÃ§Ãµes
+ * @param	head	Lista de operaÃ§Ãµes
+ * @param	new		Nova operaÃ§Ã£o
+ * @return	A lista de operaÃ§Ãµes atualizada
 */
 Operation* insertOperation_AtStart(Operation* head, Operation* new)
 {
-	if (searchOperation(head, new->operationID)) // não permitir inserir uma nova com o mesmo ID
+	if (searchOperation(head, new->operationID)) // nÃ£o permitir inserir uma nova com o mesmo ID
 	{
 		return head;
 	}
@@ -74,11 +74,11 @@ Operation* insertOperation_AtStart(Operation* head, Operation* new)
 
 
 /**
- * @brief	Atualizar o nome de uma operação existente
- * @param	head			Apontador para a lista de operações
- * @param	operationID		Identificador da operação a ser atualizada
- * @param	newName			Novo nome para a operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Atualizar o nome de uma operaÃ§Ã£o existente
+ * @param	head			Apontador para a lista de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o a ser atualizada
+ * @param	newName			Novo nome para a operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool updateOperation_Name(Operation* head[], int operationID, const char* newName)
 {
@@ -87,7 +87,7 @@ bool updateOperation_Name(Operation* head[], int operationID, const char* newNam
 		return false;
 	}
 
-	if (!searchOperation(*head, operationID)) // se a operação não existir
+	if (!searchOperation(*head, operationID)) // se a operaÃ§Ã£o nÃ£o existir
 	{
 		return false;
 	}
@@ -110,11 +110,11 @@ bool updateOperation_Name(Operation* head[], int operationID, const char* newNam
 
 
 /**
- * @brief	Atualizar a posição de uma operação X pela posição de uma operação Y e, vice-versa
- * @param	head			Apontador para a lista de operações
- * @param	xOperationID	Identificador de uma operação qualquer X
- * @param	yOperationID	Identificador de uma operação qualquer Y
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Atualizar a posiÃ§Ã£o de uma operaÃ§Ã£o X pela posiÃ§Ã£o de uma operaÃ§Ã£o Y e, vice-versa
+ * @param	head			Apontador para a lista de operaÃ§Ãµes
+ * @param	xOperationID	Identificador de uma operaÃ§Ã£o qualquer X
+ * @param	yOperationID	Identificador de uma operaÃ§Ã£o qualquer Y
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool updateOperation_Position(Operation* head[], int jobID, int xOperationID, int yOperationID)
 {
@@ -134,7 +134,7 @@ bool updateOperation_Position(Operation* head[], int jobID, int xOperationID, in
 	xOperation = getOperation_ByJob(*head, xOperationID, jobID);
 	yOperation = getOperation_ByJob(*head, yOperationID, jobID);
 
-	if (xOperation == NULL || yOperation == NULL) // se as operações não foram encontradas
+	if (xOperation == NULL || yOperation == NULL) // se as operaÃ§Ãµes nÃ£o foram encontradas
 	{
 		return false;
 	}
@@ -145,11 +145,11 @@ bool updateOperation_Position(Operation* head[], int jobID, int xOperationID, in
 
 	while (current != NULL)
 	{
-		if (current->operationID == xOperation->operationID) // trocar a posição da operação X pela posição da operação Y
+		if (current->operationID == xOperation->operationID) // trocar a posiÃ§Ã£o da operaÃ§Ã£o X pela posiÃ§Ã£o da operaÃ§Ã£o Y
 		{
 			current->position = yTempPosition;
 		}
-		if (current->operationID == yOperation->operationID) // trocar a posição da operação Y pela posição da operação X
+		if (current->operationID == yOperation->operationID) // trocar a posiÃ§Ã£o da operaÃ§Ã£o Y pela posiÃ§Ã£o da operaÃ§Ã£o X
 		{
 			current->position = xTempPosition;
 		}
@@ -162,10 +162,10 @@ bool updateOperation_Position(Operation* head[], int jobID, int xOperationID, in
 
 
 /**
- * @brief	Remover uma operação da lista de operações
- * @param	head			Apontador para a lista de operações
- * @param	operationID		Identificador da operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Remover uma operaÃ§Ã£o da lista de operaÃ§Ãµes
+ * @param	head			Apontador para a lista de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool deleteOperation(Operation* head[], int operationID)
 {
@@ -177,7 +177,7 @@ bool deleteOperation(Operation* head[], int operationID)
 	Operation* current = *head;
 	Operation* previous = NULL;
 
-	if (current != NULL && current->operationID == operationID) // se o elemento que será apagado é o primeiro da lista
+	if (current != NULL && current->operationID == operationID) // se o elemento que serÃ¡ apagado Ã© o primeiro da lista
 	{
 		*head = current->next;
 		free(current);
@@ -190,7 +190,7 @@ bool deleteOperation(Operation* head[], int operationID)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento não foi encontrado
+	if (current == NULL) // se o elemento nÃ£o foi encontrado
 	{
 		return false;
 	}
@@ -203,10 +203,10 @@ bool deleteOperation(Operation* head[], int operationID)
 
 
 /**
- * @brief	Remover operação pelo identificador do trabalho
- * @param	head			Apontador para a lista de operações
+ * @brief	Remover operaÃ§Ã£o pelo identificador do trabalho
+ * @param	head			Apontador para a lista de operaÃ§Ãµes
  * @param	jobID			Identificador do trabalho
- * @return	Inteiro com o identificador da operação removida
+ * @return	Inteiro com o identificador da operaÃ§Ã£o removida
 */
 int deleteOperation_ByJob(Operation* head[], int jobID)
 {
@@ -219,7 +219,7 @@ int deleteOperation_ByJob(Operation* head[], int jobID)
 	Operation* previous = NULL;
 	int operationDeleted = 0;
 
-	if (current != NULL && current->jobID == jobID) // se o elemento que será apagado é o primeiro da lista
+	if (current != NULL && current->jobID == jobID) // se o elemento que serÃ¡ apagado Ã© o primeiro da lista
 	{
 		operationDeleted = current->operationID;
 		*head = current->next;
@@ -234,7 +234,7 @@ int deleteOperation_ByJob(Operation* head[], int jobID)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento não foi encontrado
+	if (current == NULL) // se o elemento nÃ£o foi encontrado
 	{
 		return -1;
 	}
@@ -248,56 +248,56 @@ int deleteOperation_ByJob(Operation* head[], int jobID)
 
 
 /**
- * @brief	Ler lista de operações a partir do código
- * @return	A lista de operações
+ * @brief	Ler lista de operaÃ§Ãµes a partir do cÃ³digo
+ * @return	A lista de operaÃ§Ãµes
 */
 Operation* readOperations_Example()
 {
 	Operation* operations = NULL;
 	Operation* operation = NULL;
 
-	// operações para o trabalho 1
-	operation = newOperation(operations, 1, 1, "Operação J1-O1");
+	// operaÃ§Ãµes para o trabalho 1
+	operation = newOperation(operations, 1, 1, "OperaÃ§Ã£o J1-O1");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 2, "Operação J1-O2");
+	operation = newOperation(operations, 1, 2, "OperaÃ§Ã£o J1-O2");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 3, "Operação J1-O3");
+	operation = newOperation(operations, 1, 3, "OperaÃ§Ã£o J1-O3");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 4, "Operação J1-04");
-	operations = insertOperation_AtStart(operations, operation);
-
-	// operações para o trabalho 2
-	operation = newOperation(operations, 2, 1, "Operação J2-01");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 2, "Operação J2-02");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 3, "Operação J2-03");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 4, "Operação J2-04");
+	operation = newOperation(operations, 1, 4, "OperaÃ§Ã£o J1-04");
 	operations = insertOperation_AtStart(operations, operation);
 
-	// operações para o trabalho 3
-	operation = newOperation(operations, 3, 1, "Operação J3-01");
+	// operaÃ§Ãµes para o trabalho 2
+	operation = newOperation(operations, 2, 1, "OperaÃ§Ã£o J2-01");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 3, 2, "Operação J3-02");
+	operation = newOperation(operations, 2, 2, "OperaÃ§Ã£o J2-02");
 	operations = insertOperation_AtStart(operations, operation);
-
-	// operações para o trabalho 4
-	operation = newOperation(operations, 4, 1, "Operação J4-01");
+	operation = newOperation(operations, 2, 3, "OperaÃ§Ã£o J2-03");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 4, 2, "Operação J4-02");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 4, 3, "Operação J4-03");
+	operation = newOperation(operations, 2, 4, "OperaÃ§Ã£o J2-04");
 	operations = insertOperation_AtStart(operations, operation);
 
-	return operations; // 13 operações
+	// operaÃ§Ãµes para o trabalho 3
+	operation = newOperation(operations, 3, 1, "OperaÃ§Ã£o J3-01");
+	operations = insertOperation_AtStart(operations, operation);
+	operation = newOperation(operations, 3, 2, "OperaÃ§Ã£o J3-02");
+	operations = insertOperation_AtStart(operations, operation);
+
+	// operaÃ§Ãµes para o trabalho 4
+	operation = newOperation(operations, 4, 1, "OperaÃ§Ã£o J4-01");
+	operations = insertOperation_AtStart(operations, operation);
+	operation = newOperation(operations, 4, 2, "OperaÃ§Ã£o J4-02");
+	operations = insertOperation_AtStart(operations, operation);
+	operation = newOperation(operations, 4, 3, "OperaÃ§Ã£o J4-03");
+	operations = insertOperation_AtStart(operations, operation);
+
+	return operations; // 13 operaÃ§Ãµes
 }
 
 
 /**
- * @brief	Ler lista de operações de ficheiro binário
+ * @brief	Ler lista de operaÃ§Ãµes de ficheiro binÃ¡rio
  * @param	fileName	Nome do ficheiro para ler a lista
- * @return	A lista de operações
+ * @return	A lista de operaÃ§Ãµes
 */
 Operation* readOperations_Binary(char fileName[])
 {
@@ -309,9 +309,9 @@ Operation* readOperations_Binary(char fileName[])
 
 	Operation* head = NULL;
 	Operation* current = NULL;
-	FileOperation currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
+	FileOperation currentInFile; // Ã© a mesma estrutura mas sem o campo *next, uma vez que esse campo nÃ£o Ã© armazenado no ficheiro
 
-	while (fread(&currentInFile, sizeof(FileOperation), 1, file)) // lê todos os registos do ficheiro e guarda na lista
+	while (fread(&currentInFile, sizeof(FileOperation), 1, file)) // lÃª todos os registos do ficheiro e guarda na lista
 	{
 		current = newOperation(head, currentInFile.jobID, currentInFile.position, currentInFile.name);
 		if (current == NULL)
@@ -330,9 +330,9 @@ Operation* readOperations_Binary(char fileName[])
 
 
 /**
- * @brief	Carrega dados dos operações de um ficheiro .csv para uma lista em memória
+ * @brief	Carrega dados dos operaÃ§Ãµes de um ficheiro .csv para uma lista em memÃ³ria
  * @param	fileName	Nome do ficheiro
- * @return	A lista de operações
+ * @return	A lista de operaÃ§Ãµes
 */
 Operation* readOperations_Text(char fileName[])
 {
@@ -353,7 +353,7 @@ Operation* readOperations_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d;%99[^\r\n]", &operationID, &jobID, &position, name) == 4) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d;%99[^\r\n]", &operationID, &jobID, &position, name) == 4) // ignora o cabeÃ§alho do .csv
 		{
 			operation = (Operation*)malloc(sizeof(Operation));
 			if (operation == NULL)
@@ -380,10 +380,10 @@ Operation* readOperations_Text(char fileName[])
 
 
 /**
- * @brief	Armazenar lista de operações em ficheiro binário
+ * @brief	Armazenar lista de operaÃ§Ãµes em ficheiro binÃ¡rio
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	head		Lista de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeOperations_Binary(char fileName[], Operation* head)
 {
@@ -399,7 +399,7 @@ bool writeOperations_Binary(char fileName[], Operation* head)
 	}
 
 	Operation* current = head;
-	FileOperation currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
+	FileOperation currentInFile; // Ã© a mesma estrutura mas sem o campo *next, uma vez que esse campo nÃ£o Ã© armazenado no ficheiro
 
 	while (current != NULL)
 	{
@@ -420,10 +420,10 @@ bool writeOperations_Binary(char fileName[], Operation* head)
 
 
 /**
- * @brief	Armazenar lista de operações em ficheiro de texto
+ * @brief	Armazenar lista de operaÃ§Ãµes em ficheiro de texto
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	head		Lista de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeOperations_Text(char fileName[], Operation* head)
 {
@@ -435,7 +435,7 @@ bool writeOperations_Text(char fileName[], Operation* head)
 
 	Operation* current = head;
 
-	fprintf(file, "ID da Operação;ID da Tarefa;Ordem de Execução;Nome\n"); // escreve o cabeçalho do .csv
+	fprintf(file, "ID da OperaÃ§Ã£o;ID da Tarefa;Ordem de ExecuÃ§Ã£o;Nome\n"); // escreve o cabeÃ§alho do .csv
 
 	while (current != NULL)
 	{
@@ -450,9 +450,9 @@ bool writeOperations_Text(char fileName[], Operation* head)
 
 
 /**
- * @brief	Mostrar a lista de operações na consola
- * @param	head	Lista de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Mostrar a lista de operaÃ§Ãµes na consola
+ * @param	head	Lista de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool displayOperations(Operation* head)
 {
@@ -465,7 +465,7 @@ bool displayOperations(Operation* head)
 
 	while (current != NULL)
 	{
-		printf("ID da operação: %d, ID da Tarefa: %d, Ordem de Execução: %d, Nome: %s;\n", current->operationID, current->jobID, current->position, current->name);
+		printf("ID da operaÃ§Ã£o: %d, ID da Tarefa: %d, Ordem de ExecuÃ§Ã£o: %d, Nome: %s;\n", current->operationID, current->jobID, current->position, current->name);
 		current = current->next;
 	}
 
@@ -474,10 +474,10 @@ bool displayOperations(Operation* head)
 
 
 /**
- * @brief	Procurar por uma operação na lista de operações
- * @param	head			Lista de operações
- * @param	operationID		Identificador da operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Procurar por uma operaÃ§Ã£o na lista de operaÃ§Ãµes
+ * @param	head			Lista de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool searchOperation(Operation* head, int operationID)
 {
@@ -503,10 +503,10 @@ bool searchOperation(Operation* head, int operationID)
 
 
 /**
- * @brief	Procurar por uma operação através do identificador do trabalho, na lista de operações
- * @param	head	Lista de operações
+ * @brief	Procurar por uma operaÃ§Ã£o atravÃ©s do identificador do trabalho, na lista de operaÃ§Ãµes
+ * @param	head	Lista de operaÃ§Ãµes
  * @param	jobID	Identificador do trabalho
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool searchOperation_ByJob(Operation* head, int jobID)
 {
@@ -531,10 +531,10 @@ bool searchOperation_ByJob(Operation* head, int jobID)
 
 
 /**
- * @brief	Obter uma operação da lista de operações
- * @param	head			Lista de operações
- * @param	operationID		Identificador da operação
- * @return	Operação encontrada (ou NULL se não encontrou)
+ * @brief	Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes
+ * @param	head			Lista de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	OperaÃ§Ã£o encontrada (ou NULL se nÃ£o encontrou)
 */
 Operation* getOperation(Operation* head, int operationID)
 {
@@ -559,11 +559,11 @@ Operation* getOperation(Operation* head, int operationID)
 
 
 /**
- * @brief	Obter uma operação da lista de operações pelo identificador do trabalho
- * @param	head			Lista de operações
- * @param	operationID		Identificador da operação
+ * @brief	Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes pelo identificador do trabalho
+ * @param	head			Lista de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
  * @param	jobID			Identificador do trabalho
- * @return	Operação encontrada (ou NULL se não encontrou)
+ * @return	OperaÃ§Ã£o encontrada (ou NULL se nÃ£o encontrou)
 */
 Operation* getOperation_ByJob(Operation* head, int operationID, int jobID)
 {
@@ -588,11 +588,11 @@ Operation* getOperation_ByJob(Operation* head, int operationID, int jobID)
 
 
 /**
- * @brief	Obter o mínimo de tempo necessário para completo um trabalho e as respetivas execuções
- * @param	operations		Lista de operações
- * @param	executions		Lista de execuções de operações
+ * @brief	Obter o mÃ­nimo de tempo necessÃ¡rio para completo um trabalho e as respetivas execuÃ§Ãµes
+ * @param	operations		Lista de operaÃ§Ãµes
+ * @param	executions		Lista de execuÃ§Ãµes de operaÃ§Ãµes
  * @param	jobID			Identificador do trabalho
- * @param	minExecutions	Apontador para a lista de execuções de operações a ser devolvida, relativamente ao tempo mínimo
+ * @param	minExecutions	Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes a ser devolvida, relativamente ao tempo mÃ­nimo
  * @return	Quantidade de tempo
 */
 int getMinTime_ToCompleteJob(Operation* operations, Execution* executions, int jobID, Execution** minExecutions)
@@ -609,15 +609,15 @@ int getMinTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 	Execution* currentExecution = executions;
 	Execution* minExecution = NULL;
 
-	while (currentOperation != NULL) // percorrer lista de operações
+	while (currentOperation != NULL) // percorrer lista de operaÃ§Ãµes
 	{
-		if (currentOperation->jobID == jobID) // se encontrar o job relativo à operação
+		if (currentOperation->jobID == jobID) // se encontrar o job relativo Ã  operaÃ§Ã£o
 		{
-			while (currentExecution != NULL) // percorrer lista de execuções de operações
+			while (currentExecution != NULL) // percorrer lista de execuÃ§Ãµes de operaÃ§Ãµes
 			{
-				if (currentExecution->operationID == currentOperation->operationID) // se encontrar a execução de operação relativa à operação
+				if (currentExecution->operationID == currentOperation->operationID) // se encontrar a execuÃ§Ã£o de operaÃ§Ã£o relativa Ã  operaÃ§Ã£o
 				{
-					// guardar execução de operação com menor tempo de utilização
+					// guardar execuÃ§Ã£o de operaÃ§Ã£o com menor tempo de utilizaÃ§Ã£o
 					if (currentExecution->runtime < time)
 					{
 						time = currentExecution->runtime;
@@ -630,12 +630,12 @@ int getMinTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 
 			*minExecutions = insertExecution_AtStart_AtList(*minExecutions, minExecution);
 
-			// repor lista percorrida (currentExecution), para que se for necessário voltar a percorrer o while das execuções de operações de novo
+			// repor lista percorrida (currentExecution), para que se for necessÃ¡rio voltar a percorrer o while das execuÃ§Ãµes de operaÃ§Ãµes de novo
 			currentExecution = NULL;
 			currentExecution = executions;
 
-			counter += time; // acumular o tempo de utilização de cada execução de operação
-			time = 999; // resetar tempo para a próxima iteração
+			counter += time; // acumular o tempo de utilizaÃ§Ã£o de cada execuÃ§Ã£o de operaÃ§Ã£o
+			time = 999; // resetar tempo para a prÃ³xima iteraÃ§Ã£o
 		}
 
 		currentOperation = currentOperation->next;
@@ -646,11 +646,11 @@ int getMinTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 
 
 /**
- * @brief	Obter o máximo de tempo necessário para completo um trabalho e as respetivas execuções
- * @param	operations		Lista de operações
- * @param	executions		Lista de execuções de operações
+ * @brief	Obter o mÃ¡ximo de tempo necessÃ¡rio para completo um trabalho e as respetivas execuÃ§Ãµes
+ * @param	operations		Lista de operaÃ§Ãµes
+ * @param	executions		Lista de execuÃ§Ãµes de operaÃ§Ãµes
  * @param	jobID			Identificador do trabalho
- * @param	maxExecutions	Apontador para a lista de execuções de operações a ser devolvida, relativamente ao tempo máximo
+ * @param	maxExecutions	Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes a ser devolvida, relativamente ao tempo mÃ¡ximo
  * @return	Quantidade de tempo
 */
 int getMaxTime_ToCompleteJob(Operation* operations, Execution* executions, int jobID, Execution** maxExecutions)
@@ -667,15 +667,15 @@ int getMaxTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 	Execution* currentExecution = executions;
 	Execution* maxExecution = NULL;
 
-	while (currentOperation != NULL) // percorrer lista de operações
+	while (currentOperation != NULL) // percorrer lista de operaÃ§Ãµes
 	{
-		if (currentOperation->jobID == jobID) // se encontrar o job relativo à operação
+		if (currentOperation->jobID == jobID) // se encontrar o job relativo Ã  operaÃ§Ã£o
 		{
-			while (currentExecution != NULL) // percorrer lista de execuções de operações
+			while (currentExecution != NULL) // percorrer lista de execuÃ§Ãµes de operaÃ§Ãµes
 			{
-				if (currentExecution->operationID == currentOperation->operationID) // se encontrar a execução de operação relativa à operação
+				if (currentExecution->operationID == currentOperation->operationID) // se encontrar a execuÃ§Ã£o de operaÃ§Ã£o relativa Ã  operaÃ§Ã£o
 				{
-					// guardar execução de operação com maior tempo de utilização
+					// guardar execuÃ§Ã£o de operaÃ§Ã£o com maior tempo de utilizaÃ§Ã£o
 					if (currentExecution->runtime > time)
 					{
 						time = currentExecution->runtime;
@@ -688,12 +688,12 @@ int getMaxTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 
 			*maxExecutions = insertExecution_AtStart_AtList(*maxExecutions, maxExecution);
 
-			// repor lista percorrida (currentExecution), para que se for necessário voltar a percorrer o while da execuções de operações de novo
+			// repor lista percorrida (currentExecution), para que se for necessÃ¡rio voltar a percorrer o while da execuÃ§Ãµes de operaÃ§Ãµes de novo
 			currentExecution = NULL;
 			currentExecution = executions;
 
-			counter += time; // acumular o tempo de utilização de cada execução de operação
-			time = 0; // resetar tempo de utilização para a próxima iteração
+			counter += time; // acumular o tempo de utilizaÃ§Ã£o de cada execuÃ§Ã£o de operaÃ§Ã£o
+			time = 0; // resetar tempo de utilizaÃ§Ã£o para a prÃ³xima iteraÃ§Ã£o
 		}
 
 		currentOperation = currentOperation->next;
@@ -704,10 +704,10 @@ int getMaxTime_ToCompleteJob(Operation* operations, Execution* executions, int j
 
 
 /**
- * @brief	Obter a média de tempo necessário para completar uma operação, considerando todas as alternativas possíveis
- * @param	head			Lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @return	Valor da média de tempo
+ * @brief	Obter a mÃ©dia de tempo necessÃ¡rio para completar uma operaÃ§Ã£o, considerando todas as alternativas possÃ­veis
+ * @param	head			Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Valor da mÃ©dia de tempo
 */
 float getAverageTime_ToCompleteOperation(Execution* head, int operationID)
 {
@@ -724,7 +724,7 @@ float getAverageTime_ToCompleteOperation(Execution* head, int operationID)
 
 	while (current != NULL)
 	{
-		if (current->operationID == operationID) // se encontrar a execução de operação relativa à operação
+		if (current->operationID == operationID) // se encontrar a execuÃ§Ã£o de operaÃ§Ã£o relativa Ã  operaÃ§Ã£o
 		{
 			sum += current->runtime;
 			numberOfExecutions++;
@@ -732,7 +732,7 @@ float getAverageTime_ToCompleteOperation(Execution* head, int operationID)
 		current = current->next;
 	}
 
-	if (numberOfExecutions > 0) // para não permitir divisão por 0
+	if (numberOfExecutions > 0) // para nÃ£o permitir divisÃ£o por 0
 	{
 		average = sum / numberOfExecutions;
 	}
@@ -742,9 +742,9 @@ float getAverageTime_ToCompleteOperation(Execution* head, int operationID)
 
 
 /**
- * @brief	Contar o número de operações existentes na lista de operações
- * @param	head	Lista de operações
- * @return	Quantidade de operações
+ * @brief	Contar o nÃºmero de operaÃ§Ãµes existentes na lista de operaÃ§Ãµes
+ * @param	head	Lista de operaÃ§Ãµes
+ * @return	Quantidade de operaÃ§Ãµes
 */
 int countOperations(Operation* head)
 {
@@ -767,9 +767,9 @@ int countOperations(Operation* head)
 
 
 /**
- * @brief	Limpar a lista de operações da memória
- * @param	head	Apontador para a lista de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Limpar a lista de operaÃ§Ãµes da memÃ³ria
+ * @param	head	Apontador para a lista de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool cleanOperations(Operation* head[])
 {

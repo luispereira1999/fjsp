@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funÁıes relativas aos trabalhos para produÁ„o.
+Ôªø/**
+ * @brief	Ficheiro com todas as fun√ß√µes relativas aos trabalhos para produ√ß√£o.
  * @file	work-plans.c
- * @author	LuÌs Pereira
+ * @author	Lu√≠s Pereira
  * @date	15/08/2024
 */
 
@@ -14,16 +14,16 @@
 /**
  * @brief	Criar novo plano de trabalho
  * @param	jobID			Identificador do job
- * @param	operationID		Identificador da operaÁ„o
- * @param	machineID		Identificador da m·quina
- * @param	runtime			Tempo de execuÁ„o da operaÁ„o
- * @param	position		PosiÁ„o da operaÁ„o a ser executada relativamente ao trabalho
+ * @param	operationID		Identificador da opera√ß√£o
+ * @param	machineID		Identificador da m√°quina
+ * @param	runtime			Tempo de execu√ß√£o da opera√ß√£o
+ * @param	position		Posi√ß√£o da opera√ß√£o a ser executada relativamente ao trabalho
  * @return	Nova plano de trabalho
 */
 WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int position)
 {
 	WorkPlan* new = (WorkPlan*)malloc(sizeof(WorkPlan));
-	if (new == NULL) // se n„o houver memÛria para alocar
+	if (new == NULL) // se n√£o houver mem√≥ria para alocar
 	{
 		return NULL;
 	}
@@ -33,14 +33,14 @@ WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, in
 	new->operationID = operationID;
 	new->runtime = runtime;
 	new->position = position;
-	new->next = NULL; // o prÛximo elemento È associado na funÁ„o insert
+	new->next = NULL; // o pr√≥ximo elemento √© associado na fun√ß√£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir no plano de trabalho no inÌcio da lista de operaÁıes
+ * @brief	Inserir no plano de trabalho no in√≠cio da lista de opera√ß√µes
  * @param	head	Lista de planos de trabalhos
  * @param	new		Nova plano de trabalho
  * @return	A lista de planos de trabalhos
@@ -62,7 +62,7 @@ WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new)
 
 
 /**
- * @brief	Inserir plano de trabalho ordenado pelo posiÁ„o das operaÁıes num job na lista de planos de trabalhos
+ * @brief	Inserir plano de trabalho ordenado pelo posi√ß√£o das opera√ß√µes num job na lista de planos de trabalhos
  * @param	head	Lista de planos de trabalhos
  * @param	new		Novo plano de trabalho
  * @return	A lista de planos de trabalhos atualizada
@@ -71,14 +71,14 @@ WorkPlan* insertWorkPlan_ByJob_AtList(WorkPlan* head, WorkPlan* new)
 {
 	if (head == NULL)
 	{
-		head = new; // inserir no inÌcio
+		head = new; // inserir no in√≠cio
 	}
 	else
 	{
 		WorkPlan* current = head;
 		WorkPlan* previous = NULL;
 
-		// enquanto que o atual tem a posiÁ„o da operaÁ„o menor que o novo
+		// enquanto que o atual tem a posi√ß√£o da opera√ß√£o menor que o novo
 		while (current != NULL && current->position < new->position)
 		{
 			previous = current;
@@ -104,7 +104,7 @@ WorkPlan* insertWorkPlan_ByJob_AtList(WorkPlan* head, WorkPlan* new)
 /**
  * @brief	Mostrar a lista de planos de trabalhos na consola
  * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool displayWorkPlans(WorkPlan* head)
 {
@@ -117,7 +117,7 @@ bool displayWorkPlans(WorkPlan* head)
 
 	while (current != NULL)
 	{
-		printf("ID da Tarefa: %d, ID da OperaÁ„o: %d, ID da M·quina: %d, Tempo de ExecuÁ„o: %d, Ordem de ExecuÁ„o: %d;\n", current->jobID, current->operationID, current->machineID, current->runtime, current->position);
+		printf("ID da Tarefa: %d, ID da Opera√ß√£o: %d, ID da M√°quina: %d, Tempo de Execu√ß√£o: %d, Ordem de Execu√ß√£o: %d;\n", current->jobID, current->operationID, current->machineID, current->runtime, current->position);
 		current = current->next;
 	}
 
@@ -126,9 +126,9 @@ bool displayWorkPlans(WorkPlan* head)
 
 
 /**
- * @brief	Ordenar planos de trabalhos por ordem crescente da ordem de execuÁ„o das operaÁıes num trabalho
+ * @brief	Ordenar planos de trabalhos por ordem crescente da ordem de execu√ß√£o das opera√ß√µes num trabalho
  * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 WorkPlan* sortWorkPlans_ByJob(WorkPlan* head)
 {
@@ -153,9 +153,9 @@ WorkPlan* sortWorkPlans_ByJob(WorkPlan* head)
 
 
 /**
- * @brief	Obter todos os planos de trabalhos para um realizar um plano de produÁ„o
+ * @brief	Obter todos os planos de trabalhos para um realizar um plano de produ√ß√£o
  * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* executions)
 {
@@ -165,7 +165,7 @@ WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* execution
 
 	while (jobs)
 	{
-		// obter o tempo mÌnimo para completar um job e as respetivas operaÁıes
+		// obter o tempo m√≠nimo para completar um job e as respetivas opera√ß√µes
 		minTime = getMinTime_ToCompleteJob(operations, executions, jobs->id, &minExecutions);
 
 		while (minExecutions)
@@ -189,7 +189,7 @@ WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* execution
 /**
  * @brief	Obter o tempo total do plano
  * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 int getFullTimeOfPlan(WorkPlan* head)
 {

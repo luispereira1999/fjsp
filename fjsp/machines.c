@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funÁıes relativas ‡s m·quinas.
+Ôªø/**
+ * @brief	Ficheiro com todas as fun√ß√µes relativas √†s m√°quinas.
  * @file	machines.c
- * @author	LuÌs Pereira
+ * @author	Lu√≠s Pereira
  * @date	15/08/2024
 */
 
@@ -13,27 +13,27 @@
 
 
 /**
- * @brief	Criar nova m·quina
- * @param	head	Lista de m·quinas
- * @param	name	Nome da m·quina
- * @return	Nova m·quina
+ * @brief	Criar nova m√°quina
+ * @param	head	Lista de m√°quinas
+ * @param	name	Nome da m√°quina
+ * @return	Nova m√°quina
 */
 Machine* newMachine(Machine* head, const char* name)
 {
-	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoÁ„o
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remo√ß√£o
 	int nextId = 1;
 	while (searchMachine(head, nextId))
 	{
 		nextId++;
 	}
 
-	if (nextId > NUMBER_MACHINES) // o plano de produÁ„o sÛ tem espaÁo para este n˙mero de m·quinas
+	if (nextId > NUMBER_MACHINES) // o plano de produ√ß√£o s√≥ tem espa√ßo para este n√∫mero de m√°quinas
 	{
 		return NULL;
 	}
 
 	Machine* new = (Machine*)malloc(sizeof(Machine));
-	if (new == NULL) // se n„o houver memÛria para alocar
+	if (new == NULL) // se n√£o houver mem√≥ria para alocar
 	{
 		return NULL;
 	}
@@ -41,21 +41,21 @@ Machine* newMachine(Machine* head, const char* name)
 	new->id = nextId;
 	strncpy(new->name, name, NAME_SIZE - 1);
 	new->name[NAME_SIZE - 1] = '\0'; // assegura que o nome termina com '\0'
-	new->next = NULL; // o prÛximo elemento È associado na funÁ„o insert
+	new->next = NULL; // o pr√≥ximo elemento √© associado na fun√ß√£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir nova m·quina no inÌcio da lista de m·quinas
- * @param	head	Lista de m·quinas
- * @param	new		Nova m·quina
- * @return	A lista de m·quinas atualizada
+ * @brief	Inserir nova m√°quina no in√≠cio da lista de m√°quinas
+ * @param	head	Lista de m√°quinas
+ * @param	new		Nova m√°quina
+ * @return	A lista de m√°quinas atualizada
 */
 Machine* insertMachine_AtStart(Machine* head, Machine* new)
 {
-	if (searchMachine(head, new->id)) // n„o permitir inserir uma nova com o mesmo ID
+	if (searchMachine(head, new->id)) // n√£o permitir inserir uma nova com o mesmo ID
 	{
 		return head;
 	}
@@ -75,11 +75,11 @@ Machine* insertMachine_AtStart(Machine* head, Machine* new)
 
 
 /**
- * @brief	Atualizar o nome de uma m·quina existente
- * @param	head		Apontador para a lista de m·quinas
- * @param	id			Identificador da m·quina a ser atualizada
- * @param	newName		Novo nome para a m·quina
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Atualizar o nome de uma m√°quina existente
+ * @param	head		Apontador para a lista de m√°quinas
+ * @param	id			Identificador da m√°quina a ser atualizada
+ * @param	newName		Novo nome para a m√°quina
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool updateMachine(Machine* head[], int id, const char* newName)
 {
@@ -88,7 +88,7 @@ bool updateMachine(Machine* head[], int id, const char* newName)
 		return false;
 	}
 
-	if (!searchMachine(*head, id)) // se a m·quina n„o existir
+	if (!searchMachine(*head, id)) // se a m√°quina n√£o existir
 	{
 		return false;
 	}
@@ -111,10 +111,10 @@ bool updateMachine(Machine* head[], int id, const char* newName)
 
 
 /**
- * @brief	Remover uma m·quina da lista de m·quinas
- * @param	head	Apontador para a lista de m·quinas
- * @param	id		Identificador da m·quina
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Remover uma m√°quina da lista de m√°quinas
+ * @param	head	Apontador para a lista de m√°quinas
+ * @param	id		Identificador da m√°quina
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool deleteMachine(Machine* head[], int id)
 {
@@ -126,7 +126,7 @@ bool deleteMachine(Machine* head[], int id)
 	Machine* current = *head;
 	Machine* previous = NULL;
 
-	if (current != NULL && current->id == id) // se o elemento que ser· apagado È o primeiro da lista
+	if (current != NULL && current->id == id) // se o elemento que ser√° apagado √© o primeiro da lista
 	{
 		*head = current->next;
 		free(current);
@@ -139,7 +139,7 @@ bool deleteMachine(Machine* head[], int id)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento n„o foi encontrado
+	if (current == NULL) // se o elemento n√£o foi encontrado
 	{
 		return false;
 	}
@@ -152,21 +152,21 @@ bool deleteMachine(Machine* head[], int id)
 
 
 /**
- * @brief	Ler lista de m·quinas a partir do cÛdigo
- * @return	A lista de m·quinas
+ * @brief	Ler lista de m√°quinas a partir do c√≥digo
+ * @return	A lista de m√°quinas
 */
 Machine* readMachines_Example()
 {
 	Machine* machines = NULL;
 	Machine* machine = NULL;
 
-	machine = newMachine(machines, "M·quina 1");
+	machine = newMachine(machines, "M√°quina 1");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "M·quina 2");
+	machine = newMachine(machines, "M√°quina 2");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "M·quina 3");
+	machine = newMachine(machines, "M√°quina 3");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "M·quina 4");
+	machine = newMachine(machines, "M√°quina 4");
 	machines = insertMachine_AtStart(machines, machine);
 
 	return machines;
@@ -174,9 +174,9 @@ Machine* readMachines_Example()
 
 
 /**
- * @brief	Ler lista de m·quinas de ficheiro bin·rio
+ * @brief	Ler lista de m√°quinas de ficheiro bin√°rio
  * @param	fileName	Nome do ficheiro para ler a lista
- * @return	A lista de m·quinas
+ * @return	A lista de m√°quinas
 */
 Machine* readMachines_Binary(char fileName[])
 {
@@ -188,9 +188,9 @@ Machine* readMachines_Binary(char fileName[])
 
 	Machine* head = NULL;
 	Machine* current = NULL;
-	FileMachine currentInFile; // È a mesma estrutura mas sem o campo *next, uma vez que esse campo n„o È armazenado no ficheiro
+	FileMachine currentInFile; // √© a mesma estrutura mas sem o campo *next, uma vez que esse campo n√£o √© armazenado no ficheiro
 
-	while (fread(&currentInFile, sizeof(FileMachine), 1, file)) // lÍ todos os registos do ficheiro e guarda na lista
+	while (fread(&currentInFile, sizeof(FileMachine), 1, file)) // l√™ todos os registos do ficheiro e guarda na lista
 	{
 		current = newMachine(head, currentInFile.name);
 		if (current == NULL)
@@ -209,9 +209,9 @@ Machine* readMachines_Binary(char fileName[])
 
 
 /**
- * @brief	Carrega dados dos m·quinas de um ficheiro .csv para uma lista em memÛria
+ * @brief	Carrega dados dos m√°quinas de um ficheiro .csv para uma lista em mem√≥ria
  * @param	fileName	Nome do ficheiro
- * @return	A lista de m·quinas do ficheiro .csv
+ * @return	A lista de m√°quinas do ficheiro .csv
 */
 Machine* readMachines_Text(char fileName[])
 {
@@ -230,7 +230,7 @@ Machine* readMachines_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabeÁalho do .csv
+		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabe√ßalho do .csv
 		{
 			machine = (Machine*)malloc(sizeof(Machine));
 			if (machine == NULL)
@@ -255,10 +255,10 @@ Machine* readMachines_Text(char fileName[])
 
 
 /**
- * @brief	Armazenar lista de m·quinas em ficheiro bin·rio
+ * @brief	Armazenar lista de m√°quinas em ficheiro bin√°rio
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de m·quinas
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @param	head		Lista de m√°quinas
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool writeMachines_Binary(char fileName[], Machine* head)
 {
@@ -274,7 +274,7 @@ bool writeMachines_Binary(char fileName[], Machine* head)
 	}
 
 	Machine* current = head;
-	FileMachine currentInFile; // È a mesma estrutura mas sem o campo *next, uma vez que esse campo n„o È armazenado no ficheiro
+	FileMachine currentInFile; // √© a mesma estrutura mas sem o campo *next, uma vez que esse campo n√£o √© armazenado no ficheiro
 
 	while (current != NULL)
 	{
@@ -293,10 +293,10 @@ bool writeMachines_Binary(char fileName[], Machine* head)
 
 
 /**
- * @brief	Armazenar lista de m·quinas em ficheiro de texto
+ * @brief	Armazenar lista de m√°quinas em ficheiro de texto
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de m·quinas
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @param	head		Lista de m√°quinas
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool writeMachines_Text(char fileName[], Machine* head)
 {
@@ -308,7 +308,7 @@ bool writeMachines_Text(char fileName[], Machine* head)
 
 	Machine* current = head;
 
-	fprintf(file, "ID;Nome\n"); // escreve o cabeÁalho do .csv
+	fprintf(file, "ID;Nome\n"); // escreve o cabe√ßalho do .csv
 
 	while (current != NULL)
 	{
@@ -323,9 +323,9 @@ bool writeMachines_Text(char fileName[], Machine* head)
 
 
 /**
- * @brief	Mostrar a lista de m·quinas na consola
- * @param	head	Lista de m·quinas
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Mostrar a lista de m√°quinas na consola
+ * @param	head	Lista de m√°quinas
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool displayMachines(Machine* head)
 {
@@ -347,10 +347,10 @@ bool displayMachines(Machine* head)
 
 
 /**
- * @brief	Procurar por uma m·quina na lista de m·quinas
- * @param	head	Lista de m·quinas
- * @param	id		Identificador da m·quina
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Procurar por uma m√°quina na lista de m√°quinas
+ * @param	head	Lista de m√°quinas
+ * @param	id		Identificador da m√°quina
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool searchMachine(Machine* head, int id)
 {
@@ -375,9 +375,9 @@ bool searchMachine(Machine* head, int id)
 
 
 /**
- * @brief	Contar o n˙mero de m·quinas existentes na lista de m·quinas
- * @param	head	Lista de m·quinas
- * @return	Quantidade de m·quinas
+ * @brief	Contar o n√∫mero de m√°quinas existentes na lista de m√°quinas
+ * @param	head	Lista de m√°quinas
+ * @return	Quantidade de m√°quinas
 */
 int countMachines(Machine* head)
 {
@@ -400,9 +400,9 @@ int countMachines(Machine* head)
 
 
 /**
- * @brief	Limpar a lista de m·quinas da memÛria
- * @param	head	Apontador para a lista de m·quinas
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Limpar a lista de m√°quinas da mem√≥ria
+ * @param	head	Apontador para a lista de m√°quinas
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool cleanMachines(Machine* head[])
 {

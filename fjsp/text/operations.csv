@@ -1,14 +1,14 @@
-ID da Operação;ID da Tarefa;Ordem de Execução;Nome
-13;4;3;Operação J4-03
-12;4;2;Operação J4-02
-11;4;1;Operação J4-01
-10;3;2;Operação J3-02
-9;3;1;Operação J3-01
-8;2;4;Operação J2-04
-7;2;3;Operação J2-03
-6;2;2;Operação J2-02
-5;2;1;Operação J2-01
-4;1;4;Operação J1-04
-3;1;3;Operação J1-O3
-2;1;2;Operação J1-O2
-1;1;1;Operação J1-O1
+ID da OperaÃ§Ã£o;ID da Tarefa;Ordem de ExecuÃ§Ã£o;Nome
+13;4;3;OperaÃ§Ã£o J4-03
+12;4;2;OperaÃ§Ã£o J4-02
+11;4;1;OperaÃ§Ã£o J4-01
+10;3;2;OperaÃ§Ã£o J3-02
+9;3;1;OperaÃ§Ã£o J3-01
+8;2;4;OperaÃ§Ã£o J2-04
+7;2;3;OperaÃ§Ã£o J2-03
+6;2;2;OperaÃ§Ã£o J2-02
+5;2;1;OperaÃ§Ã£o J2-01
+4;1;4;OperaÃ§Ã£o J1-04
+3;1;3;OperaÃ§Ã£o J1-O3
+2;1;2;OperaÃ§Ã£o J1-O2
+1;1;1;OperaÃ§Ã£o J1-O1

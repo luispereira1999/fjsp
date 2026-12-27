@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as assinaturas necessários para a utilização de funções que podem ser reutilizadas em vários sítios do projeto.
+ï»¿/**
+ * @brief	Ficheiro com todas as assinaturas necessÃ¡rios para a utilizaÃ§Ã£o de funÃ§Ãµes que podem ser reutilizadas em vÃ¡rios sÃ­tios do projeto.
  * @file	utils.h
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 

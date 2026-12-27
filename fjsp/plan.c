@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funÁıes relativas aos planos de produÁ„o.
+Ôªø/**
+ * @brief	Ficheiro com todas as fun√ß√µes relativas aos planos de produ√ß√£o.
  * @file	plan.c
- * @author	LuÌs Pereira
+ * @author	Lu√≠s Pereira
  * @date	15/08/2024
 */
 
@@ -12,14 +12,14 @@
 #include "lists.h"
 
 
-#pragma region planos de produÁ„o para exportar para ficheiro
+#pragma region planos de produ√ß√£o para exportar para ficheiro
 
 /**
- * @brief	Criar uma nova cÈlula para um plano
+ * @brief	Criar uma nova c√©lula para um plano
  * @param	jobID			Identificador do trabalho
- * @param	operationID		Identificador da operaÁ„o
+ * @param	operationID		Identificador da opera√ß√£o
  * @param	currentTime		Tempo atual no plano
- * @return	CÈlula criada
+ * @return	C√©lula criada
 */
 Cell newCell(int jobID, int operationID, int currentTime)
 {
@@ -34,12 +34,12 @@ Cell newCell(int jobID, int operationID, int currentTime)
 
 
 /**
- * @brief	Iniciar um novo plano com todos as cÈlulas vazias
+ * @brief	Iniciar um novo plano com todos as c√©lulas vazias
  * @param	plan			Plano a ser iniciado
  * @param	jobID			Identificador do trabalho
- * @param	operationID		Identificador da operaÁ„o
+ * @param	operationID		Identificador da opera√ß√£o
  * @param	currentTime		Tempo atual no plano
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool startPlan(Cell plan[][MAX_TIME], int jobID, int operationID, int currentTime)
 {
@@ -56,27 +56,27 @@ bool startPlan(Cell plan[][MAX_TIME], int jobID, int operationID, int currentTim
 
 
 /**
- * @brief	Preencher cÈlulas do plano em um intervalo de tempo
+ * @brief	Preencher c√©lulas do plano em um intervalo de tempo
  * @param	plan			Plano atual
- * @param	machineID		Identificador da m·quina
+ * @param	machineID		Identificador da m√°quina
  * @param	jobID			Identificador do trabalho
- * @param	operationID		Identificador da operaÁ„o
+ * @param	operationID		Identificador da opera√ß√£o
  * @param	initialTime		Tempo inicial do intervalo
  * @param	finalTime		Tempo final do intervalo
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID, int initialTime, int finalTime)
 {
-	// n„o permite ativar cÈlulas que j· est„o ativas
+	// n√£o permite ativar c√©lulas que j√° est√£o ativas
 	if (searchActiveCells(plan, machineID, initialTime, finalTime))
 	{
 		return false;
 	}
 
-	// preenche o intervalo de cÈlulas disponÌveis para este escalonamento
+	// preenche o intervalo de c√©lulas dispon√≠veis para este escalonamento
 	for (int i = initialTime; i < initialTime + finalTime; i++)
 	{
-		// machineID - 1 porque os IDs das m·quinas comeÁam em 1 e a matriz do plano comeÁa em 0
+		// machineID - 1 porque os IDs das m√°quinas come√ßam em 1 e a matriz do plano come√ßa em 0
 		plan[machineID - 1][i] = newCell(jobID, operationID, initialTime + finalTime);
 	}
 
@@ -85,10 +85,10 @@ bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID,
 
 
 /**
- * @brief	Obter ˙ltima cÈlula preenchida de uma m·quina
+ * @brief	Obter √∫ltima c√©lula preenchida de uma m√°quina
  * @param	plan		Plano atual
- * @param	machineID	Identificador da m·quina
- * @return	CÈlula obtida
+ * @param	machineID	Identificador da m√°quina
+ * @return	C√©lula obtida
 */
 Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID)
 {
@@ -100,7 +100,7 @@ Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID)
 		{
 			if (plan[i][j].jobID != -1)
 			{
-				// -1 porque o Ìndice na matriz È -1 do que o identificador
+				// -1 porque o √≠ndice na matriz √© -1 do que o identificador
 				if (machineID - 1 == i)
 				{
 					last = plan[i][j];
@@ -114,10 +114,10 @@ Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID)
 
 
 /**
- * @brief	Obter ˙ltima cÈlula preenchida em relaÁ„o a um trabalho
+ * @brief	Obter √∫ltima c√©lula preenchida em rela√ß√£o a um trabalho
  * @param	plan		Plano atual
  * @param	machineID	Identificador do trabalho
- * @return	CÈlula obtida
+ * @return	C√©lula obtida
 */
 Cell getLastCellFilled_OfJob(Cell plan[][MAX_TIME], int jobID)
 {
@@ -142,11 +142,11 @@ Cell getLastCellFilled_OfJob(Cell plan[][MAX_TIME], int jobID)
 
 
 /**
- * @brief	Preencher todas as cÈlulas do plano relativamente a uma lista de planos de trabalhos
+ * @brief	Preencher todas as c√©lulas do plano relativamente a uma lista de planos de trabalhos
  * @param	plan			Plano atual
  * @param	workPlans		Lista de planos de trabalhos
- * @param	numberOfCells	Quantidade de cÈlulas a preencher
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @param	numberOfCells	Quantidade de c√©lulas a preencher
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, int numberOfCells)
 {
@@ -187,7 +187,7 @@ bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, int numberOfCells)
 /**
  * @brief	Mostrar plano de escalonamento na consola
  * @param	plan	Plano a ser mostrado
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool displayPlan(Cell plan[][MAX_TIME])
 {
@@ -242,12 +242,12 @@ bool displayPlan(Cell plan[][MAX_TIME])
 
 
 /**
- * @brief	Procurar num intervalo de cÈlulas do plano, se existem cÈlulas ativas
+ * @brief	Procurar num intervalo de c√©lulas do plano, se existem c√©lulas ativas
  * @param	plan			Plano atual
- * @param	machineID		Identificador da m·quina
- * @param	initialTime		Tempo inicial desta cÈlula
- * @param	finalTime		Tempo final desta cÈlula
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @param	machineID		Identificador da m√°quina
+ * @param	initialTime		Tempo inicial desta c√©lula
+ * @param	finalTime		Tempo final desta c√©lula
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, int finalTime)
 {
@@ -265,21 +265,21 @@ bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, in
 #pragma endregion
 
 
-#pragma region planos de produÁ„o para exportar para ficheiro
+#pragma region planos de produ√ß√£o para exportar para ficheiro
 
 /**
- * @brief	Criar nova cÈlula do plano que ser· exportada para um ficheiro
- * @param	machineID		Identificador da m·quina
+ * @brief	Criar nova c√©lula do plano que ser√° exportada para um ficheiro
+ * @param	machineID		Identificador da m√°quina
  * @param	jobID			Identificador do job
- * @param	operationID		Identificador da operaÁ„o
- * @param	initialTime		Tempo inicial no plano de produÁ„o relativamente a esta operaÁ„o
- * @param	finalTime		Tempo final no plano de produÁ„o relativamente a esta operaÁ„o
- * @return	Nova cÈlula
+ * @param	operationID		Identificador da opera√ß√£o
+ * @param	initialTime		Tempo inicial no plano de produ√ß√£o relativamente a esta opera√ß√£o
+ * @param	finalTime		Tempo final no plano de produ√ß√£o relativamente a esta opera√ß√£o
+ * @return	Nova c√©lula
 */
 FileCell* newFileCell(int machineID, int jobID, int operationID, int initialTime, int finalTime)
 {
 	FileCell* new = (FileCell*)malloc(sizeof(FileCell));
-	if (new == NULL) // se n„o houver memÛria para alocar
+	if (new == NULL) // se n√£o houver mem√≥ria para alocar
 	{
 		return NULL;
 	}
@@ -289,17 +289,17 @@ FileCell* newFileCell(int machineID, int jobID, int operationID, int initialTime
 	new->operationID = operationID;
 	new->initialTime = initialTime;
 	new->finalTime = finalTime;
-	new->next = NULL; // o prÛximo elemento È associado na funÁ„o insert
+	new->next = NULL; // o pr√≥ximo elemento √© associado na fun√ß√£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir cÈlula do plano no inÌcio da lista de cÈlulas
- * @param	head	Lista de cÈlulas do plano
- * @param	new		Nova cÈlula do plano
- * @return	A lista de cÈlulas do plano
+ * @brief	Inserir c√©lula do plano no in√≠cio da lista de c√©lulas
+ * @param	head	Lista de c√©lulas do plano
+ * @param	new		Nova c√©lula do plano
+ * @return	A lista de c√©lulas do plano
 */
 FileCell* insertFileCell_AtStart(FileCell* head, FileCell* new)
 {
@@ -318,23 +318,23 @@ FileCell* insertFileCell_AtStart(FileCell* head, FileCell* new)
 
 
 /**
- * @brief	Inserir cÈlula ordenada por m·quina, na lista de cÈlulas
- * @param	head	Lista de cÈlulas
- * @param	new		Nova cÈlula
- * @return	A lista de cÈlulas atualizada
+ * @brief	Inserir c√©lula ordenada por m√°quina, na lista de c√©lulas
+ * @param	head	Lista de c√©lulas
+ * @param	new		Nova c√©lula
+ * @return	A lista de c√©lulas atualizada
 */
 FileCell* insertFileCell_ByMachine(FileCell* head, FileCell* new)
 {
 	if (head == NULL)
 	{
-		head = new; // inserir no inÌcio
+		head = new; // inserir no in√≠cio
 	}
 	else
 	{
 		FileCell* current = head;
 		FileCell* previous = NULL;
 
-		// enquanto que o atual tem o ID da m·quina menor que o novo
+		// enquanto que o atual tem o ID da m√°quina menor que o novo
 		while (current != NULL && current->machineID < new->machineID)
 		{
 			previous = current;
@@ -359,9 +359,9 @@ FileCell* insertFileCell_ByMachine(FileCell* head, FileCell* new)
 
 
 /**
- * @brief	Ordenar cÈlulas por ordem crescente das m·quinas
- * @param	head			Lista de cÈlulas
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @brief	Ordenar c√©lulas por ordem crescente das m√°quinas
+ * @param	head			Lista de c√©lulas
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 FileCell* sortFileCells_ByMachine(FileCell* head)
 {
@@ -386,9 +386,9 @@ FileCell* sortFileCells_ByMachine(FileCell* head)
 
 
 /**
- * @brief	Obter cÈlulas de um plano, para depois serem exportadas para um ficheiro
+ * @brief	Obter c√©lulas de um plano, para depois serem exportadas para um ficheiro
  * @param	plan		Plano atual
- * @return	CÈlulas que ser„o exportadas
+ * @return	C√©lulas que ser√£o exportadas
 */
 FileCell* getCellsToExport(Cell plan[][MAX_TIME])
 {
@@ -456,9 +456,9 @@ FileCell* getCellsToExport(Cell plan[][MAX_TIME])
 
 /**
  * @brief	Exportar plano para um ficheiro
- * @param	fileName	Nome do ficheiro onde ser· guardado as cÈlulas
- * @param	head		Lista de cÈlulas para exportar
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @param	fileName	Nome do ficheiro onde ser√° guardado as c√©lulas
+ * @param	head		Lista de c√©lulas para exportar
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool exportPlan(char fileName[], FileCell* head)
 {

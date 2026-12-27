@@ -1,14 +1,14 @@
-/**
- * @brief	Ficheiro principal da aplicaÁ„o, com menu e chamada de funÁıes.
+Ôªø/**
+ * @brief	Ficheiro principal da aplica√ß√£o, com menu e chamada de fun√ß√µes.
  * @file	main.c
- * @author	LuÌs Pereira
+ * @author	Lu√≠s Pereira
  * @date	15/08/2024
  *
  * -------------------
  *
- * Flexible Job Shop Problem - SoluÁ„o de escalonamento para minimizar o tempo necess·rio
- * na produÁ„o de um determinado produto numa f·brica, que envolve v·rias operaÁıes e
- * a utilizaÁ„o de v·rias m·quinas e seus colaboradores.
+ * Flexible Job Shop Problem - Solu√ß√£o de escalonamento para minimizar o tempo necess√°rio
+ * na produ√ß√£o de um determinado produto numa f√°brica, que envolve v√°rias opera√ß√µes e
+ * a utiliza√ß√£o de v√°rias m√°quinas e seus colaboradores.
  * @see https://github.com/luispereira1999/fjsp
 */
 
@@ -22,7 +22,7 @@
 
 
 /**
-* @brief	FunÁ„o principal do programa
+* @brief	Fun√ß√£o principal do programa
 * @return	Resultado do programa na linha de comandos
 */
 int main()
@@ -34,11 +34,11 @@ int main()
 	Machine* machines = NULL;
 	Operation* operations = NULL;
 
-	// tabela hash das execuÁıes
-	// { NULL } - todos os elementos (ponteiros) da tabela s„o NULL
+	// tabela hash das execu√ß√µes
+	// { NULL } - todos os elementos (ponteiros) da tabela s√£o NULL
 	ExecutionNode* executionsTable[HASH_TABLE_SIZE] = { NULL };
 
-	// matriz do plano de produÁ„o
+	// matriz do plano de produ√ß√£o
 	Cell plan[NUMBER_MACHINES][MAX_TIME];
 	startPlan(plan, -1, -1, -1);
 
@@ -55,28 +55,28 @@ int main()
 		printf("   3 -> Mostrar todos os dados\n");
 		printf("   4 -> Remover todos os dados\n");
 		printf("   5 -> Proposta de escalonamento\n");
-		printf("   6 -> Inserir uma m·quina\n");
-		printf("   7 -> Atualizar nome de uma m·quina\n");
-		printf("   8 -> Remover uma m·quina\n");
+		printf("   6 -> Inserir uma m√°quina\n");
+		printf("   7 -> Atualizar nome de uma m√°quina\n");
+		printf("   8 -> Remover uma m√°quina\n");
 		printf("   9 -> Inserir uma tarefa\n");
 		printf("   10 -> Atualizar nome de uma tarefa\n");
 		printf("   11 -> Remover uma tarefa\n");
-		printf("   12 -> Inserir uma operaÁ„o\n");
-		printf("   13 -> Atualizar nome de uma operaÁ„o\n");
-		printf("   14 -> Atualizar tempo de uma execuÁ„o de operaÁ„o\n");
-		printf("   15 -> Trocar ordem de 2 operaÁıes\n");
-		printf("   16 -> Remover uma operaÁ„o\n");
+		printf("   12 -> Inserir uma opera√ß√£o\n");
+		printf("   13 -> Atualizar nome de uma opera√ß√£o\n");
+		printf("   14 -> Atualizar tempo de uma execu√ß√£o de opera√ß√£o\n");
+		printf("   15 -> Trocar ordem de 2 opera√ß√µes\n");
+		printf("   16 -> Remover uma opera√ß√£o\n");
 		printf("   17 -> Guardar dados\n");
 		printf("   18 -> Sobre\n");
 		printf("   0 -> Sair\n\n");
-		printf("   © LuÌs Pereira | 2022\n\n");
+		printf("   ¬© Lu√≠s Pereira | 2022\n\n");
 		printf("--------------------------------------\n");
-		printf("Escolha uma das opÁıes acima: ");
+		printf("Escolha uma das op√ß√µes acima: ");
 
-		if (!readNumber(&menuOption)) // se n„o introduzir um n˙mero
+		if (!readNumber(&menuOption)) // se n√£o introduzir um n√∫mero
 		{
 			printf("\n");
-			printf("OpÁ„o inv·lida, tente novamente.\n");
+			printf("Op√ß√£o inv√°lida, tente novamente.\n");
 		}
 		else
 		{
@@ -85,8 +85,8 @@ int main()
 			switch (menuOption)
 			{
 			case 1:
-#pragma region opÁ„o 1: carregar dados de exemplo
-				printf("-> OpÁ„o 1. Carregar dados de exemplo\n");
+#pragma region op√ß√£o 1: carregar dados de exemplo
+				printf("-> Op√ß√£o 1. Carregar dados de exemplo\n");
 
 				// definir listas como NULL para limpar os dados
 				cleanJobs(&jobs);
@@ -95,21 +95,21 @@ int main()
 				cleanExecutions_Table(executionsTable);
 				startPlan(plan, -1, -1, -1);
 
-				// carregar listas em memÛria a partir de dados em cÛdigo
+				// carregar listas em mem√≥ria a partir de dados em c√≥digo
 				jobs = readJobs_Example();
 				machines = readMachines_Example();
 				operations = readOperations_Example();
 
-				// carregar tabela hash em memÛria a partir de dados em cÛdigo
+				// carregar tabela hash em mem√≥ria a partir de dados em c√≥digo
 				readExecutions_AtTable_Example(executionsTable);
 
-				printf("Dados carregados em memÛria com sucesso!\n");
+				printf("Dados carregados em mem√≥ria com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 2:
-#pragma region opÁ„o 2: carregar dados
-				printf("-> OpÁ„o 2. Carregar dados\n");
+#pragma region op√ß√£o 2: carregar dados
+				printf("-> Op√ß√£o 2. Carregar dados\n");
 
 				// definir listas como NULL para limpar os dados
 				cleanJobs(&jobs);
@@ -118,25 +118,25 @@ int main()
 				cleanExecutions_Table(executionsTable);
 				startPlan(plan, -1, -1, -1);
 
-				// carregar listas em memÛria a partir de ficheiros .csv
+				// carregar listas em mem√≥ria a partir de ficheiros .csv
 				jobs = readJobs_Text(JOBS_FILENAME_TEXT);
 				machines = readMachines_Text(MACHINES_FILENAME_TEXT);
 				operations = readOperations_Text(OPERATIONS_FILENAME_TEXT);
 
-				// carregar tabela hash em memÛria a partir de um ficheiro .csv
+				// carregar tabela hash em mem√≥ria a partir de um ficheiro .csv
 				readExecutions_AtTable_Text(EXECUTIONS_FILENAME_TEXT, executionsTable);
 
-				// carregar listas em memÛria a partir de ficheiros bin·rios
+				// carregar listas em mem√≥ria a partir de ficheiros bin√°rios
 				//jobs = readJobs_Binary(JOBS_FILENAME_BINARY);
 				//machines = readMachines_Binary(MACHINES_FILENAME_BINARY);
 				//operations = readOperations_Binary(OPERATIONS_FILENAME_BINARY);
 
-				// carregar tabela hash em memÛria a partir de um ficheiro bin·rio
+				// carregar tabela hash em mem√≥ria a partir de um ficheiro bin√°rio
 				//readExecutions_AtTable_Binary(EXECUTIONS_FILENAME_BINARY, executionsTable);
 
 				if (jobs == NULL && machines == NULL && operations == NULL)
 				{
-					printf("N„o existem dados para carregar.\n");
+					printf("N√£o existem dados para carregar.\n");
 					break;
 				}
 
@@ -145,45 +145,45 @@ int main()
 				break;
 
 			case 3:
-#pragma region opÁ„o 3: Mostrar todos os dados
-				printf("-> OpÁ„o 3. Mostrar todos os dados\n");
+#pragma region op√ß√£o 3: Mostrar todos os dados
+				printf("-> Op√ß√£o 3. Mostrar todos os dados\n");
 
 				// mostrar dados na consola
-				printf("M·quinas:\n");
+				printf("M√°quinas:\n");
 				if (!displayMachines(machines))
 				{
-					printf("N„o existem m·quinas.\n");
+					printf("N√£o existem m√°quinas.\n");
 				}
 
 				printf("Tarefas:\n");
 				if (!displayJobs(jobs))
 				{
-					printf("N„o existem tarefas.\n");
+					printf("N√£o existem tarefas.\n");
 				}
 
-				printf("OperaÁıes:\n");
+				printf("Opera√ß√µes:\n");
 				if (!displayOperations(operations))
 				{
-					printf("N„o existem operaÁıes.\n");
+					printf("N√£o existem opera√ß√µes.\n");
 				}
 
-				printf("ExecuÁıes de OperaÁıes:\n");
+				printf("Execu√ß√µes de Opera√ß√µes:\n");
 				if (!displayExecutions_AtTable(executionsTable))
 				{
-					printf("N„o existem execuÁıes de operaÁıes.\n");
+					printf("N√£o existem execu√ß√µes de opera√ß√µes.\n");
 				}
 
 				printf("Plano de escalonamento:\n");
 				if (!displayPlan(plan))
 				{
-					printf("N„o existe um plano de escalonamento.\n");
+					printf("N√£o existe um plano de escalonamento.\n");
 				}
 #pragma endregion
 				break;
 
 			case 4:
-#pragma region opÁ„o 4: Remover todos os dados
-				printf("-> OpÁ„o 4. Remover todos os dados\n");
+#pragma region op√ß√£o 4: Remover todos os dados
+				printf("-> Op√ß√£o 4. Remover todos os dados\n");
 
 				// definir listas como NULL para limpar os dados
 				cleanJobs(&jobs);
@@ -197,31 +197,31 @@ int main()
 				break;
 
 			case 5:
-#pragma region opÁ„o 5: proposta de escalonamento
-				printf("-> OpÁ„o 5. Proposta de escalonamento\n");
+#pragma region op√ß√£o 5: proposta de escalonamento
+				printf("-> Op√ß√£o 5. Proposta de escalonamento\n");
 
-				// carregar todos os dados das execuÁıes para uma lista
+				// carregar todos os dados das execu√ß√µes para uma lista
 				Execution* executions = readExecutions_AtList_Binary(EXECUTIONS_FILENAME_TEXT);
 
-				// obter todos os planos de trabalhos necess·rios para realizar um plano de produÁ„o
+				// obter todos os planos de trabalhos necess√°rios para realizar um plano de produ√ß√£o
 				WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
 
 				int fullTime = getFullTimeOfPlan(workPlans);
-				printf("Tempo total do plano È %d!\n", fullTime);
+				printf("Tempo total do plano √© %d!\n", fullTime);
 
-				// ordenar planos pela posiÁ„o das operaÁıes nos jobs
+				// ordenar planos pela posi√ß√£o das opera√ß√µes nos jobs
 				workPlans = sortWorkPlans_ByJob(workPlans);
 
-				// iniciar um plano de produÁ„o vazio
+				// iniciar um plano de produ√ß√£o vazio
 				startPlan(plan, -1, -1, -1);
 
 				// preencher todo o plano
-				fillAllPlan(plan, workPlans, 24); // teste: 24 = 3 operaÁıes de cada 8 trabalhos
+				fillAllPlan(plan, workPlans, 24); // teste: 24 = 3 opera√ß√µes de cada 8 trabalhos
 
 				// exportar plano para ficheiro .csv
 				FileCell* cells = getCellsToExport(plan);
 
-				// ordenar cÈlulas que ser„o exportadas por m·quinas
+				// ordenar c√©lulas que ser√£o exportadas por m√°quinas
 				cells = sortFileCells_ByMachine(cells);
 
 				// exportar plano para ficheiro .csv
@@ -232,17 +232,17 @@ int main()
 				break;
 
 			case 6:
-#pragma region opÁ„o 6: inserir uma m·quina
-				printf("-> OpÁ„o 6. Inserir uma m·quina\n");
+#pragma region op√ß√£o 6: inserir uma m√°quina
+				printf("-> Op√ß√£o 6. Inserir uma m√°quina\n");
 
-				printf("M·quinas:\n");
+				printf("M√°quinas:\n");
 				if (!displayMachines(machines))
 				{
-					printf("N„o existem m·quinas.\n");
+					printf("N√£o existem m√°quinas.\n");
 				}
 
 				char newMachineName[NAME_SIZE];
-				printf("Introduza o nome da nova m·quina: ");
+				printf("Introduza o nome da nova m√°quina: ");
 				fgets(newMachineName, sizeof(newMachineName), stdin);
 
 				removeNewLine(newMachineName); // remover a nova linha do final da string
@@ -250,83 +250,83 @@ int main()
 				Machine* machine = newMachine(machines, newMachineName);
 				if (machine == NULL)
 				{
-					printf("N„o foi possÌvel adicionar a m·quina.\n");
+					printf("N√£o foi poss√≠vel adicionar a m√°quina.\n");
 					break;
 				}
 
 				machines = insertMachine_AtStart(machines, machine);
-				printf("M·quina adicionada com sucesso!\n");
+				printf("M√°quina adicionada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 7:
-#pragma region opÁ„o 7: atualizar nome de uma m·quina
-				printf("-> OpÁ„o 7. Atualizar nome de uma m·quina\n");
+#pragma region op√ß√£o 7: atualizar nome de uma m√°quina
+				printf("-> Op√ß√£o 7. Atualizar nome de uma m√°quina\n");
 
-				printf("M·quinas:\n");
+				printf("M√°quinas:\n");
 				if (!displayMachines(machines))
 				{
-					printf("N„o existem m·quinas.\n");
+					printf("N√£o existem m√°quinas.\n");
 					break;
 				}
 
 				int machineIdToUpdate;
-				printf("Introduza o ID da m·quina a ser atualizada: ");
+				printf("Introduza o ID da m√°quina a ser atualizada: ");
 				readNumber(&machineIdToUpdate);
 
 				char updatedMachineName[NAME_SIZE];
-				printf("Introduza o novo nome da m·quina: ");
+				printf("Introduza o novo nome da m√°quina: ");
 				fgets(updatedMachineName, sizeof(updatedMachineName), stdin);
 
 				removeNewLine(updatedMachineName);
 
 				if (!updateMachine(&machines, machineIdToUpdate, updatedMachineName))
 				{
-					printf("N„o foi possÌvel atualizar a m·quina.\n");
+					printf("N√£o foi poss√≠vel atualizar a m√°quina.\n");
 					break;
 				}
 
-				printf("M·quina atualizada com sucesso!\n");
+				printf("M√°quina atualizada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 8:
-#pragma region opÁ„o 8: remover uma m·quina
-				printf("-> OpÁ„o 8. Remover uma m·quina\n");
+#pragma region op√ß√£o 8: remover uma m√°quina
+				printf("-> Op√ß√£o 8. Remover uma m√°quina\n");
 
-				printf("M·quinas:\n");
+				printf("M√°quinas:\n");
 				if (!displayMachines(machines))
 				{
-					printf("N„o existem m·quinas.\n");
+					printf("N√£o existem m√°quinas.\n");
 					break;
 				}
 
 				int machineIdToDelete;
-				printf("Introduza o ID da m·quina a ser removida: ");
+				printf("Introduza o ID da m√°quina a ser removida: ");
 				readNumber(&machineIdToDelete);
 
 				if (!deleteMachine(&machines, machineIdToDelete))
 				{
-					printf("N„o foi possÌvel remover a m·quina.\n");
+					printf("N√£o foi poss√≠vel remover a m√°quina.\n");
 					break;
 				}
 
-				printf("M·quina removida com sucesso!\n");
+				printf("M√°quina removida com sucesso!\n");
 
-				// remover todas as execuÁıes de operaÁıes associadas ‡ m·quina
+				// remover todas as execu√ß√µes de opera√ß√µes associadas √† m√°quina
 				deleteExecutions_ByMachine_AtTable(executionsTable, machineIdToDelete);
-				printf("ExecuÁıes de operaÁıes associadas ‡ m·quina removidas com sucesso!\n");
+				printf("Execu√ß√µes de opera√ß√µes associadas √† m√°quina removidas com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 9:
-#pragma region opÁ„o 9: inserir uma tarefa
-				printf("-> OpÁ„o 9. Inserir uma tarefa\n");
+#pragma region op√ß√£o 9: inserir uma tarefa
+				printf("-> Op√ß√£o 9. Inserir uma tarefa\n");
 
 				printf("Tarefas:\n");
 				if (!displayJobs(jobs))
 				{
-					printf("N„o existem tarefas.\n");
+					printf("N√£o existem tarefas.\n");
 				}
 
 				char newJobName[NAME_SIZE];
@@ -338,7 +338,7 @@ int main()
 				Job* job = newJob(jobs, newJobName);
 				if (job == NULL)
 				{
-					printf("N„o foi possÌvel adicionar a tarefa.\n");
+					printf("N√£o foi poss√≠vel adicionar a tarefa.\n");
 					break;
 				}
 
@@ -348,13 +348,13 @@ int main()
 				break;
 
 			case 10:
-#pragma region opÁ„o 10: atualizar nome de uma tarefa
-				printf("-> OpÁ„o 10. Atualizar nome de uma tarefa\n");
+#pragma region op√ß√£o 10: atualizar nome de uma tarefa
+				printf("-> Op√ß√£o 10. Atualizar nome de uma tarefa\n");
 
 				printf("Tarefas:\n");
 				if (!displayJobs(jobs))
 				{
-					printf("N„o existem tarefas.\n");
+					printf("N√£o existem tarefas.\n");
 					break;
 				}
 
@@ -370,7 +370,7 @@ int main()
 
 				if (!updateJob(&jobs, jobIdToUpdate, updatedJobName))
 				{
-					printf("N„o foi possÌvel atualizar a tarefa.\n");
+					printf("N√£o foi poss√≠vel atualizar a tarefa.\n");
 					break;
 				}
 
@@ -379,13 +379,13 @@ int main()
 				break;
 
 			case 11:
-#pragma region opÁ„o 11: remover uma tarefa
-				printf("-> OpÁ„o 11. Remover uma tarefa\n");
+#pragma region op√ß√£o 11: remover uma tarefa
+				printf("-> Op√ß√£o 11. Remover uma tarefa\n");
 
 				printf("Tarefas:\n");
 				if (!displayJobs(jobs))
 				{
-					printf("N„o existem tarefas.\n");
+					printf("N√£o existem tarefas.\n");
 					break;
 				}
 
@@ -395,7 +395,7 @@ int main()
 
 				if (!deleteJob(&jobs, jobIdToDelete))
 				{
-					printf("N„o foi possÌvel remover a tarefa.\n");
+					printf("N√£o foi poss√≠vel remover a tarefa.\n");
 					break;
 				}
 
@@ -405,239 +405,239 @@ int main()
 
 				do
 				{
-					// remover as operaÁıes associadas ‡ tarefa
+					// remover as opera√ß√µes associadas √† tarefa
 					operationDeletedID = deleteOperation_ByJob(&operations, jobIdToDelete);
 
-					// remover as execuÁıes de operaÁıes associadas a cada operaÁ„o
+					// remover as execu√ß√µes de opera√ß√µes associadas a cada opera√ß√£o
 					deleteExecutions_ByOperation_AtTable(executionsTable, operationDeletedID);
 				} while (operationDeletedID != -1);
 
-				printf("OperaÁıes associadas ‡ tarefa removidas com sucesso!\n");
-				printf("ExecuÁıes de OperaÁıes associadas ‡ operaÁ„o removidas com sucesso!\n");
+				printf("Opera√ß√µes associadas √† tarefa removidas com sucesso!\n");
+				printf("Execu√ß√µes de Opera√ß√µes associadas √† opera√ß√£o removidas com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 12:
-#pragma region opÁ„o 12: inserir uma operaÁ„o
-				printf("-> OpÁ„o 12. Inserir uma operaÁ„o\n");
+#pragma region op√ß√£o 12: inserir uma opera√ß√£o
+				printf("-> Op√ß√£o 12. Inserir uma opera√ß√£o\n");
 
-				printf("M·quinas:\n");
+				printf("M√°quinas:\n");
 				if (!displayMachines(machines))
 				{
-					printf("N„o existem m·quinas.\n");
+					printf("N√£o existem m√°quinas.\n");
 				}
 
 				printf("Tarefas:\n");
 				if (!displayJobs(jobs))
 				{
-					printf("N„o existem tarefas.\n");
+					printf("N√£o existem tarefas.\n");
 				}
 
-				printf("OperaÁıes:\n");
+				printf("Opera√ß√µes:\n");
 				if (!displayOperations(operations))
 				{
-					printf("N„o existem operaÁıes.\n");
+					printf("N√£o existem opera√ß√µes.\n");
 				}
 
-				printf("ExecuÁıes de OperaÁıes:\n");
+				printf("Execu√ß√µes de Opera√ß√µes:\n");
 				if (!displayExecutions_AtTable(executionsTable))
 				{
-					printf("N„o existem execuÁıes de operaÁıes.\n");
+					printf("N√£o existem execu√ß√µes de opera√ß√µes.\n");
 				}
 
 				int jobIdToInsertOperation;
-				printf("Introduza o ID da tarefa ‡ qual deseja adicionar a operaÁ„o: ");
+				printf("Introduza o ID da tarefa √† qual deseja adicionar a opera√ß√£o: ");
 				readNumber(&jobIdToInsertOperation);
 
 				int positionToInsertOperation;
-				printf("Introduza a ordem de execuÁ„o da operaÁ„o dentro da tarefa: ");
+				printf("Introduza a ordem de execu√ß√£o da opera√ß√£o dentro da tarefa: ");
 				readNumber(&positionToInsertOperation);
 
 				char newOperationName[NAME_SIZE];
-				printf("Introduza o novo nome da operaÁ„o: ");
+				printf("Introduza o novo nome da opera√ß√£o: ");
 				fgets(newOperationName, sizeof(newOperationName), stdin);
 
 				removeNewLine(newOperationName);
 
 				int machineIdToInsertOperation;
-				printf("Introduza o ID da m·quina onde a operaÁ„o ser· realizada: ");
+				printf("Introduza o ID da m√°quina onde a opera√ß√£o ser√° realizada: ");
 				readNumber(&machineIdToInsertOperation);
 
 				int runtimeToInsertExecution;
-				printf("Introduza o tempo de execuÁ„o associada ‡ execuÁ„o da operaÁ„o: ");
+				printf("Introduza o tempo de execu√ß√£o associada √† execu√ß√£o da opera√ß√£o: ");
 				readNumber(&runtimeToInsertExecution);
 
 				if (!searchJob(jobs, jobIdToInsertOperation) || !searchMachine(machines, machineIdToInsertOperation)
 					|| positionToInsertOperation < 1 || runtimeToInsertExecution < 1)
 				{
-					printf("N„o foi possÌvel adicionar a operaÁ„o. A tarefa e a m·quina tÍm de existir, e a ordem e o tempo tÍm de ser maiores que 0.\n");
+					printf("N√£o foi poss√≠vel adicionar a opera√ß√£o. A tarefa e a m√°quina t√™m de existir, e a ordem e o tempo t√™m de ser maiores que 0.\n");
 					break;
 				}
 
 				Operation* operation = newOperation(operations, jobIdToInsertOperation, positionToInsertOperation, newOperationName);
 				if (operation == NULL)
 				{
-					printf("N„o foi possÌvel adicionar a operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel adicionar a opera√ß√£o.\n");
 					break;
 				}
 
-				// inserir nova operaÁ„o
+				// inserir nova opera√ß√£o
 				operations = insertOperation_AtStart(operations, operation);
-				printf("OperaÁ„o adicionada com sucesso!\n");
+				printf("Opera√ß√£o adicionada com sucesso!\n");
 
 				Execution* execution = newExecution(operation->operationID, machineIdToInsertOperation, runtimeToInsertExecution);
 				if (execution == NULL)
 				{
-					printf("N„o foi possÌvel adicionar a execuÁ„o de operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel adicionar a execu√ß√£o de opera√ß√£o.\n");
 					break;
 				}
 
-				// inserir nova execuÁ„o de uma operaÁ„o
+				// inserir nova execu√ß√£o de uma opera√ß√£o
 				if (insertExecution_AtTable(executionsTable, execution) == NULL)
 				{
 					free(execution);
-					printf("N„o foi possÌvel adicionar a execuÁ„o de operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel adicionar a execu√ß√£o de opera√ß√£o.\n");
 					break;
 				}
 
-				printf("ExecuÁ„o de operaÁ„o adicionada com sucesso!\n");
+				printf("Execu√ß√£o de opera√ß√£o adicionada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 13:
-#pragma region opÁ„o 13: atualizar nome de uma operaÁ„o
-				printf("-> OpÁ„o 13. Atualizar nome de uma operaÁ„o\n");
+#pragma region op√ß√£o 13: atualizar nome de uma opera√ß√£o
+				printf("-> Op√ß√£o 13. Atualizar nome de uma opera√ß√£o\n");
 
-				printf("OperaÁıes:\n");
+				printf("Opera√ß√µes:\n");
 				if (!displayOperations(operations))
 				{
-					printf("N„o existem operaÁıes.\n");
+					printf("N√£o existem opera√ß√µes.\n");
 					break;
 				}
 
 				int operationIdToUpdate;
-				printf("Introduza o ID da operaÁ„o a ser atualizada: ");
+				printf("Introduza o ID da opera√ß√£o a ser atualizada: ");
 				readNumber(&operationIdToUpdate);
 
 				char updatedOperationName[NAME_SIZE];
-				printf("Introduza o novo nome da operaÁ„o: ");
+				printf("Introduza o novo nome da opera√ß√£o: ");
 				fgets(updatedOperationName, sizeof(updatedOperationName), stdin);
 
 				removeNewLine(updatedOperationName);
 
 				if (!updateOperation_Name(&operations, operationIdToUpdate, updatedOperationName))
 				{
-					printf("N„o foi possÌvel atualizar a operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel atualizar a opera√ß√£o.\n");
 					break;
 				}
 
-				printf("OpereÁ„o atualizada com sucesso!\n");
+				printf("Opere√ß√£o atualizada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 14:
-#pragma region opÁ„o 14: atualizar tempo de uma execuÁ„o de operaÁ„o
-				printf("-> OpÁ„o 14. Atualizar tempo de uma execuÁ„o de operaÁ„o\n");
+#pragma region op√ß√£o 14: atualizar tempo de uma execu√ß√£o de opera√ß√£o
+				printf("-> Op√ß√£o 14. Atualizar tempo de uma execu√ß√£o de opera√ß√£o\n");
 
-				printf("ExecuÁıes de OperaÁıes:\n");
+				printf("Execu√ß√µes de Opera√ß√µes:\n");
 				if (!displayExecutions_AtTable(executionsTable))
 				{
-					printf("N„o existem execuÁıes de operaÁıes.\n");
+					printf("N√£o existem execu√ß√µes de opera√ß√µes.\n");
 				}
 
 				int operationIdToUpdateRuntime;
-				printf("Introduza o ID da operaÁ„o: ");
+				printf("Introduza o ID da opera√ß√£o: ");
 				readNumber(&operationIdToUpdateRuntime);
 
 				int machineIdToUpdateRuntime;
-				printf("Introduza o ID da m·quina: ");
+				printf("Introduza o ID da m√°quina: ");
 				readNumber(&machineIdToUpdateRuntime);
 
 				int runtimeToUpdateRuntime;
-				printf("Introduza o novo tempo de execuÁ„o: ");
+				printf("Introduza o novo tempo de execu√ß√£o: ");
 				readNumber(&runtimeToUpdateRuntime);
 
 				if (!updateRuntime_ByOperation_AtTable(executionsTable, operationIdToUpdateRuntime, machineIdToUpdateRuntime, runtimeToUpdateRuntime))
 				{
-					printf("N„o foi possÌvel atualizar a execuÁ„o de operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel atualizar a execu√ß√£o de opera√ß√£o.\n");
 					break;
 				}
 
-				printf("ExecuÁ„o de operaÁ„o atualizada com sucesso!\n");
+				printf("Execu√ß√£o de opera√ß√£o atualizada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 15:
-#pragma region opÁ„o 15: trocar ordem de 2 operaÁıes
-				printf("-> OpÁ„o 15. Trocar ordem de 2 operaÁıes\n");
+#pragma region op√ß√£o 15: trocar ordem de 2 opera√ß√µes
+				printf("-> Op√ß√£o 15. Trocar ordem de 2 opera√ß√µes\n");
 
-				printf("OperaÁıes:\n");
+				printf("Opera√ß√µes:\n");
 				if (!displayOperations(operations))
 				{
-					printf("N„o existem operaÁıes.\n");
+					printf("N√£o existem opera√ß√µes.\n");
 					break;
 				}
 
 				int jobIdToUpdatePositions;
-				printf("Introduza o ID da tarefa que as posiÁıes fazem parte: ");
+				printf("Introduza o ID da tarefa que as posi√ß√µes fazem parte: ");
 				readNumber(&jobIdToUpdatePositions);
 
 				int operation1IdToUpdate;
-				printf("Introduza o ID da 1∫ operaÁ„o para trocar: ");
+				printf("Introduza o ID da 1¬∫ opera√ß√£o para trocar: ");
 				readNumber(&operation1IdToUpdate);
 
 				int operation2IdToUpdate;
-				printf("Introduza o ID da 2∫ operaÁ„o para trocar: ");
+				printf("Introduza o ID da 2¬∫ opera√ß√£o para trocar: ");
 				readNumber(&operation2IdToUpdate);
 
 				if (!updateOperation_Position(&operations, jobIdToUpdatePositions, operation1IdToUpdate, operation2IdToUpdate))
 				{
-					printf("N„o foi possÌvel trocar a ordem das operaÁıes.\n");
+					printf("N√£o foi poss√≠vel trocar a ordem das opera√ß√µes.\n");
 					break;
 				}
 
-				printf("Ordem das operaÁıes trocadas com sucesso!\n");
+				printf("Ordem das opera√ß√µes trocadas com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 16:
-#pragma region opÁ„o 16: remover uma operaÁ„o
-				printf("-> OpÁ„o 16. Remover uma operaÁ„o\n");
+#pragma region op√ß√£o 16: remover uma opera√ß√£o
+				printf("-> Op√ß√£o 16. Remover uma opera√ß√£o\n");
 
-				printf("OperaÁıes:\n");
+				printf("Opera√ß√µes:\n");
 				if (!displayOperations(operations))
 				{
-					printf("N„o existem operaÁıes.\n");
+					printf("N√£o existem opera√ß√µes.\n");
 					break;
 				}
 
 				int operationIdToDelete;
-				printf("Introduza o ID da operaÁ„o a ser removida: ");
+				printf("Introduza o ID da opera√ß√£o a ser removida: ");
 				readNumber(&operationIdToDelete);
 
-				// remover operaÁ„o
+				// remover opera√ß√£o
 				if (!deleteOperation(&operations, operationIdToDelete))
 				{
-					printf("N„o foi possÌvel remover a operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel remover a opera√ß√£o.\n");
 					break;
 				}
 
-				printf("OperaÁ„o removida com sucesso!\n");
+				printf("Opera√ß√£o removida com sucesso!\n");
 
-				// remover execuÁıes de operaÁıes associadas ‡ operaÁ„o
+				// remover execu√ß√µes de opera√ß√µes associadas √† opera√ß√£o
 				if (!deleteExecutions_ByOperation_AtTable(executionsTable, operationIdToDelete))
 				{
-					printf("N„o foi possÌvel remover as execuÁıes de operaÁıes associadas ‡ operaÁ„o.\n");
+					printf("N√£o foi poss√≠vel remover as execu√ß√µes de opera√ß√µes associadas √† opera√ß√£o.\n");
 					break;
 				}
 
-				printf("ExecuÁıes de operaÁıes associadas ‡ operaÁ„o removidas com sucesso!\n");
+				printf("Execu√ß√µes de opera√ß√µes associadas √† opera√ß√£o removidas com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 17:
-#pragma region opÁ„o 17: guardar dados
-				printf("-> OpÁ„o 17. Guardar dados\n");
+#pragma region op√ß√£o 17: guardar dados
+				printf("-> Op√ß√£o 17. Guardar dados\n");
 
 				// guardar os dados em ficheiros .csv
 				writeJobs_Text(JOBS_FILENAME_TEXT, jobs);
@@ -645,7 +645,7 @@ int main()
 				writeOperations_Text(OPERATIONS_FILENAME_TEXT, operations);
 				writeExecutions_AtTable_Text(EXECUTIONS_FILENAME_TEXT, executionsTable);
 
-				// guardar os dados em ficheiros bin·rios
+				// guardar os dados em ficheiros bin√°rios
 				//writeJobs_Binary(JOBS_FILENAME_BINARY, jobs);
 				//writeMachines_Binary(MACHINES_FILENAME_BINARY, machines);
 				//writeOperations_Binary(OPERATIONS_FILENAME_BINARY, operations);
@@ -656,21 +656,21 @@ int main()
 				break;
 
 			case 18:
-#pragma region opÁ„o 18: sobre
-				printf("-> OpÁ„o 18. Sobre\n");
+#pragma region op√ß√£o 18: sobre
+				printf("-> Op√ß√£o 18. Sobre\n");
 
-				printf("Flexible Job Shop Problem - SoluÁ„o de escalonamento para minimizar o tempo necess·rio na produÁ„o de um determinado produto numa f·brica, que envolve v·rias operaÁıes e a utilizaÁ„o de v·rias m·quinas e seus colaboradores.\n");
-				printf("Neste contexto, uma tarefa (trabalho) refere-se ‡ produÁ„o de um produto e uma operaÁ„o a cada um dos passos dessa produÁ„o, feitos por ordem e cada um numa das m·quinas capazes de o executar.\n");
-				printf("Projeto desenvolvido na unidade curricular Estruturas de Dados AvanÁadas, no ‚mbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto PolitÈcnico do C·vado e do Ave, a 14 atÈ 31 de marÁo de 2022, durante o 2∫ semestre do 1∫ ano de curso.\n");
+				printf("Flexible Job Shop Problem - Solu√ß√£o de escalonamento para minimizar o tempo necess√°rio na produ√ß√£o de um determinado produto numa f√°brica, que envolve v√°rias opera√ß√µes e a utiliza√ß√£o de v√°rias m√°quinas e seus colaboradores.\n");
+				printf("Neste contexto, uma tarefa (trabalho) refere-se √† produ√ß√£o de um produto e uma opera√ß√£o a cada um dos passos dessa produ√ß√£o, feitos por ordem e cada um numa das m√°quinas capazes de o executar.\n");
+				printf("Projeto desenvolvido na unidade curricular Estruturas de Dados Avan√ßadas, no √¢mbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto Polit√©cnico do C√°vado e do Ave, a 14 at√© 31 de mar√ßo de 2022, durante o 2¬∫ semestre do 1¬∫ ano de curso.\n");
 #pragma endregion
 				break;
 
 			case 0:
-				printf("AtÈ ‡ prÛxima!\n");
+				printf("At√© √† pr√≥xima!\n");
 				break;
 
 			default:
-				printf("OpÁ„o inv·lida. Tente novamente.\n");
+				printf("Op√ß√£o inv√°lida. Tente novamente.\n");
 				break;
 			}
 		}
@@ -678,7 +678,7 @@ int main()
 		printf("\n");
 	} while (menuOption != 0 && !feof(stdin));
 
-	// libertar memÛria das estruturas din‚micas antes de fechar o programa
+	// libertar mem√≥ria das estruturas din√¢micas antes de fechar o programa
 	cleanJobs(&jobs);
 	cleanMachines(&machines);
 	cleanOperations(&operations);

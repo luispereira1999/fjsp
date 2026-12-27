@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funÁıes relativas aos trabalhos.
+Ôªø/**
+ * @brief	Ficheiro com todas as fun√ß√µes relativas aos trabalhos.
  * @file	jobs.c
- * @author	LuÌs Pereira
+ * @author	Lu√≠s Pereira
  * @date	15/08/2024
 */
 
@@ -20,7 +20,7 @@
 */
 Job* newJob(Job* head, const char* name)
 {
-	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoÁ„o
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remo√ß√£o
 	int nextId = 1;
 	while (searchJob(head, nextId))
 	{
@@ -28,7 +28,7 @@ Job* newJob(Job* head, const char* name)
 	}
 
 	Job* new = (Job*)malloc(sizeof(Job));
-	if (new == NULL) // se n„o houver memÛria para alocar
+	if (new == NULL) // se n√£o houver mem√≥ria para alocar
 	{
 		return NULL;
 	}
@@ -36,21 +36,21 @@ Job* newJob(Job* head, const char* name)
 	new->id = nextId;
 	strncpy(new->name, name, NAME_SIZE - 1);
 	new->name[NAME_SIZE - 1] = '\0'; // assegura que o nome termina com '\0'
-	new->next = NULL; // o prÛximo elemento È associado na funÁ„o insert
+	new->next = NULL; // o pr√≥ximo elemento √© associado na fun√ß√£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir novo trabalho no inÌcio da lista de trabalhos
+ * @brief	Inserir novo trabalho no in√≠cio da lista de trabalhos
  * @param	head	Lista de trabalhos
  * @param	new		Novo trabalho
  * @return	A lista de trabalhos atualizada
 */
 Job* insertJob_AtStart(Job* head, Job* new)
 {
-	if (searchJob(head, new->id)) // n„o permitir inserir um novo com o mesmo ID
+	if (searchJob(head, new->id)) // n√£o permitir inserir um novo com o mesmo ID
 	{
 		return head;
 	}
@@ -74,7 +74,7 @@ Job* insertJob_AtStart(Job* head, Job* new)
  * @param	head		Apontador para a lista de trabalhos
  * @param	id			Identificador do trabalho a ser atualizado
  * @param	newName		Novo nome para o trabalho
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool updateJob(Job* head[], int id, const char* newName)
 {
@@ -83,7 +83,7 @@ bool updateJob(Job* head[], int id, const char* newName)
 		return false;
 	}
 
-	if (!searchJob(*head, id)) // se o trabalho n„o existir
+	if (!searchJob(*head, id)) // se o trabalho n√£o existir
 	{
 		return false;
 	}
@@ -109,7 +109,7 @@ bool updateJob(Job* head[], int id, const char* newName)
  * @brief	Remover um trabalho da lista de trabalhos
  * @param	head	Apontador para a lista de trabalhos
  * @param	id		Identificador do trabalho
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool deleteJob(Job* head[], int id)
 {
@@ -121,7 +121,7 @@ bool deleteJob(Job* head[], int id)
 	Job* current = *head;
 	Job* previous = NULL;
 
-	if (current != NULL && current->id == id) // se o elemento que ser· apagado È o primeiro da lista
+	if (current != NULL && current->id == id) // se o elemento que ser√° apagado √© o primeiro da lista
 	{
 		*head = current->next;
 		free(current);
@@ -134,7 +134,7 @@ bool deleteJob(Job* head[], int id)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento n„o foi encontrado
+	if (current == NULL) // se o elemento n√£o foi encontrado
 	{
 		return false;
 	}
@@ -147,7 +147,7 @@ bool deleteJob(Job* head[], int id)
 
 
 /**
- * @brief	Ler lista de trabalhos a partir do cÛdigo
+ * @brief	Ler lista de trabalhos a partir do c√≥digo
  * @return	A lista de trabalhos
 */
 Job* readJobs_Example()
@@ -169,7 +169,7 @@ Job* readJobs_Example()
 
 
 /**
- * @brief	Ler lista de trabalhos de ficheiro bin·rio
+ * @brief	Ler lista de trabalhos de ficheiro bin√°rio
  * @param	fileName	Nome do ficheiro para ler a lista
  * @return	A lista de trabalhos
 */
@@ -183,9 +183,9 @@ Job* readJobs_Binary(char fileName[])
 
 	Job* head = NULL;
 	Job* current = NULL;
-	FileJob currentInFile; // È a mesma estrutura mas sem o campo *next, uma vez que esse campo n„o È armazenado no ficheiro
+	FileJob currentInFile; // √© a mesma estrutura mas sem o campo *next, uma vez que esse campo n√£o √© armazenado no ficheiro
 
-	while (fread(&currentInFile, sizeof(FileJob), 1, file)) // lÍ todos os registos do ficheiro e guarda na lista
+	while (fread(&currentInFile, sizeof(FileJob), 1, file)) // l√™ todos os registos do ficheiro e guarda na lista
 	{
 		current = newJob(head, currentInFile.name);
 		if (current == NULL)
@@ -204,7 +204,7 @@ Job* readJobs_Binary(char fileName[])
 
 
 /**
- * @brief	Carrega dados dos trabalhos de um ficheiro .csv para uma lista em memÛria
+ * @brief	Carrega dados dos trabalhos de um ficheiro .csv para uma lista em mem√≥ria
  * @param	fileName	Nome do ficheiro
  * @return	A lista de trabalhos do ficheiro .csv
 */
@@ -225,7 +225,7 @@ Job* readJobs_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabeÁalho do .csv
+		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabe√ßalho do .csv
 		{
 			job = (Job*)malloc(sizeof(Job));
 			if (job == NULL)
@@ -250,10 +250,10 @@ Job* readJobs_Text(char fileName[])
 
 
 /**
- * @brief	Armazenar lista de trabalhos em ficheiro bin·rio
+ * @brief	Armazenar lista de trabalhos em ficheiro bin√°rio
  * @param	fileName	Nome do ficheiro para armazenar a lista
  * @param	head		Lista de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool writeJobs_Binary(char fileName[], Job* head)
 {
@@ -269,7 +269,7 @@ bool writeJobs_Binary(char fileName[], Job* head)
 	}
 
 	Job* current = head;
-	FileJob currentInFile; // È a mesma estrutura mas sem o campo *next, uma vez que esse campo n„o È armazenado no ficheiro
+	FileJob currentInFile; // √© a mesma estrutura mas sem o campo *next, uma vez que esse campo n√£o √© armazenado no ficheiro
 
 	while (current != NULL)
 	{
@@ -291,7 +291,7 @@ bool writeJobs_Binary(char fileName[], Job* head)
  * @brief	Armazenar lista de trabalhos em ficheiro de texto
  * @param	fileName	Nome do ficheiro para armazenar a lista
  * @param	head		Lista de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool writeJobs_Text(char fileName[], Job* head)
 {
@@ -303,7 +303,7 @@ bool writeJobs_Text(char fileName[], Job* head)
 
 	Job* current = head;
 
-	fprintf(file, "ID;Nome\n"); // escreve o cabeÁalho do .csv
+	fprintf(file, "ID;Nome\n"); // escreve o cabe√ßalho do .csv
 
 	while (current != NULL)
 	{
@@ -320,7 +320,7 @@ bool writeJobs_Text(char fileName[], Job* head)
 /**
  * @brief	Mostrar a lista de trabalhos na consola
  * @param	head	Lista de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool displayJobs(Job* head)
 {
@@ -345,7 +345,7 @@ bool displayJobs(Job* head)
  * @brief	Procurar por um trabalho na lista de trabalhos
  * @param	head	Lista de trabalhos
  * @param	id		Identificador do trabalho
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool searchJob(Job* head, int id)
 {
@@ -370,7 +370,7 @@ bool searchJob(Job* head, int id)
 
 
 /**
- * @brief	Contar o n˙mero de trabalhos existentes na lista de trabalhos
+ * @brief	Contar o n√∫mero de trabalhos existentes na lista de trabalhos
  * @param	head	Lista de trabalhos
  * @return	Quantidade de trabalhos
 */
@@ -395,9 +395,9 @@ int countJobs(Job* head)
 
 
 /**
- * @brief	Limpar a lista de trabalhos da memÛria
+ * @brief	Limpar a lista de trabalhos da mem√≥ria
  * @param	head	Apontador para a lista de trabalhos
- * @return	Booleano para o resultado da funÁ„o (se funcionou ou n„o)
+ * @return	Booleano para o resultado da fun√ß√£o (se funcionou ou n√£o)
 */
 bool cleanJobs(Job* head[])
 {

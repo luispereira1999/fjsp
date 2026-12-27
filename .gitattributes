@@ -1,0 +1,2 @@
+# os .csv ficam em Windows-1252 no disco, por causa da consola, e em UTF-8 no Git
+*.csv text working-tree-encoding=windows-1252

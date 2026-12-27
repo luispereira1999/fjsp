@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funções que podem ser reutilizadas em vários sítios do projeto.
+ï»¿/**
+ * @brief	Ficheiro com todas as funÃ§Ãµes que podem ser reutilizadas em vÃ¡rios sÃ­tios do projeto.
  * @file	utils.c
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 
@@ -33,9 +33,9 @@ bool removeNewLine(char* text)
 
 
 /**
- * @brief	Ler um número inteiro da consola e limpar o resto da linha
- * @param	number	Apontador para guardar o número lido (fica a -1 se não for introduzido um número)
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Ler um nÃºmero inteiro da consola e limpar o resto da linha
+ * @param	number	Apontador para guardar o nÃºmero lido (fica a -1 se nÃ£o for introduzido um nÃºmero)
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool readNumber(int* number)
 {

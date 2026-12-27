@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as funções relativas às execuções de operações com listas e hash table.
+ï»¿/**
+ * @brief	Ficheiro com todas as funÃ§Ãµes relativas Ã s execuÃ§Ãµes de operaÃ§Ãµes com listas e hash table.
  * @file	executions.c
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 
@@ -15,16 +15,16 @@
 #pragma region listas
 
 /**
- * @brief	Criar nova execução de operação
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
- * @param	runtime			Unidades de tempo necessárias para a execução da operação
- * @return	Nova execução de operação
+ * @brief	Criar nova execuÃ§Ã£o de operaÃ§Ã£o
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
+ * @param	runtime			Unidades de tempo necessÃ¡rias para a execuÃ§Ã£o da operaÃ§Ã£o
+ * @return	Nova execuÃ§Ã£o de operaÃ§Ã£o
 */
 Execution* newExecution(int operationID, int machineID, int runtime)
 {
 	Execution* new = (Execution*)malloc(sizeof(Execution));
-	if (new == NULL) // se não houver memória para alocar
+	if (new == NULL) // se nÃ£o houver memÃ³ria para alocar
 	{
 		return NULL;
 	}
@@ -32,21 +32,21 @@ Execution* newExecution(int operationID, int machineID, int runtime)
 	new->operationID = operationID;
 	new->machineID = machineID;
 	new->runtime = runtime;
-	new->next = NULL; // o próximo elemento é associado na função insert
+	new->next = NULL; // o prÃ³ximo elemento Ã© associado na funÃ§Ã£o insert
 
 	return new;
 }
 
 
 /**
- * @brief	Inserir nova execução no início da lista de execuções de operações
- * @param	head	Lista de execuções de operações
- * @param	new		Nova execução
- * @return	A lista de execuções de operações atualizada
+ * @brief	Inserir nova execuÃ§Ã£o no inÃ­cio da lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	head	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	new		Nova execuÃ§Ã£o
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes atualizada
 */
 Execution* insertExecution_AtStart_AtList(Execution* head, Execution* new)
 {
-	if (searchExecution_AtList(head, new->operationID, new->machineID)) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
+	if (searchExecution_AtList(head, new->operationID, new->machineID)) // nÃ£o permitir inserir uma nova com o mesmo ID de operaÃ§Ã£o e ID de mÃ¡quina
 	{
 		return head;
 	}
@@ -66,21 +66,21 @@ Execution* insertExecution_AtStart_AtList(Execution* head, Execution* new)
 
 
 /**
- * @brief	Inserir execução ordenada pelo ID da operação na lista de execuções
- * @param	head	Lista de execuções de operações
- * @param	new		Nova execução
- * @return	A lista de execuções de operações atualizada
+ * @brief	Inserir execuÃ§Ã£o ordenada pelo ID da operaÃ§Ã£o na lista de execuÃ§Ãµes
+ * @param	head	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	new		Nova execuÃ§Ã£o
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes atualizada
 */
 Execution* insertExecution_ByOperation_AtList(Execution* head, Execution* new)
 {
-	if (searchExecution_AtList(head, new->operationID, new->machineID)) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
+	if (searchExecution_AtList(head, new->operationID, new->machineID)) // nÃ£o permitir inserir uma nova com o mesmo ID de operaÃ§Ã£o e ID de mÃ¡quina
 	{
 		return head;
 	}
 
 	if (head == NULL)
 	{
-		head = new; // inserir no início
+		head = new; // inserir no inÃ­cio
 	}
 	else
 	{
@@ -111,12 +111,12 @@ Execution* insertExecution_ByOperation_AtList(Execution* head, Execution* new)
 
 
 /**
- * @brief	Atualizar as unidades de tempo necessárias para a execução de uma operação
- * @param	head			Apontador para a lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
+ * @brief	Atualizar as unidades de tempo necessÃ¡rias para a execuÃ§Ã£o de uma operaÃ§Ã£o
+ * @param	head			Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
  * @param	runtime			Unidades de tempo
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool updateRuntime_AtList(Execution* head[], int operationID, int machineID, int runtime)
 {
@@ -125,7 +125,7 @@ bool updateRuntime_AtList(Execution* head[], int operationID, int machineID, int
 		return false;
 	}
 
-	if (!searchExecution_AtList(*head, operationID, machineID)) // se não existir a execução de operação para remover
+	if (!searchExecution_AtList(*head, operationID, machineID)) // se nÃ£o existir a execuÃ§Ã£o de operaÃ§Ã£o para remover
 	{
 		return false;
 	}
@@ -147,10 +147,10 @@ bool updateRuntime_AtList(Execution* head[], int operationID, int machineID, int
 
 
 /**
- * @brief	Remover execução de operação pelo identificador da operação
- * @param	head			Apontador para a lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Remover execuÃ§Ã£o de operaÃ§Ã£o pelo identificador da operaÃ§Ã£o
+ * @param	head			Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool deleteExecution_ByOperation_AtList(Execution* head[], int operationID)
 {
@@ -159,7 +159,7 @@ bool deleteExecution_ByOperation_AtList(Execution* head[], int operationID)
 		return false;
 	}
 
-	if (!searchExecution_ByOperation_AtList(*head, operationID)) // se não existir a execução de operação para remover
+	if (!searchExecution_ByOperation_AtList(*head, operationID)) // se nÃ£o existir a execuÃ§Ã£o de operaÃ§Ã£o para remover
 	{
 		return false;
 	}
@@ -167,7 +167,7 @@ bool deleteExecution_ByOperation_AtList(Execution* head[], int operationID)
 	Execution* current = *head;
 	Execution* previous = NULL;
 
-	if (current != NULL && current->operationID == operationID) // se o elemento que será apagado é o primeiro da lista
+	if (current != NULL && current->operationID == operationID) // se o elemento que serÃ¡ apagado Ã© o primeiro da lista
 	{
 		*head = current->next;
 		free(current);
@@ -180,7 +180,7 @@ bool deleteExecution_ByOperation_AtList(Execution* head[], int operationID)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento não foi encontrado
+	if (current == NULL) // se o elemento nÃ£o foi encontrado
 	{
 		return false;
 	}
@@ -193,10 +193,10 @@ bool deleteExecution_ByOperation_AtList(Execution* head[], int operationID)
 
 
 /**
- * @brief	Remover execução de operação pelo identificador da máquina
- * @param	head			Apontador para a lista de execuções de operações
- * @param	machineID		Identificador da máquina
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Remover execuÃ§Ã£o de operaÃ§Ã£o pelo identificador da mÃ¡quina
+ * @param	head			Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool deleteExecution_ByMachine_AtList(Execution* head[], int machineID)
 {
@@ -205,7 +205,7 @@ bool deleteExecution_ByMachine_AtList(Execution* head[], int machineID)
 		return false;
 	}
 
-	if (!searchExecution_ByMachine_AtList(*head, machineID)) // se não existir a execução de operação para remover
+	if (!searchExecution_ByMachine_AtList(*head, machineID)) // se nÃ£o existir a execuÃ§Ã£o de operaÃ§Ã£o para remover
 	{
 		return false;
 	}
@@ -213,7 +213,7 @@ bool deleteExecution_ByMachine_AtList(Execution* head[], int machineID)
 	Execution* current = *head;
 	Execution* previous = NULL;
 
-	if (current != NULL && current->machineID == machineID) // se o elemento que será apagado é o primeiro da lista
+	if (current != NULL && current->machineID == machineID) // se o elemento que serÃ¡ apagado Ã© o primeiro da lista
 	{
 		*head = current->next;
 		free(current);
@@ -226,7 +226,7 @@ bool deleteExecution_ByMachine_AtList(Execution* head[], int machineID)
 		current = current->next;
 	}
 
-	if (current == NULL) // se o elemento não foi encontrado
+	if (current == NULL) // se o elemento nÃ£o foi encontrado
 	{
 		return false;
 	}
@@ -239,15 +239,15 @@ bool deleteExecution_ByMachine_AtList(Execution* head[], int machineID)
 
 
 /**
- * @brief	Ler lista de execuções de operações a partir do código
- * @return	A lista de execuções de operações
+ * @brief	Ler lista de execuÃ§Ãµes de operaÃ§Ãµes a partir do cÃ³digo
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes
 */
 Execution* readExecutions_AtList_Example()
 {
 	Execution* executions = NULL;
 	Execution* execution = NULL;
 
-	// execuções de operações do trabalho 1
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 1
 	execution = newExecution(1, 1, 4);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 	execution = newExecution(1, 3, 5);
@@ -267,7 +267,7 @@ Execution* readExecutions_AtList_Example()
 	execution = newExecution(4, 4, 4);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 2
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 2
 	execution = newExecution(5, 1, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 	execution = newExecution(5, 4, 5);
@@ -287,7 +287,7 @@ Execution* readExecutions_AtList_Example()
 	execution = newExecution(8, 3, 7);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 3
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 3
 	execution = newExecution(9, 2, 7);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 	execution = newExecution(9, 3, 6);
@@ -299,7 +299,7 @@ Execution* readExecutions_AtList_Example()
 	execution = newExecution(10, 2, 7);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 4
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 4
 	execution = newExecution(11, 1, 4);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 	execution = newExecution(11, 3, 3);
@@ -317,14 +317,14 @@ Execution* readExecutions_AtList_Example()
 	execution = newExecution(13, 3, 6);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	return executions; // 31 execuções de operações
+	return executions; // 31 execuÃ§Ãµes de operaÃ§Ãµes
 }
 
 
 /**
- * @brief	Ler lista de execuções de operações de ficheiro binário
+ * @brief	Ler lista de execuÃ§Ãµes de operaÃ§Ãµes de ficheiro binÃ¡rio
  * @param	fileName	Nome do ficheiro para ler a lista
- * @return	A lista de execuções de operações
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes
 */
 Execution* readExecutions_AtList_Binary(char fileName[])
 {
@@ -336,9 +336,9 @@ Execution* readExecutions_AtList_Binary(char fileName[])
 
 	Execution* head = NULL;
 	Execution* current = NULL;
-	FileExecution currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
+	FileExecution currentInFile; // Ã© a mesma estrutura mas sem o campo *next, uma vez que esse campo nÃ£o Ã© armazenado no ficheiro
 
-	while (fread(&currentInFile, sizeof(FileExecution), 1, file)) // lê todos os registos do ficheiro e guarda na lista
+	while (fread(&currentInFile, sizeof(FileExecution), 1, file)) // lÃª todos os registos do ficheiro e guarda na lista
 	{
 		current = newExecution(currentInFile.operationID, currentInFile.machineID, currentInFile.runtime);
 		head = insertExecution_AtStart_AtList(head, current);
@@ -351,9 +351,9 @@ Execution* readExecutions_AtList_Binary(char fileName[])
 
 
 /**
- * @brief	Carrega dados das execuções de operações de um ficheiro .csv para uma lista em memória
+ * @brief	Carrega dados das execuÃ§Ãµes de operaÃ§Ãµes de um ficheiro .csv para uma lista em memÃ³ria
  * @param	fileName		Nome do ficheiro
- * @return	A lista de execuções de operações
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes
 */
 Execution* readExecutions_AtList_Text(char fileName[])
 {
@@ -373,7 +373,7 @@ Execution* readExecutions_AtList_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeÃ§alho do .csv
 		{
 			execution = newExecution(operationID, machineID, runtime);
 			if (execution == NULL)
@@ -393,10 +393,10 @@ Execution* readExecutions_AtList_Text(char fileName[])
 
 
 /**
- * @brief	Armazenar lista de execuções de operações em ficheiro binário
+ * @brief	Armazenar lista de execuÃ§Ãµes de operaÃ§Ãµes em ficheiro binÃ¡rio
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	head		Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeExecutions_AtList_Binary(char fileName[], Execution* head)
 {
@@ -412,7 +412,7 @@ bool writeExecutions_AtList_Binary(char fileName[], Execution* head)
 	}
 
 	Execution* current = head;
-	FileExecution currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
+	FileExecution currentInFile; // Ã© a mesma estrutura mas sem o campo *next, uma vez que esse campo nÃ£o Ã© armazenado no ficheiro
 
 	while (current != NULL)
 	{
@@ -432,10 +432,10 @@ bool writeExecutions_AtList_Binary(char fileName[], Execution* head)
 
 
 /**
- * @brief	Armazenar lista de execuções de operações em ficheiro de texto
+ * @brief	Armazenar lista de execuÃ§Ãµes de operaÃ§Ãµes em ficheiro de texto
  * @param	fileName	Nome do ficheiro para armazenar a lista
- * @param	head		Lista de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	head		Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeExecutions_AtList_Text(char fileName[], Execution* head)
 {
@@ -452,7 +452,7 @@ bool writeExecutions_AtList_Text(char fileName[], Execution* head)
 
 	Execution* current = head;
 
-	fprintf(file, "ID da Operação;ID da Máquina;Tempo de Execução\n"); // escreve o cabeçalho do .csv
+	fprintf(file, "ID da OperaÃ§Ã£o;ID da MÃ¡quina;Tempo de ExecuÃ§Ã£o\n"); // escreve o cabeÃ§alho do .csv
 
 	while (current != NULL)
 	{
@@ -467,9 +467,9 @@ bool writeExecutions_AtList_Text(char fileName[], Execution* head)
 
 
 /**
- * @brief	Mostrar a lista de execuções de operações na consola
- * @param	head	Lista de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Mostrar a lista de execuÃ§Ãµes de operaÃ§Ãµes na consola
+ * @param	head	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool displayExecutions_AtList(Execution* head)
 {
@@ -482,7 +482,7 @@ bool displayExecutions_AtList(Execution* head)
 
 	while (current != NULL)
 	{
-		printf("ID da Operação: %d, ID da Máquina: %d, Tempo de Execução: %d;\n", current->operationID, current->machineID, current->runtime);
+		printf("ID da OperaÃ§Ã£o: %d, ID da MÃ¡quina: %d, Tempo de ExecuÃ§Ã£o: %d;\n", current->operationID, current->machineID, current->runtime);
 		current = current->next;
 	}
 
@@ -491,11 +491,11 @@ bool displayExecutions_AtList(Execution* head)
 
 
 /**
- * @brief	Procurar por uma execução na lista de execuções de operações
- * @param	head			Lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Procurar por uma execuÃ§Ã£o na lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	head			Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool searchExecution_AtList(Execution* head, int operationID, int machineID)
 {
@@ -521,10 +521,10 @@ bool searchExecution_AtList(Execution* head, int operationID, int machineID)
 
 
 /**
- * @brief	Procurar por uma execução através do identificador da operação, na lista de execuções de operações
- * @param	head			Lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Procurar por uma execuÃ§Ã£o atravÃ©s do identificador da operaÃ§Ã£o, na lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	head			Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool searchExecution_ByOperation_AtList(Execution* head, int operationID)
 {
@@ -549,10 +549,10 @@ bool searchExecution_ByOperation_AtList(Execution* head, int operationID)
 
 
 /**
- * @brief	Procurar por uma execução através do identificador da máquina, na lista de execuções de operações
- * @param	head			Lista de execuções de operações
- * @param	machineID		Identificador da máquina
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Procurar por uma execuÃ§Ã£o atravÃ©s do identificador da mÃ¡quina, na lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	head			Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool searchExecution_ByMachine_AtList(Execution* head, int machineID)
 {
@@ -577,9 +577,9 @@ bool searchExecution_ByMachine_AtList(Execution* head, int machineID)
 
 
 /**
- * @brief	Ordenar lista de execuções de operações por ordem crescente do identificador da operação
- * @param	head	Lista de execuções de operações
- * @return	A lista de execuções de operações ordenada
+ * @brief	Ordenar lista de execuÃ§Ãµes de operaÃ§Ãµes por ordem crescente do identificador da operaÃ§Ã£o
+ * @param	head	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	A lista de execuÃ§Ãµes de operaÃ§Ãµes ordenada
 */
 Execution* sortExecutions_ByOperation_AtList(Execution* head)
 {
@@ -604,11 +604,11 @@ Execution* sortExecutions_ByOperation_AtList(Execution* head)
 
 
 /**
- * @brief	Obter uma execução na lista de execuções de operações
- * @param	head			Lista de execuções de operações
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
- * @return	Execução encontrada (ou NULL se não encontrou)
+ * @brief	Obter uma execuÃ§Ã£o na lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	head			Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	ExecuÃ§Ã£o encontrada (ou NULL se nÃ£o encontrou)
 */
 Execution* getExecution_AtList(Execution* head, int operationID, int machineID)
 {
@@ -633,8 +633,8 @@ Execution* getExecution_AtList(Execution* head, int operationID, int machineID)
 
 
 /**
- * @brief	Obter a última execução de uma lista de execuções de operações
- * @return	Última execução da lista
+ * @brief	Obter a Ãºltima execuÃ§Ã£o de uma lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Ãšltima execuÃ§Ã£o da lista
 */
 Execution* getLastExecution_AtList(Execution* head)
 {
@@ -645,7 +645,7 @@ Execution* getLastExecution_AtList(Execution* head)
 
 	Execution* current = head;
 
-	while (current->next != NULL) // enquanto o próximo elemento for nulo
+	while (current->next != NULL) // enquanto o prÃ³ximo elemento for nulo
 	{
 		current = current->next;
 	}
@@ -655,9 +655,9 @@ Execution* getLastExecution_AtList(Execution* head)
 
 
 /**
- * @brief	Limpar a lista de execuções de operações da memória
- * @param	head	Lista de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Limpar a lista de execuÃ§Ãµes de operaÃ§Ãµes da memÃ³ria
+ * @param	head	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool cleanExecutions_List(Execution* head[])
 {
@@ -684,8 +684,8 @@ bool cleanExecutions_List(Execution* head[])
 #pragma region hashing
 
 /**
- * @brief	Criar nó vazio para uma posição da tabela hash das execuções de operações
- * @return	Nó vazio da tabela hash das execuções de operações criado
+ * @brief	Criar nÃ³ vazio para uma posiÃ§Ã£o da tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	NÃ³ vazio da tabela hash das execuÃ§Ãµes de operaÃ§Ãµes criado
 */
 ExecutionNode* newExecutionNode()
 {
@@ -703,18 +703,18 @@ ExecutionNode* newExecutionNode()
 
 
 /**
- * @brief	Criar tabela hash das execuções de operações vazia
- * @param	table	Tabela hash das execuções de operações
- * @return	A tabela hash das execuções de operações criada
+ * @brief	Criar tabela hash das execuÃ§Ãµes de operaÃ§Ãµes vazia
+ * @param	table	Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	A tabela hash das execuÃ§Ãµes de operaÃ§Ãµes criada
 */
 ExecutionNode** newExecutionsTable_Empty(ExecutionNode* table[])
 {
-	// inicializar cada posição da tabela hash com um nó vazio
+	// inicializar cada posiÃ§Ã£o da tabela hash com um nÃ³ vazio
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
 		table[i] = newExecutionNode();
 
-		if (table[i] == NULL) // se falhou ao alocar memória, liberta a memória previamente alocada
+		if (table[i] == NULL) // se falhou ao alocar memÃ³ria, liberta a memÃ³ria previamente alocada
 		{
 			for (int j = 0; j < i; j++)
 			{
@@ -731,32 +731,32 @@ ExecutionNode** newExecutionsTable_Empty(ExecutionNode* table[])
 
 
 /**
- * @brief	Gerar hash para adicionar cada execução de operação a uma posição da tabela
- * @param	machineID	Identificador da máquina
- * @return	Valor calculado pela função hash
+ * @brief	Gerar hash para adicionar cada execuÃ§Ã£o de operaÃ§Ã£o a uma posiÃ§Ã£o da tabela
+ * @param	machineID	Identificador da mÃ¡quina
+ * @return	Valor calculado pela funÃ§Ã£o hash
 */
 int generateHash(int machineID)
 {
-	return abs(machineID - 1) % HASH_TABLE_SIZE; // abs para nunca dar uma posição negativa, fora da tabela
+	return abs(machineID - 1) % HASH_TABLE_SIZE; // abs para nunca dar uma posiÃ§Ã£o negativa, fora da tabela
 }
 
 
 /**
- * @brief	Inserir nova execução na tabela hash das execuções de operações, numa determinada posição
- * @param	table	Tabela hash das execuções de operações
- * @param	new		Nova execução
- * @return	A tabela hash das execuções de operações atualizada (ou NULL se não foi possível inserir)
+ * @brief	Inserir nova execuÃ§Ã£o na tabela hash das execuÃ§Ãµes de operaÃ§Ãµes, numa determinada posiÃ§Ã£o
+ * @param	table	Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	new		Nova execuÃ§Ã£o
+ * @return	A tabela hash das execuÃ§Ãµes de operaÃ§Ãµes atualizada (ou NULL se nÃ£o foi possÃ­vel inserir)
 */
 ExecutionNode** insertExecution_AtTable(ExecutionNode* table[], Execution* new)
 {
-	if (searchExecution_AtTable(table, new->operationID, new->machineID) != NULL) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
+	if (searchExecution_AtTable(table, new->operationID, new->machineID) != NULL) // nÃ£o permitir inserir uma nova com o mesmo ID de operaÃ§Ã£o e ID de mÃ¡quina
 	{
 		return NULL;
 	}
 
 	int index = generateHash(new->machineID);
 
-	if (table[index] == NULL) // se ainda não foram carregados dados, a posição não existe
+	if (table[index] == NULL) // se ainda nÃ£o foram carregados dados, a posiÃ§Ã£o nÃ£o existe
 	{
 		table[index] = newExecutionNode();
 		if (table[index] == NULL)
@@ -773,12 +773,12 @@ ExecutionNode** insertExecution_AtTable(ExecutionNode* table[], Execution* new)
 
 
 /**
- * @brief	Atualizar as unidades de tempo necessárias para a execução de uma operação na tabela hash
- * @param	table			Tabela hash das execuções de operações
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
+ * @brief	Atualizar as unidades de tempo necessÃ¡rias para a execuÃ§Ã£o de uma operaÃ§Ã£o na tabela hash
+ * @param	table			Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
  * @param	runtime			Unidades de tempo
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool updateRuntime_ByOperation_AtTable(ExecutionNode* table[], int operationID, int machineID, int runtime)
 {
@@ -794,10 +794,10 @@ bool updateRuntime_ByOperation_AtTable(ExecutionNode* table[], int operationID, 
 
 
 /**
- * @brief	Remover todas as execuções de operações pelo identificador da operação na tabela hash
- * @param	table			Tabela hash das execuções de operações
- * @param	operationID		Identificador da operação
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Remover todas as execuÃ§Ãµes de operaÃ§Ãµes pelo identificador da operaÃ§Ã£o na tabela hash
+ * @param	table			Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool deleteExecutions_ByOperation_AtTable(ExecutionNode* table[], int operationID)
 {
@@ -808,19 +808,19 @@ bool deleteExecutions_ByOperation_AtTable(ExecutionNode* table[], int operationI
 
 	bool deletedAny = false;
 
-	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posições da tabela
+	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posiÃ§Ãµes da tabela
 	{
 		if (table[i] == NULL || table[i]->start == NULL)
 		{
-			continue; // se a posição da tabela estiver vazia, passa para a próxima
+			continue; // se a posiÃ§Ã£o da tabela estiver vazia, passa para a prÃ³xima
 		}
 
 		bool deleted;
 
 		do
 		{
-			// enquanto que remover, significa que ainda existem operações e portanto continuará a remover, até remover todas
-			// apagar execuções de operações associadas à operação na lista
+			// enquanto que remover, significa que ainda existem operaÃ§Ãµes e portanto continuarÃ¡ a remover, atÃ© remover todas
+			// apagar execuÃ§Ãµes de operaÃ§Ãµes associadas Ã  operaÃ§Ã£o na lista
 			deleted = deleteExecution_ByOperation_AtList(&table[i]->start, operationID);
 
 			if (deleted)
@@ -836,10 +836,10 @@ bool deleteExecutions_ByOperation_AtTable(ExecutionNode* table[], int operationI
 
 
 /**
- * @brief	Remover todas as execuções de operações pelo identificador da máquina na tabela hash
- * @param	table			Tabela hash das execuções de operações
- * @param	machineID		Identificador da máquina
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Remover todas as execuÃ§Ãµes de operaÃ§Ãµes pelo identificador da mÃ¡quina na tabela hash
+ * @param	table			Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool deleteExecutions_ByMachine_AtTable(ExecutionNode* table[], int machineID)
 {
@@ -850,19 +850,19 @@ bool deleteExecutions_ByMachine_AtTable(ExecutionNode* table[], int machineID)
 
 	bool deletedAny = false;
 
-	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posições da tabela
+	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posiÃ§Ãµes da tabela
 	{
 		if (table[i] == NULL || table[i]->start == NULL)
 		{
-			continue; // se a posição da tabela estiver vazia, passa para a próxima
+			continue; // se a posiÃ§Ã£o da tabela estiver vazia, passa para a prÃ³xima
 		}
 
 		bool deleted;
 
 		do
 		{
-			// enquanto que remover, significa que ainda existem operações e portanto continuará a remover, até remover todas
-			// apagar execuções de operações associadas à máquina na lista
+			// enquanto que remover, significa que ainda existem operaÃ§Ãµes e portanto continuarÃ¡ a remover, atÃ© remover todas
+			// apagar execuÃ§Ãµes de operaÃ§Ãµes associadas Ã  mÃ¡quina na lista
 			deleted = deleteExecution_ByMachine_AtList(&table[i]->start, machineID);
 
 			if (deleted)
@@ -878,9 +878,9 @@ bool deleteExecutions_ByMachine_AtTable(ExecutionNode* table[], int machineID)
 
 
 /**
- * @brief	Ler tabela hash de execuções de operações a partir do código
- * @param	table	Tabela hash das execuções de operações
- * @return	A tabela hash de execuções de operações
+ * @brief	Ler tabela hash de execuÃ§Ãµes de operaÃ§Ãµes a partir do cÃ³digo
+ * @param	table	Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	A tabela hash de execuÃ§Ãµes de operaÃ§Ãµes
 */
 ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 {
@@ -892,7 +892,7 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 
 	Execution* execution = NULL;
 
-	// execuções de operações do trabalho 1
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 1
 	execution = newExecution(1, 1, 4);
 	insertExecution_AtTable(table, execution);
 	execution = newExecution(1, 3, 5);
@@ -912,7 +912,7 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 	execution = newExecution(4, 4, 4);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 2
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 2
 	execution = newExecution(5, 1, 1);
 	insertExecution_AtTable(table, execution);
 	execution = newExecution(5, 4, 5);
@@ -932,7 +932,7 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 	execution = newExecution(8, 3, 7);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 3
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 3
 	execution = newExecution(9, 2, 7);
 	insertExecution_AtTable(table, execution);
 	execution = newExecution(9, 3, 6);
@@ -944,7 +944,7 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 	execution = newExecution(10, 2, 7);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 4
+	// execuÃ§Ãµes de operaÃ§Ãµes do trabalho 4
 	execution = newExecution(11, 1, 4);
 	insertExecution_AtTable(table, execution);
 	execution = newExecution(11, 3, 3);
@@ -962,15 +962,15 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 	execution = newExecution(13, 3, 6);
 	insertExecution_AtTable(table, execution);
 
-	return table; // 31 execuções de operações
+	return table; // 31 execuÃ§Ãµes de operaÃ§Ãµes
 }
 
 
 /**
- * @brief	Ler de ficheiro binário, os registos de todas as execuções de operações para a tabela hash
+ * @brief	Ler de ficheiro binÃ¡rio, os registos de todas as execuÃ§Ãµes de operaÃ§Ãµes para a tabela hash
  * @param	fileName	Nome do ficheiro para ler a lista
- * @param	table		Tabela hash de execuções de operações
- * @return	A tabela hash de execuções de operações
+ * @param	table		Tabela hash de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	A tabela hash de execuÃ§Ãµes de operaÃ§Ãµes
 */
 ExecutionNode** readExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 {
@@ -1004,10 +1004,10 @@ ExecutionNode** readExecutions_AtTable_Binary(char fileName[], ExecutionNode* ta
 
 
 /**
- * @brief Carregar dados das execuções de operações um ficheiro .csv para uma tabela hash em memória
+ * @brief Carregar dados das execuÃ§Ãµes de operaÃ§Ãµes um ficheiro .csv para uma tabela hash em memÃ³ria
  * @param	fileName	Nome do ficheiro
- * @param	table		Tabela hash de execuções de operações
- * @return	A tabela hash de execuções de operações do ficheiro .csv
+ * @param	table		Tabela hash de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	A tabela hash de execuÃ§Ãµes de operaÃ§Ãµes do ficheiro .csv
 */
 ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 {
@@ -1032,7 +1032,7 @@ ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* tabl
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeÃ§alho do .csv
 		{
 			execution = newExecution(operationID, machineID, runtime);
 			if (execution == NULL)
@@ -1055,10 +1055,10 @@ ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* tabl
 
 
 /**
- * @brief	Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro binário
+ * @brief	Armazenar os registos de todas as listas de execuÃ§Ãµes de operaÃ§Ãµes na tabela hash, em ficheiro binÃ¡rio
  * @param	fileName	Nome do ficheiro para armazenar os registos
- * @param	table		Tabela hash de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	table		Tabela hash de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 {
@@ -1076,7 +1076,7 @@ bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
 		Execution* current = table[i] != NULL ? table[i]->start : NULL;
-		FileExecution currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
+		FileExecution currentInFile; // Ã© a mesma estrutura mas sem o campo *next, uma vez que esse campo nÃ£o Ã© armazenado no ficheiro
 
 		while (current != NULL)
 		{
@@ -1096,10 +1096,10 @@ bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 
 
 /**
- * @brief	Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro .csv
+ * @brief	Armazenar os registos de todas as listas de execuÃ§Ãµes de operaÃ§Ãµes na tabela hash, em ficheiro .csv
  * @param	fileName	Nome do ficheiro para armazenar os registos
- * @param	table		Tabela hash das execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @param	table		Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 {
@@ -1114,7 +1114,7 @@ bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 		return false;
 	}
 
-	fprintf(file, "ID da Operação;ID da Máquina;Tempo de Execução\n"); // escreve o cabeçalho do .csv
+	fprintf(file, "ID da OperaÃ§Ã£o;ID da MÃ¡quina;Tempo de ExecuÃ§Ã£o\n"); // escreve o cabeÃ§alho do .csv
 
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
@@ -1134,9 +1134,9 @@ bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 
 
 /**
- * @brief	Mostrar a tabela hash com as listas de execuções de operações na consola
- * @param	table	Tabela hash das execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Mostrar a tabela hash com as listas de execuÃ§Ãµes de operaÃ§Ãµes na consola
+ * @param	table	Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool displayExecutions_AtTable(ExecutionNode* table[])
 {
@@ -1152,7 +1152,7 @@ bool displayExecutions_AtTable(ExecutionNode* table[])
 		if (table[i] != NULL && table[i]->start != NULL)
 		{
 			hasData = true;
-			printf("Lista %d - Número de elementos: %d\n", i + 1, table[i]->numberOfExecutions);
+			printf("Lista %d - NÃºmero de elementos: %d\n", i + 1, table[i]->numberOfExecutions);
 			displayExecutions_AtList(table[i]->start);
 		}
 	}
@@ -1162,11 +1162,11 @@ bool displayExecutions_AtTable(ExecutionNode* table[])
 
 
 /**
- * @brief	Procurar por uma execução na tabela hash
- * @param	table			Tabela hash das execuções de operações
- * @param	operationID		Identificador da operação
- * @param	machineID		Identificador da máquina
- * @return	Execução encontrada ou retorna nulo se não encontrar
+ * @brief	Procurar por uma execuÃ§Ã£o na tabela hash
+ * @param	table			Tabela hash das execuÃ§Ãµes de operaÃ§Ãµes
+ * @param	operationID		Identificador da operaÃ§Ã£o
+ * @param	machineID		Identificador da mÃ¡quina
+ * @return	ExecuÃ§Ã£o encontrada ou retorna nulo se nÃ£o encontrar
 */
 Execution* searchExecution_AtTable(ExecutionNode* table[], int operationID, int machineID)
 {
@@ -1182,9 +1182,9 @@ Execution* searchExecution_AtTable(ExecutionNode* table[], int operationID, int 
 
 
 /**
- * @brief	Limpar a tabela hash de execuções de operações da memória
- * @param	table	Lista de execuções de operações
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Limpar a tabela hash de execuÃ§Ãµes de operaÃ§Ãµes da memÃ³ria
+ * @param	table	Lista de execuÃ§Ãµes de operaÃ§Ãµes
+ * @return	Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o)
 */
 bool cleanExecutions_Table(ExecutionNode* table[])
 {
@@ -1197,7 +1197,7 @@ bool cleanExecutions_Table(ExecutionNode* table[])
 	{
 		if (table[i] == NULL)
 		{
-			continue; // se uma posição da tabela estiver vazia, passa para a próxima
+			continue; // se uma posiÃ§Ã£o da tabela estiver vazia, passa para a prÃ³xima
 		}
 
 		cleanExecutions_List(&table[i]->start);

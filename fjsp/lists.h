@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as assinaturas globais necessários para a utilização de listas.
+ï»¿/**
+ * @brief	Ficheiro com todas as assinaturas globais necessÃ¡rios para a utilizaÃ§Ã£o de listas.
  * @file	lists.h
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 
@@ -28,7 +28,7 @@ bool cleanJobs(Job* head[]);
 #pragma endregion
 
 
-#pragma region máquinas
+#pragma region mÃ¡quinas
 
 Machine* newMachine(Machine* head, const char* name);
 Machine* insertMachine_AtStart(Machine* head, Machine* new);
@@ -47,7 +47,7 @@ bool cleanMachines(Machine* head[]);
 #pragma endregion
 
 
-#pragma region operações
+#pragma region operaÃ§Ãµes
 
 Operation* newOperation(Operation* head, int jobID, int position, const char* name);
 Operation* insertOperation_AtStart(Operation* head, Operation* new);
@@ -74,7 +74,7 @@ bool cleanOperations(Operation* head[]);
 #pragma endregion
 
 
-#pragma region execuções de operações
+#pragma region execuÃ§Ãµes de operaÃ§Ãµes
 
 Execution* newExecution(int operationID, int machineID, int runtime);
 Execution* insertExecution_AtStart_AtList(Execution* head, Execution* new);
@@ -112,7 +112,7 @@ int getFullTimeOfPlan(WorkPlan* head);
 #pragma endregion
 
 
-#pragma region planos de produção em memória
+#pragma region planos de produÃ§Ã£o em memÃ³ria
 
 Cell newCell(int jobID, int operationID, int currentTime);
 bool startPlan(Cell plan[][MAX_TIME], int jobID, int operationID, int currentTime);
@@ -126,7 +126,7 @@ bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, in
 #pragma endregion
 
 
-#pragma region planos de produção para exportar para ficheiro
+#pragma region planos de produÃ§Ã£o para exportar para ficheiro
 
 FileCell* newFileCell(int machineID, int jobID, int operationID, int initialTime, int finalTime);
 FileCell* insertFileCell_AtStart(FileCell* head, FileCell* new);

@@ -1,7 +1,7 @@
-/**
- * @brief	Ficheiro com todas as assinaturas globais necessários para a utilização de hash tables.
+ï»¿/**
+ * @brief	Ficheiro com todas as assinaturas globais necessÃ¡rios para a utilizaÃ§Ã£o de hash tables.
  * @file	hashing.h
- * @author	Luís Pereira
+ * @author	LuÃ­s Pereira
  * @date	15/08/2024
 */
 
@@ -9,7 +9,7 @@
 #ifndef HASHING
 #define HASHING 1
 
-#pragma region execuções
+#pragma region execuÃ§Ãµes
 
 ExecutionNode* newExecutionNode();
 ExecutionNode** newExecutionsTable_Empty(ExecutionNode* table[]);
