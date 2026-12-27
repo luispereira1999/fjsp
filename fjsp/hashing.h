@@ -16,6 +16,7 @@ ExecutionNode** newExecutionsTable_Empty(ExecutionNode* table[]);
 int generateHash(int machineID);
 ExecutionNode** insertExecution_AtTable(ExecutionNode* table[], Execution* new);
 bool updateRuntime_ByOperation_AtTable(ExecutionNode* table[], int operationID, int machineID, int runtime);
+bool deleteExecution_AtTable(ExecutionNode* table[], int operationID, int machineID);
 bool deleteExecutions_ByOperation_AtTable(ExecutionNode* table[], int operationID);
 bool deleteExecutions_ByMachine_AtTable(ExecutionNode* table[], int machineID);
 ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[]);

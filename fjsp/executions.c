@@ -247,213 +247,97 @@ Execution* readExecutions_AtList_Example()
 	Execution* executions = NULL;
 	Execution* execution = NULL;
 
-	// execuções de operações do trabalho 1
-	execution = newExecution(1, 1, 4);
+	// execuções de operações do trabalho 1 (armário)
+	execution = newExecution(1, 1, 5);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(1, 3, 5);
+	execution = newExecution(1, 2, 7);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(2, 2, 4);
+	execution = newExecution(2, 3, 5);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(2, 4, 5);
+	execution = newExecution(2, 4, 7);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(3, 3, 5);
+	execution = newExecution(3, 5, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(3, 5, 6);
+	execution = newExecution(3, 6, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(4, 4, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(4, 5, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(4, 6, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(4, 7, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(4, 8, 9);
+	execution = newExecution(4, 6, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 2
+	// execuções de operações do trabalho 2 (banco)
 	execution = newExecution(5, 1, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(5, 3, 5);
+	execution = newExecution(5, 2, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(5, 5, 7);
+	execution = newExecution(6, 6, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(6, 4, 5);
+	execution = newExecution(7, 3, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(6, 8, 4);
+	execution = newExecution(7, 4, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(7, 4, 1);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(7, 6, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(8, 4, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(8, 7, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(8, 8, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(9, 4, 1);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(9, 6, 2);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(10, 1, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(10, 6, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(10, 8, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(11, 4, 4);
+	execution = newExecution(8, 5, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 3
-	execution = newExecution(12, 2, 7);
+	// execuções de operações do trabalho 3 (estante)
+	execution = newExecution(9, 1, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(12, 3, 6);
+	execution = newExecution(9, 2, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(12, 8, 8);
+	execution = newExecution(10, 3, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(13, 4, 7);
+	execution = newExecution(10, 4, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(13, 8, 7);
+	execution = newExecution(11, 5, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(14, 3, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(14, 5, 8);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(14, 7, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(15, 4, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(15, 6, 8);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(16, 1, 1);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(16, 2, 4);
+	execution = newExecution(12, 6, 4);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 4
-	execution = newExecution(17, 1, 4);
+	// execuções de operações do trabalho 4 (cadeira)
+	execution = newExecution(13, 1, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(17, 3, 3);
+	execution = newExecution(13, 2, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(17, 5, 7);
+	execution = newExecution(14, 3, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(18, 2, 4);
+	execution = newExecution(14, 4, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(18, 8, 4);
+	execution = newExecution(15, 6, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(19, 3, 4);
+	execution = newExecution(16, 5, 1);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(19, 4, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(19, 6, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(19, 7, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(20, 5, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(20, 6, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(20, 8, 5);
+	execution = newExecution(16, 6, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 5
-	execution = newExecution(21, 1, 3);
+	// execuções de operações do trabalho 5 (mesa)
+	execution = newExecution(17, 1, 2);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(22, 2, 4);
+	execution = newExecution(17, 2, 3);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(18, 3, 2);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(18, 4, 3);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(18, 6, 5);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(19, 6, 3);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(20, 5, 2);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(20, 6, 3);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+
+	// execuções de operações do trabalho 6 (porta)
+	execution = newExecution(21, 1, 2);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(21, 2, 3);
+	executions = insertExecution_AtStart_AtList(executions, execution);
+	execution = newExecution(22, 3, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 	execution = newExecution(22, 4, 5);
 	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(23, 3, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(23, 8, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(24, 5, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(24, 6, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(24, 8, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(25, 4, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(25, 6, 4);
+	execution = newExecution(23, 5, 3);
 	executions = insertExecution_AtStart_AtList(executions, execution);
 
-	// execuções de operações do trabalho 6
-	execution = newExecution(26, 1, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(26, 2, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(26, 3, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(27, 4, 7);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(27, 5, 8);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(28, 3, 9);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(28, 6, 8);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-
-	// execuções de operações do trabalho 7
-	execution = newExecution(29, 3, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(29, 5, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(29, 6, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(30, 4, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(30, 7, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(30, 8, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(31, 1, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(31, 3, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(31, 4, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(31, 5, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(32, 4, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(32, 6, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(32, 8, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(33, 1, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(33, 3, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-
-	// execuções de operações do trabalho 8
-	execution = newExecution(34, 1, 3);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(34, 2, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(34, 6, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(35, 4, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(35, 5, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(35, 8, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(36, 3, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(36, 7, 5);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(37, 4, 4);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(37, 6, 6);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(38, 7, 1);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-	execution = newExecution(38, 8, 2);
-	executions = insertExecution_AtStart_AtList(executions, execution);
-
-	return executions; // 95 execuções de operações
+	return executions; // 39 execuções de operações
 }
 
 
@@ -930,6 +814,52 @@ bool updateRuntime_ByOperation_AtTable(ExecutionNode* table[], int operationID, 
 
 
 /**
+ * @brief	Remover uma única execução de operação na tabela hash
+ * @param	table			Tabela hash das execuções de operações
+ * @param	operationID		Identificador da operação
+ * @param	machineID		Identificador da máquina
+ * @return	Booleano para o resultado da função (se funcionou ou não)
+*/
+bool deleteExecution_AtTable(ExecutionNode* table[], int operationID, int machineID)
+{
+	int index = generateHash(machineID);
+
+	if (table == NULL || table[index] == NULL)
+	{
+		return false;
+	}
+
+	Execution* current = table[index]->start;
+	Execution* previous = NULL;
+
+	while (current != NULL && !(current->operationID == operationID && current->machineID == machineID)) // procurar o elemento a ser apagado
+	{
+		previous = current;
+		current = current->next;
+	}
+
+	if (current == NULL) // se o elemento não foi encontrado
+	{
+		return false;
+	}
+
+	if (previous == NULL) // se o elemento que será apagado é o primeiro da lista
+	{
+		table[index]->start = current->next;
+	}
+	else
+	{
+		previous->next = current->next; // desassociar o elemento da lista
+	}
+
+	free(current);
+	table[index]->numberOfExecutions--;
+
+	return true;
+}
+
+
+/**
  * @brief	Remover todas as execuções de operações pelo identificador da operação na tabela hash
  * @param	table			Tabela hash das execuções de operações
  * @param	operationID		Identificador da operação
@@ -1028,213 +958,97 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 
 	Execution* execution = NULL;
 
-	// execuções de operações do trabalho 1
-	execution = newExecution(1, 1, 4);
+	// execuções de operações do trabalho 1 (armário)
+	execution = newExecution(1, 1, 5);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(1, 3, 5);
+	execution = newExecution(1, 2, 7);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(2, 2, 4);
+	execution = newExecution(2, 3, 5);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(2, 4, 5);
+	execution = newExecution(2, 4, 7);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(3, 3, 5);
+	execution = newExecution(3, 5, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(3, 5, 6);
+	execution = newExecution(3, 6, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(4, 4, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(4, 5, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(4, 6, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(4, 7, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(4, 8, 9);
+	execution = newExecution(4, 6, 3);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 2
+	// execuções de operações do trabalho 2 (banco)
 	execution = newExecution(5, 1, 1);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(5, 3, 5);
+	execution = newExecution(5, 2, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(5, 5, 7);
+	execution = newExecution(6, 6, 1);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(6, 4, 5);
+	execution = newExecution(7, 3, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(6, 8, 4);
+	execution = newExecution(7, 4, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(7, 4, 1);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(7, 6, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(8, 4, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(8, 7, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(8, 8, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(9, 4, 1);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(9, 6, 2);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(10, 1, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(10, 6, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(10, 8, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(11, 4, 4);
+	execution = newExecution(8, 5, 2);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 3
-	execution = newExecution(12, 2, 7);
+	// execuções de operações do trabalho 3 (estante)
+	execution = newExecution(9, 1, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(12, 3, 6);
+	execution = newExecution(9, 2, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(12, 8, 8);
+	execution = newExecution(10, 3, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(13, 4, 7);
+	execution = newExecution(10, 4, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(13, 8, 7);
+	execution = newExecution(11, 5, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(14, 3, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(14, 5, 8);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(14, 7, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(15, 4, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(15, 6, 8);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(16, 1, 1);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(16, 2, 4);
+	execution = newExecution(12, 6, 4);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 4
-	execution = newExecution(17, 1, 4);
+	// execuções de operações do trabalho 4 (cadeira)
+	execution = newExecution(13, 1, 1);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(17, 3, 3);
+	execution = newExecution(13, 2, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(17, 5, 7);
+	execution = newExecution(14, 3, 1);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(18, 2, 4);
+	execution = newExecution(14, 4, 3);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(18, 8, 4);
+	execution = newExecution(15, 6, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(19, 3, 4);
+	execution = newExecution(16, 5, 1);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(19, 4, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(19, 6, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(19, 7, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(20, 5, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(20, 6, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(20, 8, 5);
+	execution = newExecution(16, 6, 2);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 5
-	execution = newExecution(21, 1, 3);
+	// execuções de operações do trabalho 5 (mesa)
+	execution = newExecution(17, 1, 2);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(22, 2, 4);
+	execution = newExecution(17, 2, 3);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(18, 3, 2);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(18, 4, 3);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(18, 6, 5);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(19, 6, 3);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(20, 5, 2);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(20, 6, 3);
+	insertExecution_AtTable(table, execution);
+
+	// execuções de operações do trabalho 6 (porta)
+	execution = newExecution(21, 1, 2);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(21, 2, 3);
+	insertExecution_AtTable(table, execution);
+	execution = newExecution(22, 3, 3);
 	insertExecution_AtTable(table, execution);
 	execution = newExecution(22, 4, 5);
 	insertExecution_AtTable(table, execution);
-	execution = newExecution(23, 3, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(23, 8, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(24, 5, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(24, 6, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(24, 8, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(25, 4, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(25, 6, 4);
+	execution = newExecution(23, 5, 3);
 	insertExecution_AtTable(table, execution);
 
-	// execuções de operações do trabalho 6
-	execution = newExecution(26, 1, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(26, 2, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(26, 3, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(27, 4, 7);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(27, 5, 8);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(28, 3, 9);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(28, 6, 8);
-	insertExecution_AtTable(table, execution);
-
-	// execuções de operações do trabalho 7
-	execution = newExecution(29, 3, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(29, 5, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(29, 6, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(30, 4, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(30, 7, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(30, 8, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(31, 1, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(31, 3, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(31, 4, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(31, 5, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(32, 4, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(32, 6, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(32, 8, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(33, 1, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(33, 3, 3);
-	insertExecution_AtTable(table, execution);
-
-	// execuções de operações do trabalho 8
-	execution = newExecution(34, 1, 3);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(34, 2, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(34, 6, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(35, 4, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(35, 5, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(35, 8, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(36, 3, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(36, 7, 5);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(37, 4, 4);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(37, 6, 6);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(38, 7, 1);
-	insertExecution_AtTable(table, execution);
-	execution = newExecution(38, 8, 2);
-	insertExecution_AtTable(table, execution);
-
-	return table; // 95 execuções de operações
+	return table; // 39 execuções de operações
 }
 
 

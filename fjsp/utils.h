@@ -11,5 +11,6 @@
 
 bool removeNewLine(char* text);
 bool readNumber(int* number);
+int getRandomNumber(unsigned int* seed, int limit);
 
 #endif

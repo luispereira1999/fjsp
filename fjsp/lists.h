@@ -68,6 +68,7 @@ Operation* getOperation_ByJob(Operation* head, int operationID, int jobID);
 int getMinTime_ToCompleteJob(Operation* operations, Execution* executions, int jobID, Execution** minExecutions);
 int getMaxTime_ToCompleteJob(Operation* operations, Execution* executions, int jobID, Execution** maxExecutions);
 float getAverageTime_ToCompleteOperation(Execution* head, int operationID);
+int getNextPosition_OfJob(Operation* head, int jobID);
 int countOperations(Operation* head);
 bool cleanOperations(Operation* head[]);
 
@@ -101,16 +102,21 @@ bool cleanExecutions_List(Execution* head[]);
 
 #pragma region planos de trabalhos
 
-WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime);
+WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime, int position);
 WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new);
-WorkPlan* insertWorkPlan_ByRemainingTime_AtList(WorkPlan* head, WorkPlan* new);
+bool isWorkPlan_Before(WorkPlan* x, WorkPlan* y, int proposal);
+WorkPlan* insertWorkPlan_ByProposal_AtList(WorkPlan* head, WorkPlan* new, int proposal);
 bool displayWorkPlans(WorkPlan* head);
-WorkPlan* sortWorkPlans_ByRemainingTime(WorkPlan* head);
+WorkPlan* sortWorkPlans_ByProposal(WorkPlan* head, int proposal);
 WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* executions);
 int getMinTime_ToCompleteAllJobs(Job* jobs, Operation* operations, Execution* executions, int numberOfMachines);
 int countWorkPlans(WorkPlan* head);
 WorkPlan* getWorkPlan_AtIndex(WorkPlan* head, int index);
 bool swapWorkPlan_WithNext(WorkPlan* head, int index);
+int moveWorkPlan(WorkPlan* head, int from, int to);
+int getInitialTime_OfWorkPlan(WorkPlan* head, WorkPlan* workPlan, int machineID);
+int scheduleWorkPlans(WorkPlan* head, Execution* executions, bool onlyFastest);
+int improveWorkPlans(WorkPlan* head, Execution* executions);
 bool cleanWorkPlans(WorkPlan* head[]);
 
 #pragma endregion
@@ -122,12 +128,9 @@ Cell newCell(int jobID, int operationID, int currentTime);
 bool startPlan(Cell plan[][MAX_TIME], int jobID, int operationID, int currentTime);
 bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID, int initialTime, int runtime);
 Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID);
-Cell getLastCellFilled_OfJob(Cell plan[][MAX_TIME], int jobID);
 int getTimeOfPlan(Cell plan[][MAX_TIME]);
-bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
-int remakePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
-int improvePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions);
+bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans);
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal);
 bool displayPlan(Cell plan[][MAX_TIME]);
 bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, int finalTime);
 

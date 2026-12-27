@@ -121,32 +121,6 @@ Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID)
 
 
 /**
- * @brief	Obter última célula preenchida em relação a um trabalho
- * @param	plan	Plano atual
- * @param	jobID	Identificador do trabalho
- * @return	Célula obtida (com tempo 0 se o trabalho ainda não tiver operações)
-*/
-Cell getLastCellFilled_OfJob(Cell plan[][MAX_TIME], int jobID)
-{
-	Cell last = newCell(-1, -1, 0);
-
-	for (int i = 0; i < NUMBER_MACHINES; i++)
-	{
-		for (int j = 0; j < MAX_TIME; j++)
-		{
-			// a última é a que acaba mais tarde, que pode não estar na última máquina
-			if (plan[i][j].jobID == jobID && plan[i][j].currentTime > last.currentTime)
-			{
-				last = plan[i][j];
-			}
-		}
-	}
-
-	return last;
-}
-
-
-/**
  * @brief	Obter o tempo total do plano, desde o início até acabar a última operação
  * @param	plan	Plano atual
  * @return	Quantidade de tempo
@@ -170,54 +144,23 @@ int getTimeOfPlan(Cell plan[][MAX_TIME])
 
 
 /**
- * @brief	Preencher todas as células do plano relativamente a uma lista de planos de trabalhos.
- *			Cada operação fica na máquina que a consegue acabar mais cedo, que pode não ser a mais rápida se essa estiver ocupada
+ * @brief	Preencher todas as células do plano relativamente a uma lista de planos de trabalhos
  * @param	plan			Plano atual
- * @param	workPlans		Lista de planos de trabalhos
- * @param	executions		Lista de execuções de operações
+ * @param	workPlans		Lista de planos de trabalhos, já com a máquina e os tempos escolhidos
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions)
+bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans)
 {
-	WorkPlan* currentWorkPlan = workPlans;
+	WorkPlan* current = workPlans;
 
-	while (currentWorkPlan)
+	while (current)
 	{
-		int jobTime = getLastCellFilled_OfJob(plan, currentWorkPlan->jobID).currentTime;
-		int bestInitialTime = 0;
-		Execution* best = NULL;
-
-		for (Execution* current = executions; current != NULL; current = current->next)
-		{
-			if (current->operationID != currentWorkPlan->operationID)
-			{
-				continue;
-			}
-
-			// só pode começar quando a máquina estiver livre e a operação anterior do trabalho tiver acabado
-			int initialTime = getLastCellFilled_InMachine(plan, current->machineID).currentTime;
-			if (jobTime > initialTime)
-			{
-				initialTime = jobTime;
-			}
-
-			int difference = best == NULL ? -1 : (initialTime + current->runtime) - (bestInitialTime + best->runtime);
-
-			// em caso de empate, prefere a execução mais curta e depois a máquina com menor ID
-			if (difference < 0 || (difference == 0 && (current->runtime < best->runtime
-				|| (current->runtime == best->runtime && current->machineID < best->machineID))))
-			{
-				best = current;
-				bestInitialTime = initialTime;
-			}
-		}
-
-		if (best == NULL || !fillCells(plan, best->machineID, currentWorkPlan->jobID, currentWorkPlan->operationID, bestInitialTime, best->runtime))
+		if (!fillCells(plan, current->machineID, current->jobID, current->operationID, current->initialTime, current->runtime))
 		{
 			return false;
 		}
 
-		currentWorkPlan = currentWorkPlan->next;
+		current = current->next;
 	}
 
 	return true;
@@ -225,99 +168,40 @@ bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executio
 
 
 /**
- * @brief	Refazer o plano desde o início, com os planos de trabalhos pela ordem em que estão na lista
- * @param	plan			Plano a ser refeito
- * @param	workPlans		Lista de planos de trabalhos
+ * @brief	Criar o plano de produção com todas as operações, segundo uma proposta de escalonamento
+ * @param	plan			Plano a ser criado
+ * @param	jobs			Lista de trabalhos
+ * @param	operations		Lista de operações
  * @param	executions		Lista de execuções de operações
+ * @param	proposal		Proposta de escalonamento
  * @return	Tempo total do plano (ou -1 se não couber nos limites do plano)
 */
-int remakePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions)
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal)
 {
-	startPlan(plan, -1, -1, -1);
+	// obter todos os planos de trabalhos necessários para realizar um plano de produção
+	WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
+	workPlans = sortWorkPlans_ByProposal(workPlans, proposal);
 
-	if (!fillAllPlan(plan, workPlans, executions))
+	if (proposal == PROPOSAL_IMPROVED)
+	{
+		improveWorkPlans(workPlans, executions);
+	}
+	else
+	{
+		scheduleWorkPlans(workPlans, executions, proposal == PROPOSAL_BY_TURN);
+	}
+
+	startPlan(plan, -1, -1, -1);
+	bool filled = fillAllPlan(plan, workPlans);
+	cleanWorkPlans(&workPlans);
+
+	if (!filled)
 	{
 		startPlan(plan, -1, -1, -1);
 		return -1;
 	}
 
 	return getTimeOfPlan(plan);
-}
-
-
-/**
- * @brief	Melhorar o plano, ao antecipar uma operação de cada vez e ficar com a troca só se o tempo total diminuir
- * @param	plan			Plano a ser melhorado
- * @param	workPlans		Lista de planos de trabalhos
- * @param	executions		Lista de execuções de operações
- * @return	Tempo total do plano (ou -1 se não couber nos limites do plano)
-*/
-int improvePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions)
-{
-	int bestTime = remakePlan(plan, workPlans, executions);
-	int numberOfWorkPlans = countWorkPlans(workPlans);
-	int attempts = 0;
-	bool improved = bestTime != -1;
-
-	while (improved)
-	{
-		improved = false;
-
-		for (int i = 1; i < numberOfWorkPlans && attempts < MAX_ATTEMPTS; i++)
-		{
-			int index = i;
-			bool accepted = false;
-
-			// não pode passar à frente da operação anterior do mesmo trabalho
-			while (index > 0 && !accepted && getWorkPlan_AtIndex(workPlans, index - 1)->jobID != getWorkPlan_AtIndex(workPlans, index)->jobID)
-			{
-				index--;
-				swapWorkPlan_WithNext(workPlans, index);
-
-				int time = remakePlan(plan, workPlans, executions);
-				attempts++;
-
-				if (time != -1 && time < bestTime)
-				{
-					bestTime = time;
-					accepted = true;
-					improved = true;
-				}
-			}
-
-			while (!accepted && index < i) // se não melhorou, volta a pôr a operação onde estava
-			{
-				swapWorkPlan_WithNext(workPlans, index);
-				index++;
-			}
-		}
-	}
-
-	return remakePlan(plan, workPlans, executions);
-}
-
-
-/**
- * @brief	Criar o plano de produção com todas as operações, para acabar todos os trabalhos o mais cedo possível
- * @param	plan			Plano a ser criado
- * @param	jobs			Lista de trabalhos
- * @param	operations		Lista de operações
- * @param	executions		Lista de execuções de operações
- * @return	Tempo total do plano (ou -1 se não couber nos limites do plano)
-*/
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions)
-{
-	// obter todos os planos de trabalhos necessários para realizar um plano de produção
-	WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
-
-	// começar pelos trabalhos a que falta mais tempo
-	workPlans = sortWorkPlans_ByRemainingTime(workPlans);
-
-	int time = improvePlan(plan, workPlans, executions);
-
-	cleanWorkPlans(&workPlans);
-
-	return time;
 }
 
 

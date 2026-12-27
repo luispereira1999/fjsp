@@ -3,3 +3,6 @@
 x64
 */x64
 fjssp/binary/*.bin
+
+# Site gerado pelo Docker
+dist/

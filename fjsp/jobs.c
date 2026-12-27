@@ -155,21 +155,17 @@ Job* readJobs_Example()
 	Job* jobs = NULL;
 	Job* job = NULL;
 
-	job = newJob(jobs, "Tarefa 1");
+	job = newJob(jobs, "Armário");
 	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 2");
+	job = newJob(jobs, "Banco");
 	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 3");
+	job = newJob(jobs, "Estante");
 	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 4");
+	job = newJob(jobs, "Cadeira");
 	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 5");
+	job = newJob(jobs, "Mesa");
 	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 6");
-	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 7");
-	jobs = insertJob_AtStart(jobs, job);
-	job = newJob(jobs, "Tarefa 8");
+	job = newJob(jobs, "Porta");
 	jobs = insertJob_AtStart(jobs, job);
 
 	return jobs;

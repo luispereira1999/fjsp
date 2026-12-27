@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+	<title>Flexible Job Shop Problem</title>
+
+	<!-- METADADOS BASE -->
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Planeia a produção de uma carpintaria: que máquina faz cada operação, e quando, para acabar tudo o mais cedo possível.">
+	<meta name="author" content="Luís Pereira">
+
+	<!-- FAVICON -->
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='16' height='6' rx='2' fill='%23257de0'/%3E%3Crect x='10' y='13' width='20' height='6' rx='2' fill='%23f47230'/%3E%3Crect x='5' y='21' width='14' height='6' rx='2' fill='%2300b894'/%3E%3C/svg%3E">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="css/index.css">
+
+	<!-- JAVASCRIPT -->
+	<script src="js/fjsp.js" defer></script>
+	<script src="js/index.js" defer></script>
+</head>
+
+<body>
+	<main class="main">
+		<!-- APRESENTAÇÃO -->
+		<header class="intro">
+			<h1 class="intro__title">Flexible Job Shop Problem</h1>
+			<p class="intro__text">
+				Imagina que geres uma carpintaria. Tens vários produtos para fazer, cada um com passos que têm de seguir uma
+				ordem, e várias máquinas, umas mais rápidas do que outras. Que máquina faz o quê, e quando, para acabar tudo
+				o mais cedo possível?
+			</p>
+		</header>
+
+
+		<!-- OPÇÕES -->
+		<div class="options">
+			<button class="button button--primary" id="play" type="button">Reproduzir plano</button>
+		</div>
+
+
+		<!-- PLANO -->
+		<section class="plan" aria-labelledby="planTitle">
+			<h2 class="section-title" id="planTitle">Plano de produção</h2>
+
+			<p class="section-text">Quatro maneiras de decidir. Escolhe uma para veres o plano que dá.</p>
+
+			<div class="proposals" id="proposals" role="group" aria-label="Propostas de escalonamento"></div>
+			<p class="proposals__text" id="proposalText" aria-live="polite"></p>
+
+			<p class="message" id="message" role="status" hidden></p>
+
+			<div class="legend" id="legend"></div>
+
+			<div class="gantt__scroll">
+				<div class="gantt" id="gantt"></div>
+			</div>
+
+			<dl class="stats" id="stats"></dl>
+
+			<details class="details">
+				<summary class="details__summary">Ver o plano em tabela</summary>
+				<div class="table__scroll">
+					<table class="table" id="planTable"></table>
+				</div>
+			</details>
+		</section>
+
+
+		<!-- DADOS -->
+		<section class="editor" aria-labelledby="editorTitle">
+			<h2 class="section-title" id="editorTitle">Horas de cada passo</h2>
+			<p class="section-text">
+				Cada número são as horas que a máquina demora a fazer o passo. Uma célula vazia quer dizer que a máquina não o
+				consegue fazer. As células pintadas são as escolhidas no plano. Muda o que quiseres: as quatro propostas são
+				refeitas logo.
+			</p>
+
+			<div class="table__scroll">
+				<table class="table table--editor" id="editorTable"></table>
+			</div>
+
+			<div class="editor__buttons">
+				<button class="button" id="insertJob" type="button">Adicionar produto</button>
+				<button class="button" id="insertMachine" type="button">Adicionar máquina</button>
+			</div>
+		</section>
+
+
+		<!-- COMO FUNCIONA -->
+		<section class="how" aria-labelledby="howTitle">
+			<h2 class="section-title" id="howTitle">Como é feito o plano melhorado</h2>
+			<ol class="how__steps">
+				<li class="how__step"><b>Ordenar.</b> Começa pelos produtos a que falta mais tempo para acabar.</li>
+				<li class="how__step"><b>Escolher.</b> Cada passo vai para a máquina que o acaba mais cedo, mesmo que não seja a mais rápida.</li>
+				<li class="how__step"><b>Melhorar.</b> Muda um passo de sítio de cada vez, até 20 000 vezes, e desfaz a mudança se o tempo total aumentar.</li>
+			</ol>
+			<p class="section-text">
+				Os cálculos são feitos em C, com listas ligadas e uma tabela hash. O código é compilado para WebAssembly e corre
+				no teu browser, sem servidor.
+			</p>
+		</section>
+	</main>
+
+
+	<!-- BALÃO -->
+	<div class="tooltip" id="tooltip" aria-hidden="true" hidden></div>
+
+
+	<!-- RODAPÉ -->
+	<footer class="footer">
+		<span>Luís Pereira. Projeto da unidade curricular Estruturas de Dados Avançadas, IPCA, 2022.</span>
+		<a class="footer__link" href="https://github.com/luispereira1999/fjsp" target="_blank" rel="noopener">Código no GitHub</a>
+	</footer>
+</body>
+
+</html>

@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "data-types.h"
 #include "lists.h"
+#include "utils.h"
 
 
 /**
@@ -18,9 +19,10 @@
  * @param	machineID		Identificador da máquina
  * @param	runtime			Tempo de execução da operação
  * @param	remainingTime	Tempo que falta para acabar o trabalho, a contar com esta operação
+ * @param	position		Posição da operação dentro do trabalho
  * @return	Novo plano de trabalho
 */
-WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime)
+WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime, int position)
 {
 	WorkPlan* new = (WorkPlan*)malloc(sizeof(WorkPlan));
 	if (new == NULL) // se não houver memória para alocar
@@ -33,6 +35,9 @@ WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, in
 	new->operationID = operationID;
 	new->runtime = runtime;
 	new->remainingTime = remainingTime;
+	new->position = position;
+	new->initialTime = 0; // os tempos no plano são definidos na função schedule
+	new->finalTime = 0;
 	new->next = NULL; // o próximo elemento é associado na função insert
 
 	return new;
@@ -62,19 +67,54 @@ WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new)
 
 
 /**
- * @brief	Inserir plano de trabalho ordenado pelo tempo que falta para acabar o trabalho, do maior para o menor
- * @param	head	Lista de planos de trabalhos
- * @param	new		Novo plano de trabalho
+ * @brief	Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamento.
+ *			Em todas as propostas, as operações do mesmo trabalho mantêm a ordem
+ * @param	x			Plano de trabalho qualquer X
+ * @param	y			Plano de trabalho qualquer Y
+ * @param	proposal	Proposta de escalonamento
+ * @return	Booleano para o resultado da função (se X fica antes de Y ou não)
+*/
+bool isWorkPlan_Before(WorkPlan* x, WorkPlan* y, int proposal)
+{
+	if (proposal == PROPOSAL_BY_JOB && x->jobID != y->jobID)
+	{
+		return x->jobID < y->jobID;
+	}
+
+	if (proposal == PROPOSAL_BY_JOB || proposal == PROPOSAL_BY_TURN)
+	{
+		if (x->position != y->position)
+		{
+			return x->position < y->position;
+		}
+
+		if (x->jobID != y->jobID)
+		{
+			return x->jobID < y->jobID;
+		}
+	}
+	else if (x->remainingTime != y->remainingTime)
+	{
+		return x->remainingTime > y->remainingTime;
+	}
+
+	return x->operationID < y->operationID;
+}
+
+
+/**
+ * @brief	Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento
+ * @param	head		Lista de planos de trabalhos
+ * @param	new			Novo plano de trabalho
+ * @param	proposal	Proposta de escalonamento
  * @return	A lista de planos de trabalhos atualizada
 */
-WorkPlan* insertWorkPlan_ByRemainingTime_AtList(WorkPlan* head, WorkPlan* new)
+WorkPlan* insertWorkPlan_ByProposal_AtList(WorkPlan* head, WorkPlan* new, int proposal)
 {
 	WorkPlan* current = head;
 	WorkPlan* previous = NULL;
 
-	// enquanto que ao atual falta mais tempo do que ao novo (em caso de empate, fica primeiro o menor ID de operação)
-	while (current != NULL && (current->remainingTime > new->remainingTime
-		|| (current->remainingTime == new->remainingTime && current->operationID < new->operationID)))
+	while (current != NULL && isWorkPlan_Before(current, new, proposal))
 	{
 		previous = current;
 		current = current->next;
@@ -118,12 +158,12 @@ bool displayWorkPlans(WorkPlan* head)
 
 
 /**
- * @brief	Ordenar planos de trabalhos, para começar pelos trabalhos a que falta mais tempo.
- *			Dentro do mesmo trabalho, a ordem das operações mantém-se, porque a cada uma falta sempre menos tempo do que à anterior
- * @param	head	Lista de planos de trabalhos
+ * @brief	Ordenar planos de trabalhos, pela ordem de uma proposta de escalonamento
+ * @param	head		Lista de planos de trabalhos
+ * @param	proposal	Proposta de escalonamento
  * @return	A lista de planos de trabalhos ordenada
 */
-WorkPlan* sortWorkPlans_ByRemainingTime(WorkPlan* head)
+WorkPlan* sortWorkPlans_ByProposal(WorkPlan* head, int proposal)
 {
 	WorkPlan* current = head;
 	WorkPlan* sorted = NULL;
@@ -132,7 +172,7 @@ WorkPlan* sortWorkPlans_ByRemainingTime(WorkPlan* head)
 	while (current != NULL)
 	{
 		next = current->next;
-		sorted = insertWorkPlan_ByRemainingTime_AtList(sorted, current);
+		sorted = insertWorkPlan_ByProposal_AtList(sorted, current, proposal);
 		current = next;
 	}
 
@@ -173,7 +213,7 @@ WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* execution
 				}
 			}
 
-			WorkPlan* workPlan = newWorkPlan(jobs->id, current->operationID, current->machineID, current->runtime, remainingTime);
+			WorkPlan* workPlan = newWorkPlan(jobs->id, current->operationID, current->machineID, current->runtime, remainingTime, position);
 			workPlans = insertWorkPlan_AtStart(workPlans, workPlan);
 		}
 
@@ -288,6 +328,165 @@ bool swapWorkPlan_WithNext(WorkPlan* head, int index)
 	y->next = afterY;
 
 	return true;
+}
+
+
+/**
+ * @brief	Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo trabalho,
+ *			porque a ordem das operações de um trabalho não pode mudar
+ * @param	head	Lista de planos de trabalhos
+ * @param	from	Índice atual (a começar em 0)
+ * @param	to		Índice pretendido (a começar em 0)
+ * @return	Índice onde ficou
+*/
+int moveWorkPlan(WorkPlan* head, int from, int to)
+{
+	while (from < to && getWorkPlan_AtIndex(head, from)->jobID != getWorkPlan_AtIndex(head, from + 1)->jobID)
+	{
+		swapWorkPlan_WithNext(head, from);
+		from++;
+	}
+
+	while (from > to && getWorkPlan_AtIndex(head, from)->jobID != getWorkPlan_AtIndex(head, from - 1)->jobID)
+	{
+		from--;
+		swapWorkPlan_WithNext(head, from);
+	}
+
+	return from;
+}
+
+
+/**
+ * @brief	Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho. A máquina tem de
+ *			estar livre e a operação anterior do mesmo trabalho tem de ter acabado
+ * @param	head		Lista de planos de trabalhos
+ * @param	workPlan	Plano de trabalho que está na lista (só contam os que estão antes dele)
+ * @param	machineID	Identificador da máquina
+ * @return	Tempo inicial
+*/
+int getInitialTime_OfWorkPlan(WorkPlan* head, WorkPlan* workPlan, int machineID)
+{
+	int initialTime = 0;
+
+	while (head != NULL && head != workPlan)
+	{
+		if ((head->machineID == machineID || head->jobID == workPlan->jobID) && head->finalTime > initialTime)
+		{
+			initialTime = head->finalTime;
+		}
+
+		head = head->next;
+	}
+
+	return initialTime;
+}
+
+
+/**
+ * @brief	Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista
+ * @param	head			Lista de planos de trabalhos
+ * @param	executions		Lista de execuções de operações
+ * @param	onlyFastest		Se usa sempre a máquina mais rápida, mesmo ocupada, em vez da que acaba a operação mais cedo
+ * @return	Tempo total, desde o início até acabar a última operação
+*/
+int scheduleWorkPlans(WorkPlan* head, Execution* executions, bool onlyFastest)
+{
+	int fullTime = 0;
+
+	for (WorkPlan* workPlan = head; workPlan != NULL; workPlan = workPlan->next)
+	{
+		Execution* best = NULL;
+		int bestInitialTime = 0;
+
+		for (Execution* current = executions; current != NULL; current = current->next)
+		{
+			if (current->operationID != workPlan->operationID)
+			{
+				continue;
+			}
+
+			int initialTime = getInitialTime_OfWorkPlan(head, workPlan, current->machineID);
+			int difference = -1;
+
+			if (best != NULL)
+			{
+				difference = current->runtime - best->runtime;
+
+				if (!onlyFastest)
+				{
+					difference += initialTime - bestInitialTime;
+				}
+			}
+
+			// em caso de empate, prefere a execução mais curta e depois a máquina com menor ID
+			if (difference < 0 || (difference == 0 && (current->runtime < best->runtime
+				|| (current->runtime == best->runtime && current->machineID < best->machineID))))
+			{
+				best = current;
+				bestInitialTime = initialTime;
+			}
+		}
+
+		if (best == NULL) // nenhuma máquina consegue executar a operação
+		{
+			continue;
+		}
+
+		workPlan->machineID = best->machineID;
+		workPlan->runtime = best->runtime;
+		workPlan->initialTime = bestInitialTime;
+		workPlan->finalTime = bestInitialTime + best->runtime;
+
+		if (workPlan->finalTime > fullTime)
+		{
+			fullTime = workPlan->finalTime;
+		}
+	}
+
+	return fullTime;
+}
+
+
+/**
+ * @brief	Melhorar a ordem dos planos de trabalhos. Muda uma operação de sítio de cada vez e só desfaz a mudança se o tempo
+ *			total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores
+ * @param	head			Lista de planos de trabalhos, ordenada pelo tempo que falta
+ * @param	executions		Lista de execuções de operações
+ * @return	Tempo total
+*/
+int improveWorkPlans(WorkPlan* head, Execution* executions)
+{
+	int bestTime = scheduleWorkPlans(head, executions, false);
+	int numberOfWorkPlans = countWorkPlans(head);
+	unsigned int seed = 1;
+
+	// nenhum plano demora menos do que o trabalho mais longo, que é o primeiro da lista
+	int longestJob = head == NULL ? 0 : head->remainingTime;
+
+	for (int i = 0; i < MAX_ATTEMPTS && bestTime > longestJob; i++)
+	{
+		int from = getRandomNumber(&seed, numberOfWorkPlans);
+		int to = moveWorkPlan(head, from, getRandomNumber(&seed, numberOfWorkPlans));
+
+		if (to == from)
+		{
+			continue;
+		}
+
+		int time = scheduleWorkPlans(head, executions, false);
+
+		if (time <= bestTime)
+		{
+			bestTime = time;
+		}
+		else
+		{
+			moveWorkPlan(head, to, from); // volta a pôr a operação onde estava
+		}
+	}
+
+	return scheduleWorkPlans(head, executions, false);
 }
 
 

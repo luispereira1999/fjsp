@@ -256,99 +256,65 @@ Operation* readOperations_Example()
 	Operation* operations = NULL;
 	Operation* operation = NULL;
 
-	// operações para o trabalho 1
-	operation = newOperation(operations, 1, 1, "Operação J1-01");
+	// operações do trabalho 1 (armário)
+	operation = newOperation(operations, 1, 1, "Cortar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 2, "Operação J1-02");
+	operation = newOperation(operations, 1, 2, "Lixar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 3, "Operação J1-03");
+	operation = newOperation(operations, 1, 3, "Pintar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 1, 4, "Operação J1-04");
-	operations = insertOperation_AtStart(operations, operation);
-
-	// operações para o trabalho 2
-	operation = newOperation(operations, 2, 1, "Operação J2-01");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 2, "Operação J2-02");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 3, "Operação J2-03");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 4, "Operação J2-04");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 5, "Operação J2-05");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 6, "Operação J2-06");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 2, 7, "Operação J2-07");
+	operation = newOperation(operations, 1, 4, "Montar");
 	operations = insertOperation_AtStart(operations, operation);
 
-	// operações para o trabalho 3
-	operation = newOperation(operations, 3, 1, "Operação J3-01");
+	// operações do trabalho 2 (banco)
+	operation = newOperation(operations, 2, 1, "Cortar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 3, 2, "Operação J3-02");
+	operation = newOperation(operations, 2, 2, "Montar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 3, 3, "Operação J3-03");
+	operation = newOperation(operations, 2, 3, "Lixar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 3, 4, "Operação J3-04");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 3, 5, "Operação J3-05");
+	operation = newOperation(operations, 2, 4, "Pintar");
 	operations = insertOperation_AtStart(operations, operation);
 
-	// operações para o trabalho 4
-	operation = newOperation(operations, 4, 1, "Operação J4-01");
+	// operações do trabalho 3 (estante)
+	operation = newOperation(operations, 3, 1, "Cortar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 4, 2, "Operação J4-02");
+	operation = newOperation(operations, 3, 2, "Lixar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 4, 3, "Operação J4-03");
+	operation = newOperation(operations, 3, 3, "Pintar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 4, 4, "Operação J4-04");
-	operations = insertOperation_AtStart(operations, operation);
-
-	// operações para o trabalho 5
-	operation = newOperation(operations, 5, 1, "Operação J5-01");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 5, 2, "Operação J5-02");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 5, 3, "Operação J5-03");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 5, 4, "Operação J5-04");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 5, 5, "Operação J5-05");
+	operation = newOperation(operations, 3, 4, "Montar");
 	operations = insertOperation_AtStart(operations, operation);
 
-	// operações para o trabalho 6
-	operation = newOperation(operations, 6, 1, "Operação J6-01");
+	// operações do trabalho 4 (cadeira)
+	operation = newOperation(operations, 4, 1, "Cortar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 6, 2, "Operação J6-02");
+	operation = newOperation(operations, 4, 2, "Lixar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 6, 3, "Operação J6-03");
+	operation = newOperation(operations, 4, 3, "Montar");
 	operations = insertOperation_AtStart(operations, operation);
-
-	// operações para o trabalho 7
-	operation = newOperation(operations, 7, 1, "Operação J7-01");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 7, 2, "Operação J7-02");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 7, 3, "Operação J7-03");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 7, 4, "Operação J7-04");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 7, 5, "Operação J7-05");
+	operation = newOperation(operations, 4, 4, "Pintar");
 	operations = insertOperation_AtStart(operations, operation);
 
-	// operações para o trabalho 8
-	operation = newOperation(operations, 8, 1, "Operação J8-01");
+	// operações do trabalho 5 (mesa)
+	operation = newOperation(operations, 5, 1, "Cortar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 8, 2, "Operação J8-02");
+	operation = newOperation(operations, 5, 2, "Lixar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 8, 3, "Operação J8-03");
+	operation = newOperation(operations, 5, 3, "Montar");
 	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 8, 4, "Operação J8-04");
-	operations = insertOperation_AtStart(operations, operation);
-	operation = newOperation(operations, 8, 5, "Operação J8-05");
+	operation = newOperation(operations, 5, 4, "Pintar");
 	operations = insertOperation_AtStart(operations, operation);
 
-	return operations; // 38 operações
+	// operações do trabalho 6 (porta)
+	operation = newOperation(operations, 6, 1, "Cortar");
+	operations = insertOperation_AtStart(operations, operation);
+	operation = newOperation(operations, 6, 2, "Lixar");
+	operations = insertOperation_AtStart(operations, operation);
+	operation = newOperation(operations, 6, 3, "Pintar");
+	operations = insertOperation_AtStart(operations, operation);
+
+	return operations; // 23 operações
 }
 
 
@@ -788,6 +754,30 @@ float getAverageTime_ToCompleteOperation(Execution* head, int operationID)
 	}
 
 	return average;
+}
+
+
+/**
+ * @brief	Obter a posição a dar a uma nova operação, para ser a última de um trabalho
+ * @param	head	Lista de operações
+ * @param	jobID	Identificador do trabalho
+ * @return	Posição seguinte à da última operação do trabalho
+*/
+int getNextPosition_OfJob(Operation* head, int jobID)
+{
+	int lastPosition = 0;
+	Operation* current = head;
+
+	while (current != NULL)
+	{
+		if (current->jobID == jobID && current->position > lastPosition)
+		{
+			lastPosition = current->position;
+		}
+		current = current->next;
+	}
+
+	return lastPosition + 1;
 }
 
 

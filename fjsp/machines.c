@@ -160,21 +160,17 @@ Machine* readMachines_Example()
 	Machine* machines = NULL;
 	Machine* machine = NULL;
 
-	machine = newMachine(machines, "Máquina 1");
+	machine = newMachine(machines, "Serra nova");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 2");
+	machine = newMachine(machines, "Serra antiga");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 3");
+	machine = newMachine(machines, "Lixadora nova");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 4");
+	machine = newMachine(machines, "Lixadora antiga");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 5");
+	machine = newMachine(machines, "Cabine de pintura");
 	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 6");
-	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 7");
-	machines = insertMachine_AtStart(machines, machine);
-	machine = newMachine(machines, "Máquina 8");
+	machine = newMachine(machines, "Bancada");
 	machines = insertMachine_AtStart(machines, machine);
 
 	return machines;
