@@ -7,19 +7,19 @@ Projeto da unidade curricular Estruturas de Dados Avançadas, do Instituto Polit
 
 
 ## Como funciona
-O código em C usa listas ligadas para os trabalhos, máquinas e operações, uma tabela hash para os tempos de execução e uma matriz (máquinas × tempo) para o plano. O melhor plano é feito em 3 passos:
+O código em C usa listas ligadas para os trabalhos, máquinas e operações, uma tabela hash para os tempos de execução e uma matriz (máquinas × tempo) para o plano. A proposta "Por tentativas", que costuma dar o melhor plano, é feita em 3 fases:
 1. **Ordenar:** começa pelos trabalhos a que falta mais tempo para acabar.
 2. **Escolher:** cada operação vai para a máquina que a acaba mais cedo, mesmo que não seja a mais rápida.
-3. **Melhorar:** muda uma operação de sítio de cada vez, até 20 000 vezes, e desfaz a mudança se o tempo total aumentar.
+3. **Melhorar:** troca a ordem de uma operação de cada vez, até 20 000 vezes, e desfaz a troca se o plano ficar mais demorado.
 
-A interface web compara este plano com outras três propostas mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
+A interface web compara esta proposta com outras três, mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
 
 | Proposta | Como decide | Tempo total |
 |---|---|---|
-| Produto a produto | todos os passos de um produto, depois os do seguinte | 37 horas |
-| Sempre a mais rápida | um passo de cada produto à vez, na máquina mais rápida, mesmo que haja fila | 26 horas |
-| Primeiro os demorados | passos 1 e 2 | 22 horas |
-| Melhorada | passos 1, 2 e 3 | 18 horas |
+| Produto a produto | todas as operações de um produto antes de passar ao seguinte | 37 horas |
+| Sempre a mais rápida | uma operação de cada produto à vez, na máquina mais rápida, mesmo que seja preciso esperar por ela | 26 horas |
+| Primeiro os demorados | fases 1 e 2 | 22 horas |
+| Por tentativas | fases 1, 2 e 3 | 18 horas |
 
 O mínimo teórico é de 15 horas. É um limite que nenhum plano consegue bater, e pode não ser possível atingi-lo. O método é uma heurística: dá um bom plano muito depressa, mas não garante o melhor de todos.
 

@@ -7,7 +7,7 @@
 	<!-- METADADOS BASE -->
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Planeia a produção de uma carpintaria: que máquina faz cada operação, e quando, para acabar tudo o mais cedo possível.">
+	<meta name="description" content="Planeia a produção de uma carpintaria: que máquina faz cada passo, e quando, para acabar tudo o mais cedo possível.">
 	<meta name="author" content="Luís Pereira">
 
 	<!-- FAVICON -->
@@ -44,7 +44,7 @@
 		<section class="plan" aria-labelledby="planTitle">
 			<h2 class="section-title" id="planTitle">Plano de produção</h2>
 
-			<p class="section-text">Quatro maneiras de decidir. Escolhe uma para veres o plano que dá.</p>
+			<p class="section-text">Quatro maneiras de organizar o trabalho. Escolhe uma para veres o plano e quanto tempo demora.</p>
 
 			<div class="proposals" id="proposals" role="group" aria-label="Propostas de escalonamento"></div>
 			<p class="proposals__text" id="proposalText" aria-live="polite"></p>
@@ -72,9 +72,9 @@
 		<section class="editor" aria-labelledby="editorTitle">
 			<h2 class="section-title" id="editorTitle">Horas de cada passo</h2>
 			<p class="section-text">
-				Cada número são as horas que a máquina demora a fazer o passo. Uma célula vazia quer dizer que a máquina não o
-				consegue fazer. As células pintadas são as escolhidas no plano. Muda o que quiseres: as quatro propostas são
-				refeitas logo.
+				Cada número é o tempo, em horas, que a máquina demora a fazer o passo. Se estiver vazio, a máquina não o
+				consegue fazer. A cor mostra a máquina escolhida no plano. Muda o que quiseres e as quatro propostas são
+				calculadas de novo.
 			</p>
 
 			<div class="table__scroll">
@@ -88,17 +88,12 @@
 		</section>
 
 
-		<!-- COMO FUNCIONA -->
+		<!-- COMO FOI FEITO -->
 		<section class="how" aria-labelledby="howTitle">
-			<h2 class="section-title" id="howTitle">Como é feito o plano melhorado</h2>
-			<ol class="how__steps">
-				<li class="how__step"><b>Ordenar.</b> Começa pelos produtos a que falta mais tempo para acabar.</li>
-				<li class="how__step"><b>Escolher.</b> Cada passo vai para a máquina que o acaba mais cedo, mesmo que não seja a mais rápida.</li>
-				<li class="how__step"><b>Melhorar.</b> Muda um passo de sítio de cada vez, até 20 000 vezes, e desfaz a mudança se o tempo total aumentar.</li>
-			</ol>
+			<h2 class="section-title" id="howTitle">Como foi feito</h2>
 			<p class="section-text">
 				Os cálculos são feitos em C, com listas ligadas e uma tabela hash. O código é compilado para WebAssembly e corre
-				no teu browser, sem servidor.
+				no teu browser, sem servidor. No código, cada produto é um trabalho e cada passo é uma operação.
 			</p>
 		</section>
 	</main>

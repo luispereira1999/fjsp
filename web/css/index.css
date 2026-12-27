@@ -18,6 +18,8 @@
 	--job-7: #6a4ce2;
 	--job-8: #ec4647;
 	--job-other: #6f6f6f;
+	--best: #0b7a25;
+	--worst: #c22f30;
 	--on-dark: #ffffff;
 	--on-light: #0b0b0b;
 	--on-strong: var(--on-dark);
@@ -41,6 +43,8 @@
 		--job-7: #9887ef;
 		--job-8: #eb6263;
 		--job-other: #9c9c9c;
+		--best: #4cc764;
+		--worst: #f28081;
 		--on-strong: var(--on-light);
 	}
 }
@@ -234,10 +238,14 @@ body {
 	line-height: 1.3;
 }
 
-.proposal__best {
+.proposal__label {
+	color: var(--result);
 	font-size: 0.8125rem;
 	font-weight: 600;
 }
+
+.proposal--best { --result: var(--best); }
+.proposal--worst { --result: var(--worst); }
 
 .proposal__track {
 	background-color: var(--grid);
@@ -247,14 +255,10 @@ body {
 }
 
 .proposal__bar {
-	background-color: var(--ink-2);
+	background-color: var(--result, var(--ink-2));
 	border-radius: inherit;
 	display: block;
 	height: 100%;
-}
-
-.proposal[aria-pressed="true"] .proposal__bar {
-	background-color: var(--ink);
 }
 
 .proposals__text {
@@ -610,16 +614,6 @@ body {
 	flex-wrap: wrap;
 	gap: 0.75rem;
 	margin-top: 1.5rem;
-}
-
-
-/*** COMO FUNCIONA ***/
-
-.how__steps {
-	display: grid;
-	gap: 0.5rem;
-	margin: 0.75rem 0 1rem 1.25rem;
-	max-width: 44rem;
 }
 
 

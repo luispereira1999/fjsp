@@ -9,10 +9,10 @@ const MAX_TIME = 200; // igual ao MAX_TIME do código C
 
 // propostas de escalonamento, com os mesmos números do código C
 const PROPOSALS = [
-	{ id: 1, name: "Produto a produto", text: "Marca todos os passos do primeiro produto, depois os do segundo, e assim por diante." },
-	{ id: 2, name: "Sempre a mais rápida", text: "Marca um passo de cada produto à vez, sempre na máquina mais rápida, mesmo que haja fila." },
-	{ id: 3, name: "Primeiro os demorados", text: "Começa pelos produtos a que falta mais tempo e usa a máquina que acaba mais cedo." },
-	{ id: 4, name: "Melhorada", text: "Parte da proposta anterior, muda os passos de sítio milhares de vezes e guarda o melhor resultado." }
+	{ id: 1, name: "Produto a produto", text: "Planeia todos os passos de um produto antes de passar ao seguinte." },
+	{ id: 2, name: "Sempre a mais rápida", text: "Planeia um passo de cada produto à vez, sempre na máquina mais rápida, mesmo que seja preciso esperar por ela." },
+	{ id: 3, name: "Primeiro os demorados", text: "Dá prioridade aos produtos a que falta mais trabalho. Cada passo vai para a máquina que o acaba mais cedo." },
+	{ id: 4, name: "Por tentativas", text: "Testa até 20 000 trocas, como cortar a mesa antes do armário, e fica com o plano mais rápido que encontrar." }
 ];
 
 const decoder = new TextDecoder("windows-1252"); // codificação dos ficheiros .csv
@@ -181,7 +181,7 @@ function insertItem(functionName, name, items) {
 	}
 
 	if (!call(functionName, `${name} ${id}`)) {
-		showMessage("Já não é possível adicionar mais.");
+		showMessage("Já tens o máximo de 20 máquinas.");
 		return;
 	}
 
@@ -278,8 +278,13 @@ function showProposals() {
 
 		item.type = "button";
 		value.append(createElement("span", "proposal__time", time > 0 ? `${time} h` : "–"));
-		if (time === bestTime && bestTime < worstTime) {
-			value.append(createElement("span", "proposal__best", "Melhor tempo"));
+		// em caso de empate, a etiqueta aparece em todas as que empatam (e em nenhuma se forem todas iguais)
+		if (bestTime < worstTime && time === bestTime) {
+			item.classList.add("proposal--best");
+			value.append(createElement("span", "proposal__label", "Melhor tempo"));
+		} else if (bestTime < worstTime && time === worstTime) {
+			item.classList.add("proposal--worst");
+			value.append(createElement("span", "proposal__label", "Pior tempo"));
 		}
 		bar.style.width = time > 0 ? `${time / worstTime * 100}%` : 0;
 		item.append(createElement("span", "proposal__name", proposal.name), value, track);
@@ -306,7 +311,7 @@ function showStats() {
 	const items = [
 		["Mínimo teórico", minTime > 0 ? `${minTime} h` : "–", "nenhum plano pode demorar menos"],
 		["Passos no plano", cells.length, `em ${jobs.length} ${jobs.length === 1 ? "produto" : "produtos"}`],
-		["Ocupação das máquinas", `${occupation}%`, "do tempo total, em média"]
+		["Ocupação das máquinas", `${occupation}%`, "do tempo estão a trabalhar, em média"]
 	];
 
 	stats.replaceChildren(...items.map(([name, value, note]) => {

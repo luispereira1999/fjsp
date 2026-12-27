@@ -23,7 +23,7 @@ Segue a estrutura e o estilo do código que já existe, e muda só o que foi ped
 ## Interface web
 
 - As regras ficam no C. O JavaScript só chama as funções `_Web`, lê os `.csv` que elas guardam em memória e desenha.
-- O `MAX_TIME` e os números das propostas estão repetidos no `data-types.h` e no `web/js/index.js`.
+- O `MAX_TIME`, o máximo de máquinas, o máximo de tentativas e os números das propostas estão no `data-types.h` e repetidos na página (`web/`).
 - Na página, um trabalho é um produto, uma operação é um passo e os tempos são horas.
 - `web/js/fjsp.js` é gerado pelo Docker, não existe no repositório.
 
