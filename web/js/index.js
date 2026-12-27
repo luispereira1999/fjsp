@@ -24,11 +24,13 @@ let machines = [];
 let operations = [];
 let executions = [];
 let plans = []; // plano de cada proposta
+let previousTimes = []; // tempo de cada proposta antes da última mudança
 let proposalID = 4; // proposta que está a ser mostrada
 let cells = []; // operações colocadas no plano dessa proposta
 let fullTime = 0;
 let pinnedJob = null; // produto destacado ao clicar na legenda
 let animation = null;
+const visible = new Map(); // que parte de cada elemento se vê no ecrã, para saber quando mostrar o resumo
 
 const play = document.getElementById("play");
 const proposals = document.getElementById("proposals");
@@ -37,6 +39,7 @@ const stats = document.getElementById("stats");
 const message = document.getElementById("message");
 const legend = document.getElementById("legend");
 const gantt = document.getElementById("gantt");
+const effect = document.getElementById("effect");
 const planTable = document.getElementById("planTable");
 const editorTable = document.getElementById("editorTable");
 const summary = document.getElementById("summary");
@@ -145,12 +148,17 @@ function choosePlan() {
 function loadExample() {
 	call("loadData_Web", EXAMPLE_FOLDER);
 	pinnedJob = null;
+	plans = []; // sem tempos anteriores para comparar
 	update();
 }
 
 // refazer o plano e a página depois de mudar os dados
-function update(rebuildEditor = true) {
+function update(rebuildEditor = true, changesTime = true) {
 	readData();
+
+	if (changesTime) {
+		previousTimes = plans.map(plan => plan.time);
+	}
 	plans = PROPOSALS.map(createPlan);
 
 	showProposals();
@@ -160,6 +168,8 @@ function update(rebuildEditor = true) {
 		showEditor();
 	}
 	showPlan();
+	showEffect();
+	toggleSummary();
 }
 
 // mostrar o plano da proposta escolhida
@@ -219,7 +229,7 @@ function changeName(input, functionName, item) {
 
 	item.name = name;
 	call(functionName, item.id, name);
-	update(false);
+	update(false, false); // o nome não muda o tempo
 }
 
 // percorrer o plano desde o início até ao fim
@@ -278,12 +288,16 @@ function showProposals() {
 
 	[proposals, summaryProposals].forEach(list => list.replaceChildren(...PROPOSALS.map((proposal, index) => {
 		const { time } = plans[index];
+		const previousTime = previousTimes[index];
 		const item = createElement("button", "proposal");
 		const value = createElement("span", "proposal__value");
 		const track = createElement("span", "proposal__track");
 		const bar = track.appendChild(createElement("span", "proposal__bar"));
 
 		item.type = "button";
+		if (hasChanged(previousTime, time)) {
+			value.append(createElement("span", "proposal__previous", `${previousTime > 0 ? previousTime : "–"} →`));
+		}
 		value.append(createElement("span", "proposal__time", time > 0 ? `${time} h` : "–"));
 		// em caso de empate, a etiqueta aparece em todas as que empatam (e em nenhuma se forem todas iguais)
 		if (bestTime < worstTime && time === bestTime) {
@@ -292,6 +306,9 @@ function showProposals() {
 		} else if (bestTime < worstTime && time === worstTime) {
 			item.classList.add("proposal--worst");
 			value.append(createElement("span", "proposal__label", "Pior tempo"));
+		}
+		if (time > 0 && time === previousTime) {
+			value.append(createElement("span", "proposal__same", "igual"));
 		}
 		bar.style.width = time > 0 ? `${time / worstTime * 100}%` : 0;
 		item.append(createElement("span", "proposal__name", proposal.name), value, track);
@@ -310,6 +327,19 @@ function showChosenProposal() {
 		PROPOSALS.forEach((proposal, index) => list.children[index].setAttribute("aria-pressed", proposal.id === proposalID));
 	}
 	proposalText.textContent = PROPOSALS.find(proposal => proposal.id === proposalID).text;
+}
+
+// dizer aos leitores de ecrã o efeito da última mudança na proposta escolhida
+function showEffect() {
+	const index = PROPOSALS.findIndex(proposal => proposal.id === proposalID);
+	const time = plans[index].time;
+	const previousTime = previousTimes[index];
+
+	if (hasChanged(previousTime, time)) {
+		effect.textContent = `${PROPOSALS[index].name}: ${getHours(previousTime)} antes, ${getHours(time)} agora.`;
+	} else {
+		effect.textContent = time > 0 && previousTime !== undefined ? `${PROPOSALS[index].name}: igual, ${getHours(time)}.` : "";
+	}
 }
 
 function showStats() {
@@ -504,17 +534,21 @@ function showSummaryGantt() {
 	}));
 }
 
-// mostrar o resumo quando a tabela dos tempos está no ecrã e menos de metade do gráfico se vê
 function watchSummary() {
-	const visible = new Map();
-
 	const observer = new IntersectionObserver(entries => {
 		entries.forEach(entry => visible.set(entry.target, entry.intersectionRatio));
-		summary.hidden = visible.get(gantt.parentElement) >= 0.5 || visible.get(editorTable) === 0;
+		toggleSummary();
 	}, { threshold: [0, 0.5] });
 
-	observer.observe(gantt.parentElement);
-	observer.observe(editorTable);
+	[proposals, gantt.parentElement, editorTable].forEach(element => observer.observe(element));
+}
+
+// mostrar o resumo quando a tabela dos tempos está no ecrã e as propostas não. Antes da primeira mudança, espera até
+// se ver menos de metade do gráfico; depois aparece logo, para se ver o efeito
+function toggleSummary() {
+	const showsGantt = visible.get(gantt.parentElement) >= 0.5 && previousTimes.length === 0;
+
+	summary.hidden = !visible.get(editorTable) || visible.get(proposals) > 0 || showsGantt;
 }
 
 function showTooltip(target, value, ...texts) {
@@ -683,6 +717,15 @@ function getOperations(jobID) {
 
 function getRuntime(operationID, machineID) {
 	return executions.find(execution => execution.operationID === operationID && execution.machineID === machineID)?.runtime;
+}
+
+// se o tempo de uma proposta mudou (0 e -1 mostram-se da mesma maneira, porque não há plano)
+function hasChanged(previousTime, time) {
+	return previousTime !== undefined && Math.max(previousTime, 0) !== Math.max(time, 0);
+}
+
+function getHours(time) {
+	return time > 0 ? `${time} h` : "sem plano";
 }
 
 // cada produto fica sempre com a mesma cor
