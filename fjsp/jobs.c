@@ -163,6 +163,14 @@ Job* readJobs_Example()
 	jobs = insertJob_AtStart(jobs, job);
 	job = newJob(jobs, "Tarefa 4");
 	jobs = insertJob_AtStart(jobs, job);
+	job = newJob(jobs, "Tarefa 5");
+	jobs = insertJob_AtStart(jobs, job);
+	job = newJob(jobs, "Tarefa 6");
+	jobs = insertJob_AtStart(jobs, job);
+	job = newJob(jobs, "Tarefa 7");
+	jobs = insertJob_AtStart(jobs, job);
+	job = newJob(jobs, "Tarefa 8");
+	jobs = insertJob_AtStart(jobs, job);
 
 	return jobs;
 }

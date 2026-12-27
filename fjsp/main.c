@@ -200,32 +200,41 @@ int main()
 #pragma region opção 5: proposta de escalonamento
 				printf("-> Opção 5. Proposta de escalonamento\n");
 
-				// carregar todos os dados das execuções para uma lista
-				Execution* executions = readExecutions_AtList_Binary(EXECUTIONS_FILENAME_TEXT);
+				// obter todos os dados das execuções numa lista
+				Execution* executions = getExecutions_AtTable(executionsTable);
 
-				// obter todos os planos de trabalhos necessários para realizar um plano de produção
-				WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
+				// criar o plano de produção
+				int fullTime = createPlan(plan, jobs, operations, executions);
+				int minTime = getMinTime_ToCompleteAllJobs(jobs, operations, executions, countMachines(machines));
+				cleanExecutions_List(&executions);
 
-				int fullTime = getFullTimeOfPlan(workPlans);
-				printf("Tempo total do plano é %d!\n", fullTime);
+				if (fullTime == -1)
+				{
+					printf("O plano não cabe em %d unidades de tempo e %d máquinas.\n", MAX_TIME, NUMBER_MACHINES);
+					break;
+				}
 
-				// ordenar planos pela posição das operações nos jobs
-				workPlans = sortWorkPlans_ByJob(workPlans);
+				if (!displayPlan(plan))
+				{
+					printf("Não existem dados para criar um plano.\n");
+					break;
+				}
 
-				// iniciar um plano de produção vazio
-				startPlan(plan, -1, -1, -1);
+				printf("Tempo total do plano: %d (mínimo teórico: %d)\n", fullTime, minTime);
 
-				// preencher todo o plano
-				fillAllPlan(plan, workPlans, 24); // teste: 24 = 3 operações de cada 8 trabalhos
-
-				// exportar plano para ficheiro .csv
+				// obter as células do plano, ordenadas por máquina
 				FileCell* cells = getCellsToExport(plan);
-
-				// ordenar células que serão exportadas por máquinas
 				cells = sortFileCells_ByMachine(cells);
 
 				// exportar plano para ficheiro .csv
-				exportPlan(PLAN_FILENAME_TEXT, cells);
+				bool exported = exportPlan(PLAN_FILENAME_TEXT, cells);
+				cleanFileCells(&cells);
+
+				if (!exported)
+				{
+					printf("Não foi possível exportar o plano.\n");
+					break;
+				}
 
 				printf("Plano escalonado e exportado com sucesso!\n");
 #pragma endregion

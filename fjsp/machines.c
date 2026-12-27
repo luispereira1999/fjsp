@@ -168,6 +168,14 @@ Machine* readMachines_Example()
 	machines = insertMachine_AtStart(machines, machine);
 	machine = newMachine(machines, "Máquina 4");
 	machines = insertMachine_AtStart(machines, machine);
+	machine = newMachine(machines, "Máquina 5");
+	machines = insertMachine_AtStart(machines, machine);
+	machine = newMachine(machines, "Máquina 6");
+	machines = insertMachine_AtStart(machines, machine);
+	machine = newMachine(machines, "Máquina 7");
+	machines = insertMachine_AtStart(machines, machine);
+	machine = newMachine(machines, "Máquina 8");
+	machines = insertMachine_AtStart(machines, machine);
 
 	return machines;
 }

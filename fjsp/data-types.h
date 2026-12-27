@@ -15,9 +15,10 @@
 
 // tamanho relativos às estruturas de dados
 #define HASH_TABLE_SIZE 31
-#define NUMBER_MACHINES 8
+#define NUMBER_MACHINES 20 // máximo de máquinas num plano
 #define NAME_SIZE 100
-#define MAX_TIME 32 // teste: 32 tempo mínimo para concluir 3 operações de cada 8 trabalhos para o plano pretendido
+#define MAX_TIME 200 // máximo de unidades de tempo num plano
+#define MAX_ATTEMPTS 2000 // máximo de tentativas para melhorar um plano
 
 // tamanhos e nomes relativos a ficheiros de texto
 #define FILE_LINE_SIZE 512
@@ -118,7 +119,7 @@ typedef struct WorkPlan
 	int operationID;
 	int machineID;
 	int runtime;
-	int position;
+	int remainingTime; // tempo que falta para acabar o trabalho, a contar com esta operação
 	struct WorkPlan* next;
 } WorkPlan;
 

@@ -25,6 +25,7 @@ bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[]);
 bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[]);
 bool displayExecutions_AtTable(ExecutionNode* table[]);
 Execution* searchExecution_AtTable(ExecutionNode* table[], int operationID, int machineID);
+Execution* getExecutions_AtTable(ExecutionNode* table[]);
 bool cleanExecutions_Table(ExecutionNode* table[]);
 
 #pragma endregion

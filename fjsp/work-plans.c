@@ -17,10 +17,10 @@
  * @param	operationID		Identificador da operação
  * @param	machineID		Identificador da máquina
  * @param	runtime			Tempo de execução da operação
- * @param	position		Posição da operação a ser executada relativamente ao trabalho
- * @return	Nova plano de trabalho
+ * @param	remainingTime	Tempo que falta para acabar o trabalho, a contar com esta operação
+ * @return	Novo plano de trabalho
 */
-WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int position)
+WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime)
 {
 	WorkPlan* new = (WorkPlan*)malloc(sizeof(WorkPlan));
 	if (new == NULL) // se não houver memória para alocar
@@ -32,7 +32,7 @@ WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, in
 	new->machineID = machineID;
 	new->operationID = operationID;
 	new->runtime = runtime;
-	new->position = position;
+	new->remainingTime = remainingTime;
 	new->next = NULL; // o próximo elemento é associado na função insert
 
 	return new;
@@ -62,40 +62,32 @@ WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new)
 
 
 /**
- * @brief	Inserir plano de trabalho ordenado pelo posição das operações num job na lista de planos de trabalhos
+ * @brief	Inserir plano de trabalho ordenado pelo tempo que falta para acabar o trabalho, do maior para o menor
  * @param	head	Lista de planos de trabalhos
  * @param	new		Novo plano de trabalho
  * @return	A lista de planos de trabalhos atualizada
 */
-WorkPlan* insertWorkPlan_ByJob_AtList(WorkPlan* head, WorkPlan* new)
+WorkPlan* insertWorkPlan_ByRemainingTime_AtList(WorkPlan* head, WorkPlan* new)
 {
-	if (head == NULL)
-	{
-		head = new; // inserir no início
-	}
-	else
-	{
-		WorkPlan* current = head;
-		WorkPlan* previous = NULL;
+	WorkPlan* current = head;
+	WorkPlan* previous = NULL;
 
-		// enquanto que o atual tem a posição da operação menor que o novo
-		while (current != NULL && current->position < new->position)
-		{
-			previous = current;
-			current = current->next;
-		}
-
-		if (previous == NULL)
-		{
-			new->next = head;
-			head = new; // inserir no meio
-		}
-		else
-		{
-			previous->next = new;
-			new->next = current; // inserir no fim
-		}
+	// enquanto que ao atual falta mais tempo do que ao novo (em caso de empate, fica primeiro o menor ID de operação)
+	while (current != NULL && (current->remainingTime > new->remainingTime
+		|| (current->remainingTime == new->remainingTime && current->operationID < new->operationID)))
+	{
+		previous = current;
+		current = current->next;
 	}
+
+	new->next = current;
+
+	if (previous == NULL)
+	{
+		return new; // inserir no início
+	}
+
+	previous->next = new; // inserir no meio ou no fim
 
 	return head;
 }
@@ -117,7 +109,7 @@ bool displayWorkPlans(WorkPlan* head)
 
 	while (current != NULL)
 	{
-		printf("ID da Tarefa: %d, ID da Operação: %d, ID da Máquina: %d, Tempo de Execução: %d, Ordem de Execução: %d;\n", current->jobID, current->operationID, current->machineID, current->runtime, current->position);
+		printf("ID da Tarefa: %d, ID da Operação: %d, ID da Máquina: %d, Tempo de Execução: %d, Tempo em Falta no Trabalho: %d;\n", current->jobID, current->operationID, current->machineID, current->runtime, current->remainingTime);
 		current = current->next;
 	}
 
@@ -126,26 +118,22 @@ bool displayWorkPlans(WorkPlan* head)
 
 
 /**
- * @brief	Ordenar planos de trabalhos por ordem crescente da ordem de execução das operações num trabalho
+ * @brief	Ordenar planos de trabalhos, para começar pelos trabalhos a que falta mais tempo.
+ *			Dentro do mesmo trabalho, a ordem das operações mantém-se, porque a cada uma falta sempre menos tempo do que à anterior
  * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @return	A lista de planos de trabalhos ordenada
 */
-WorkPlan* sortWorkPlans_ByJob(WorkPlan* head)
+WorkPlan* sortWorkPlans_ByRemainingTime(WorkPlan* head)
 {
-	if (head == NULL)
-	{
-		return NULL;
-	}
-
 	WorkPlan* current = head;
 	WorkPlan* sorted = NULL;
-	WorkPlan* new = NULL;
+	WorkPlan* next = NULL;
 
 	while (current != NULL)
 	{
-		new = newWorkPlan(current->jobID, current->operationID, current->machineID, current->runtime, current->position);
-		sorted = insertWorkPlan_ByJob_AtList(sorted, new);
-		current = current->next;
+		next = current->next;
+		sorted = insertWorkPlan_ByRemainingTime_AtList(sorted, current);
+		current = next;
 	}
 
 	return sorted;
@@ -153,29 +141,40 @@ WorkPlan* sortWorkPlans_ByJob(WorkPlan* head)
 
 
 /**
- * @brief	Obter todos os planos de trabalhos para um realizar um plano de produção
- * @param	head	Lista de planos de trabalhos
- * @return	Booleano para o resultado da função (se funcionou ou não)
+ * @brief	Obter todos os planos de trabalhos para realizar um plano de produção
+ * @param	jobs		Lista de trabalhos
+ * @param	operations	Lista de operações
+ * @param	executions	Lista de execuções de operações
+ * @return	A lista de planos de trabalhos (sem as operações que nenhuma máquina consegue executar)
 */
 WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* executions)
 {
-	WorkPlan* workPlans = NULL, * workPlan = NULL;
-	Execution* minExecutions = NULL;
-	int minTime = 0;
+	WorkPlan* workPlans = NULL;
 
 	while (jobs)
 	{
 		// obter o tempo mínimo para completar um job e as respetivas operações
-		minTime = getMinTime_ToCompleteJob(operations, executions, jobs->id, &minExecutions);
+		Execution* minExecutions = NULL;
+		getMinTime_ToCompleteJob(operations, executions, jobs->id, &minExecutions);
 
-		while (minExecutions)
+		for (Execution* current = minExecutions; current != NULL; current = current->next)
 		{
-			Operation* currentOperation = getOperation(operations, minExecutions->operationID);
+			int position = getOperation(operations, current->operationID)->position;
+			int remainingTime = 0;
 
-			workPlan = newWorkPlan(jobs->id, minExecutions->operationID, minExecutions->machineID, minExecutions->runtime, currentOperation->position);
+			// somar o tempo desta operação e das que vêm a seguir no mesmo trabalho
+			for (Execution* other = minExecutions; other != NULL; other = other->next)
+			{
+				int otherPosition = getOperation(operations, other->operationID)->position;
+
+				if (otherPosition > position || (otherPosition == position && other->operationID >= current->operationID))
+				{
+					remainingTime += other->runtime;
+				}
+			}
+
+			WorkPlan* workPlan = newWorkPlan(jobs->id, current->operationID, current->machineID, current->runtime, remainingTime);
 			workPlans = insertWorkPlan_AtStart(workPlans, workPlan);
-
-			minExecutions = minExecutions->next;
 		}
 
 		cleanExecutions_List(&minExecutions);
@@ -187,25 +186,131 @@ WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* execution
 
 
 /**
- * @brief	Obter o tempo total do plano
+ * @brief	Obter o mínimo teórico de tempo para completar todos os trabalhos. Nenhum plano consegue demorar menos do que
+ *			o trabalho mais longo, nem menos do que todo o trabalho dividido igualmente pelas máquinas
+ * @param	jobs				Lista de trabalhos
+ * @param	operations			Lista de operações
+ * @param	executions			Lista de execuções de operações
+ * @param	numberOfMachines	Quantidade de máquinas
+ * @return	Quantidade de tempo
+*/
+int getMinTime_ToCompleteAllJobs(Job* jobs, Operation* operations, Execution* executions, int numberOfMachines)
+{
+	if (jobs == NULL || operations == NULL || executions == NULL || numberOfMachines < 1)
+	{
+		return 0;
+	}
+
+	int longestJob = 0;
+	int sum = 0;
+
+	while (jobs)
+	{
+		Execution* minExecutions = NULL;
+		int time = getMinTime_ToCompleteJob(operations, executions, jobs->id, &minExecutions);
+		cleanExecutions_List(&minExecutions);
+
+		if (time > longestJob)
+		{
+			longestJob = time;
+		}
+
+		sum += time;
+		jobs = jobs->next;
+	}
+
+	int sharedTime = (sum + numberOfMachines - 1) / numberOfMachines; // divisão arredondada para cima
+
+	return longestJob > sharedTime ? longestJob : sharedTime;
+}
+
+
+/**
+ * @brief	Contar o número de planos de trabalhos existentes na lista
  * @param	head	Lista de planos de trabalhos
+ * @return	Quantidade de planos de trabalhos
+*/
+int countWorkPlans(WorkPlan* head)
+{
+	int counter = 0;
+
+	while (head != NULL)
+	{
+		counter++;
+		head = head->next;
+	}
+
+	return counter;
+}
+
+
+/**
+ * @brief	Obter um plano de trabalho pelo índice na lista
+ * @param	head	Lista de planos de trabalhos
+ * @param	index	Índice na lista (a começar em 0)
+ * @return	Plano de trabalho encontrado (ou NULL se não encontrou)
+*/
+WorkPlan* getWorkPlan_AtIndex(WorkPlan* head, int index)
+{
+	while (head != NULL && index > 0)
+	{
+		head = head->next;
+		index--;
+	}
+
+	return head;
+}
+
+
+/**
+ * @brief	Trocar um plano de trabalho com o que está a seguir na lista
+ * @param	head	Lista de planos de trabalhos
+ * @param	index	Índice na lista (a começar em 0)
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-int getFullTimeOfPlan(WorkPlan* head)
+bool swapWorkPlan_WithNext(WorkPlan* head, int index)
+{
+	WorkPlan* x = getWorkPlan_AtIndex(head, index);
+
+	if (x == NULL || x->next == NULL)
+	{
+		return false;
+	}
+
+	WorkPlan* y = x->next;
+	WorkPlan* afterY = y->next;
+	WorkPlan temp = *x;
+
+	// trocar os dados e manter as ligações da lista
+	*x = *y;
+	x->next = y;
+	*y = temp;
+	y->next = afterY;
+
+	return true;
+}
+
+
+/**
+ * @brief	Limpar a lista de planos de trabalhos da memória
+ * @param	head	Apontador para a lista de planos de trabalhos
+ * @return	Booleano para o resultado da função (se funcionou ou não)
+*/
+bool cleanWorkPlans(WorkPlan* head[])
 {
 	if (head == NULL)
 	{
-		return -1;
+		return false;
 	}
 
-	int fullTime = 0;
-	WorkPlan* current = head;
+	WorkPlan* current;
 
-	while (current)
+	while (*head != NULL)
 	{
-		fullTime += current->runtime;
-		current = current->next;
+		current = *head;
+		*head = (*head)->next;
+		free(current);
 	}
 
-	return fullTime;
+	return true;
 }

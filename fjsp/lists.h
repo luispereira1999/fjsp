@@ -101,13 +101,17 @@ bool cleanExecutions_List(Execution* head[]);
 
 #pragma region planos de trabalhos
 
-WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int position);
+WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime);
 WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new);
-WorkPlan* insertWorkPlan_ByJob_AtList(WorkPlan* head, WorkPlan* new);
+WorkPlan* insertWorkPlan_ByRemainingTime_AtList(WorkPlan* head, WorkPlan* new);
 bool displayWorkPlans(WorkPlan* head);
-WorkPlan* sortWorkPlans_ByJob(WorkPlan* head);
+WorkPlan* sortWorkPlans_ByRemainingTime(WorkPlan* head);
 WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* executions);
-int getFullTimeOfPlan(WorkPlan* head);
+int getMinTime_ToCompleteAllJobs(Job* jobs, Operation* operations, Execution* executions, int numberOfMachines);
+int countWorkPlans(WorkPlan* head);
+WorkPlan* getWorkPlan_AtIndex(WorkPlan* head, int index);
+bool swapWorkPlan_WithNext(WorkPlan* head, int index);
+bool cleanWorkPlans(WorkPlan* head[]);
 
 #pragma endregion
 
@@ -116,10 +120,14 @@ int getFullTimeOfPlan(WorkPlan* head);
 
 Cell newCell(int jobID, int operationID, int currentTime);
 bool startPlan(Cell plan[][MAX_TIME], int jobID, int operationID, int currentTime);
-bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID, int initialTime, int finalTime);
+bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID, int initialTime, int runtime);
 Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID);
 Cell getLastCellFilled_OfJob(Cell plan[][MAX_TIME], int jobID);
-bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, int numberOfCells);
+int getTimeOfPlan(Cell plan[][MAX_TIME]);
+bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
+int remakePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
+int improvePlan(Cell plan[][MAX_TIME], WorkPlan* workPlans, Execution* executions);
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions);
 bool displayPlan(Cell plan[][MAX_TIME]);
 bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, int finalTime);
 
@@ -134,6 +142,7 @@ FileCell* insertFileCell_ByMachine(FileCell* head, FileCell* new);
 FileCell* sortFileCells_ByMachine(FileCell* head);
 FileCell* getCellsToExport(Cell plan[][MAX_TIME]);
 bool exportPlan(char fileName[], FileCell* head);
+bool cleanFileCells(FileCell* head[]);
 
 #pragma endregion
 
