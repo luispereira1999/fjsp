@@ -5,6 +5,7 @@ const WORK_FOLDER = "/work"; // pasta em memória onde o código C guarda os dad
 const PLAN_FILE = "/work/plan.csv";
 const MOVE_DURATION = 600; // milissegundos que as barras demoram a mudar de sítio
 const NUMBER_COLORS = 8;
+const MAX_SUMMARY_NAMES = 8; // número de máquinas até ao qual cabem os nomes no resumo
 const MAX_TIME = 200; // igual ao MAX_TIME do código C
 
 // propostas de escalonamento, com os mesmos números do código C
@@ -38,6 +39,9 @@ const legend = document.getElementById("legend");
 const gantt = document.getElementById("gantt");
 const planTable = document.getElementById("planTable");
 const editorTable = document.getElementById("editorTable");
+const summary = document.getElementById("summary");
+const summaryProposals = document.getElementById("summaryProposals");
+const summaryGantt = document.getElementById("summaryGantt");
 const tooltip = document.getElementById("tooltip");
 
 
@@ -64,6 +68,7 @@ async function start() {
 	window.addEventListener("scroll", hideTooltip, true);
 
 	loadExample();
+	watchSummary();
 }
 
 
@@ -165,6 +170,7 @@ function showPlan() {
 	const positions = getBarPositions();
 	showGantt();
 	moveBars(positions);
+	showSummaryGantt();
 
 	showChosenProposal();
 	showStats();
@@ -264,12 +270,13 @@ function stopPlan() {
 
 /* mostrar */
 
+// mostrar as propostas na secção do plano e no resumo
 function showProposals() {
 	const times = plans.map(plan => plan.time).filter(time => time > 0);
 	const bestTime = Math.min(...times);
 	const worstTime = Math.max(...times);
 
-	proposals.replaceChildren(...PROPOSALS.map((proposal, index) => {
+	[proposals, summaryProposals].forEach(list => list.replaceChildren(...PROPOSALS.map((proposal, index) => {
 		const { time } = plans[index];
 		const item = createElement("button", "proposal");
 		const value = createElement("span", "proposal__value");
@@ -295,11 +302,13 @@ function showProposals() {
 		});
 
 		return item;
-	}));
+	})));
 }
 
 function showChosenProposal() {
-	PROPOSALS.forEach((proposal, index) => proposals.children[index].setAttribute("aria-pressed", proposal.id === proposalID));
+	for (const list of [proposals, summaryProposals]) {
+		PROPOSALS.forEach((proposal, index) => list.children[index].setAttribute("aria-pressed", proposal.id === proposalID));
+	}
 	proposalText.textContent = PROPOSALS.find(proposal => proposal.id === proposalID).text;
 }
 
@@ -474,6 +483,38 @@ function focusJob(jobID) {
 	for (const bar of gantt.querySelectorAll(".gantt__bar")) {
 		bar.classList.toggle("gantt__bar--focus", Number(bar.dataset.job) === jobID);
 	}
+}
+
+// gráfico em miniatura, só com as barras
+function showSummaryGantt() {
+	summaryGantt.classList.toggle("summary__gantt--many", machines.length > MAX_SUMMARY_NAMES);
+
+	summaryGantt.replaceChildren(...machines.map(machine => {
+		const row = createElement("div", "summary__row");
+		const track = createElement("div", "summary__track");
+
+		for (const cell of cells.filter(cell => cell.machineID === machine.id)) {
+			const bar = track.appendChild(createElement("div", `summary__bar ${getColor(cell.jobID)}`));
+			bar.style.left = `${cell.initialTime / fullTime * 100}%`;
+			bar.style.width = `calc(${(cell.finalTime - cell.initialTime) / fullTime * 100}% - 1px)`;
+		}
+
+		row.append(createElement("div", "summary__machine", machine.name), track);
+		return row;
+	}));
+}
+
+// mostrar o resumo quando a tabela dos tempos está no ecrã e menos de metade do gráfico se vê
+function watchSummary() {
+	const visible = new Map();
+
+	const observer = new IntersectionObserver(entries => {
+		entries.forEach(entry => visible.set(entry.target, entry.intersectionRatio));
+		summary.hidden = visible.get(gantt.parentElement) >= 0.5 || visible.get(editorTable) === 0;
+	}, { threshold: [0, 0.5] });
+
+	observer.observe(gantt.parentElement);
+	observer.observe(editorTable);
 }
 
 function showTooltip(target, value, ...texts) {

@@ -49,6 +49,11 @@
 	}
 }
 
+/* ao saltar para um campo com o teclado, não o deixar debaixo do resumo do plano */
+html {
+	scroll-padding-top: 9rem;
+}
+
 * {
 	box-sizing: border-box;
 	margin: 0;
@@ -465,6 +470,110 @@ body {
 }
 
 
+/*** RESUMO DO PLANO ***/
+
+/* fixo no topo do ecrã, só enquanto se muda a tabela dos tempos e o gráfico não está à vista */
+.summary {
+	background-color: var(--surface);
+	border-bottom: 1px solid var(--axis);
+	left: 0;
+	position: fixed;
+	right: 0;
+	top: 0;
+	z-index: 4;
+}
+
+.summary__content {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	margin: 0 auto;
+	max-width: 76rem;
+	padding: 0.75rem 1.5rem;
+}
+
+.summary__proposals {
+	display: grid;
+}
+
+.summary .proposal {
+	align-items: center;
+	border-color: transparent;
+	border-radius: 0.25rem;
+	flex-direction: row;
+	height: 1.5rem;
+	justify-content: space-between;
+	padding: 0 0.5rem;
+}
+
+.summary .proposal[aria-pressed="true"] {
+	border-color: var(--ink);
+	box-shadow: none;
+}
+
+.summary .proposal__name {
+	font-size: 0.8125rem;
+}
+
+.summary .proposal__value {
+	margin-top: 0;
+}
+
+.summary .proposal__time {
+	color: var(--result, var(--ink));
+	font-size: 0.9375rem;
+}
+
+.summary .proposal__label,
+.summary .proposal__track {
+	display: none;
+}
+
+.summary__gantt {
+	display: flex;
+	flex-direction: column;
+	height: 6rem;
+}
+
+.summary__row {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.summary__machine {
+	align-self: center;
+	color: var(--ink-2);
+	flex: none;
+	font-size: 0.6875rem;
+	line-height: 1;
+	overflow: hidden;
+	padding-right: 0.75rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	width: 7rem;
+}
+
+/* com muitas máquinas, as linhas ficam baixas demais para os nomes */
+.summary__gantt--many .summary__machine {
+	display: none;
+}
+
+.summary__track {
+	border-bottom: 1px solid var(--grid);
+	flex: 1;
+	position: relative;
+}
+
+.summary__bar {
+	background-color: var(--job);
+	border-radius: 0.125rem;
+	bottom: 1px;
+	position: absolute;
+	top: 1px;
+}
+
+
 /*** BALÃO ***/
 
 .tooltip {
@@ -660,5 +769,41 @@ body {
 
 	.table--editor .table__first {
 		min-width: 8.5rem;
+	}
+
+	/* os quatro tempos lado a lado e, por baixo, só as barras */
+	.summary__content {
+		gap: 0.5rem;
+		grid-template-columns: minmax(0, 1fr);
+		padding: 0.5rem 1rem;
+	}
+
+	.summary__proposals {
+		gap: 0.25rem;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.summary .proposal {
+		align-items: flex-start;
+		flex-direction: column;
+		height: auto;
+		padding: 0.25rem 0.375rem;
+	}
+
+	.summary .proposal__name {
+		font-size: 0.6875rem;
+		line-height: 1.2;
+	}
+
+	.summary .proposal__time {
+		font-size: 1rem;
+	}
+
+	.summary__gantt {
+		height: 2.5rem;
+	}
+
+	.summary__machine {
+		display: none;
 	}
 }
