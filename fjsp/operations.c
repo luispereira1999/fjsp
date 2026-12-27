@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "data-types.h"
 #include "lists.h"
 
@@ -21,13 +22,18 @@
 */
 Operation* newOperation(Operation* head, int jobID, int position, const char* name)
 {
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoção
+	int nextId = 1;
+	while (searchOperation(head, nextId))
+	{
+		nextId++;
+	}
+
 	Operation* new = (Operation*)malloc(sizeof(Operation));
 	if (new == NULL) // se não houver memória para alocar
 	{
 		return NULL;
 	}
-
-	int nextId = countOperations(head) + 1;
 
 	new->operationID = nextId;
 	new->jobID = jobID;
@@ -50,7 +56,7 @@ Operation* insertOperation_AtStart(Operation* head, Operation* new)
 {
 	if (searchOperation(head, new->operationID)) // não permitir inserir uma nova com o mesmo ID
 	{
-		return NULL;
+		return head;
 	}
 
 	if (head == NULL)
@@ -71,7 +77,6 @@ Operation* insertOperation_AtStart(Operation* head, Operation* new)
  * @brief	Atualizar o nome de uma operação existente
  * @param	head			Apontador para a lista de operações
  * @param	operationID		Identificador da operação a ser atualizada
- * @param	jobID			Identificador da máquina a ser atualizada
  * @param	newName			Novo nome para a operação
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
@@ -82,12 +87,12 @@ bool updateOperation_Name(Operation* head[], int operationID, const char* newNam
 		return false;
 	}
 
-	if (!searchOperation(head, operationID)) // se a máquina não existir
+	if (!searchOperation(*head, operationID)) // se a operação não existir
 	{
 		return false;
 	}
 
-	Operation* current = head;
+	Operation* current = *head;
 
 	while (current != NULL)
 	{
@@ -285,7 +290,7 @@ Operation* readOperations_Example()
 	operation = newOperation(operations, 4, 3, "Operação J4-03");
 	operations = insertOperation_AtStart(operations, operation);
 
-	return operations; // 16 operações
+	return operations; // 13 operações
 }
 
 
@@ -309,6 +314,12 @@ Operation* readOperations_Binary(char fileName[])
 	while (fread(&currentInFile, sizeof(FileOperation), 1, file)) // lê todos os registos do ficheiro e guarda na lista
 	{
 		current = newOperation(head, currentInFile.jobID, currentInFile.position, currentInFile.name);
+		if (current == NULL)
+		{
+			break;
+		}
+
+		current->operationID = currentInFile.operationID; // manter o identificador que estava guardado
 		head = insertOperation_AtStart(head, current);
 	}
 
@@ -342,7 +353,7 @@ Operation* readOperations_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d;%99[^\n]", &operationID, &jobID, &position, name) == 4) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d;%99[^\r\n]", &operationID, &jobID, &position, name) == 4) // ignora o cabeçalho do .csv
 		{
 			operation = (Operation*)malloc(sizeof(Operation));
 			if (operation == NULL)
@@ -416,11 +427,6 @@ bool writeOperations_Binary(char fileName[], Operation* head)
 */
 bool writeOperations_Text(char fileName[], Operation* head)
 {
-	if (head == NULL)
-	{
-		return false;
-	}
-
 	FILE* file = NULL;
 	if ((file = fopen(fileName, "w")) == NULL) // erro ao abrir o ficheiro
 	{
@@ -433,7 +439,6 @@ bool writeOperations_Text(char fileName[], Operation* head)
 
 	while (current != NULL)
 	{
-		// usa aspas ao redor do nome para garantir que não haja problemas com caracteres especiais
 		fprintf(file, "%d;%d;%d;%s\n", current->operationID, current->jobID, current->position, current->name);
 		current = current->next;
 	}
@@ -782,5 +787,5 @@ bool cleanOperations(Operation* head[])
 		free(current);
 	}
 
-	return false;
+	return true;
 }

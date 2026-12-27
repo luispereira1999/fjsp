@@ -48,7 +48,7 @@ Execution* insertExecution_AtStart_AtList(Execution* head, Execution* new)
 {
 	if (searchExecution_AtList(head, new->operationID, new->machineID)) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
 	{
-		return NULL;
+		return head;
 	}
 
 	if (head == NULL)
@@ -75,7 +75,7 @@ Execution* insertExecution_ByOperation_AtList(Execution* head, Execution* new)
 {
 	if (searchExecution_AtList(head, new->operationID, new->machineID)) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
 	{
-		return NULL;
+		return head;
 	}
 
 	if (head == NULL)
@@ -120,7 +120,7 @@ Execution* insertExecution_ByOperation_AtList(Execution* head, Execution* new)
 */
 bool updateRuntime_AtList(Execution* head[], int operationID, int machineID, int runtime)
 {
-	if (head == NULL)
+	if (head == NULL || runtime < 1)
 	{
 		return false;
 	}
@@ -373,7 +373,7 @@ Execution* readExecutions_AtList_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeçalho do .csv
 		{
 			execution = newExecution(operationID, machineID, runtime);
 			if (execution == NULL)
@@ -719,41 +719,56 @@ ExecutionNode** newExecutionsTable_Empty(ExecutionNode* table[])
 			for (int j = 0; j < i; j++)
 			{
 				free(table[j]);
+				table[j] = NULL;
 			}
 
-			free(table);
 			return NULL;
 		}
 	}
 
-	return *table;
+	return table;
 }
 
 
 /**
  * @brief	Gerar hash para adicionar cada execução de operação a uma posição da tabela
- * @param	operationID		Identificador da operação
+ * @param	machineID	Identificador da máquina
  * @return	Valor calculado pela função hash
 */
 int generateHash(int machineID)
 {
-	return (machineID - 1) % HASH_TABLE_SIZE;
+	return abs(machineID - 1) % HASH_TABLE_SIZE; // abs para nunca dar uma posição negativa, fora da tabela
 }
 
 
 /**
  * @brief	Inserir nova execução na tabela hash das execuções de operações, numa determinada posição
  * @param	table	Tabela hash das execuções de operações
- * @return	A tabela hash das execuções de operações atualizada
+ * @param	new		Nova execução
+ * @return	A tabela hash das execuções de operações atualizada (ou NULL se não foi possível inserir)
 */
 ExecutionNode** insertExecution_AtTable(ExecutionNode* table[], Execution* new)
 {
+	if (searchExecution_AtTable(table, new->operationID, new->machineID) != NULL) // não permitir inserir uma nova com o mesmo ID de operação e ID de máquina
+	{
+		return NULL;
+	}
+
 	int index = generateHash(new->machineID);
+
+	if (table[index] == NULL) // se ainda não foram carregados dados, a posição não existe
+	{
+		table[index] = newExecutionNode();
+		if (table[index] == NULL)
+		{
+			return NULL;
+		}
+	}
 
 	table[index]->start = insertExecution_AtStart_AtList(table[index]->start, new);
 	table[index]->numberOfExecutions++;
 
-	return *table;
+	return table;
 }
 
 
@@ -765,19 +780,16 @@ ExecutionNode** insertExecution_AtTable(ExecutionNode* table[], Execution* new)
  * @param	runtime			Unidades de tempo
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-bool updateRuntime_ByOperation_AtTable(ExecutionNode** table[], int operationID, int machineID, int runtime)
+bool updateRuntime_ByOperation_AtTable(ExecutionNode* table[], int operationID, int machineID, int runtime)
 {
-	if (table == NULL || *table == NULL)
+	int index = generateHash(machineID);
+
+	if (table == NULL || table[index] == NULL)
 	{
 		return false;
 	}
 
-	ExecutionNode** currentTable = table;
-
-	int index = generateHash(machineID);
-	bool updated = updateRuntime_AtList(&currentTable[index]->start, operationID, machineID, runtime);
-
-	return updated;
+	return updateRuntime_AtList(&table[index]->start, operationID, machineID, runtime);
 }
 
 
@@ -787,20 +799,18 @@ bool updateRuntime_ByOperation_AtTable(ExecutionNode** table[], int operationID,
  * @param	operationID		Identificador da operação
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-bool deleteExecutions_ByOperation_AtTable(ExecutionNode** table[], int operationID)
+bool deleteExecutions_ByOperation_AtTable(ExecutionNode* table[], int operationID)
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
 
 	bool deletedAny = false;
 
-	ExecutionNode** currentTable = table;
-
 	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posições da tabela
 	{
-		if (currentTable[i] == NULL || currentTable[i]->start == NULL)
+		if (table[i] == NULL || table[i]->start == NULL)
 		{
 			continue; // se a posição da tabela estiver vazia, passa para a próxima
 		}
@@ -811,11 +821,11 @@ bool deleteExecutions_ByOperation_AtTable(ExecutionNode** table[], int operation
 		{
 			// enquanto que remover, significa que ainda existem operações e portanto continuará a remover, até remover todas
 			// apagar execuções de operações associadas à operação na lista
-			deleted = deleteExecution_ByOperation_AtList(&currentTable[i]->start, operationID);
+			deleted = deleteExecution_ByOperation_AtList(&table[i]->start, operationID);
 
 			if (deleted)
 			{
-				currentTable[i]->numberOfExecutions--;
+				table[i]->numberOfExecutions--;
 				deletedAny = true;
 			}
 		} while (deleted);
@@ -831,20 +841,18 @@ bool deleteExecutions_ByOperation_AtTable(ExecutionNode** table[], int operation
  * @param	machineID		Identificador da máquina
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-bool deleteExecutions_ByMachine_AtTable(ExecutionNode** table[], int machineID)
+bool deleteExecutions_ByMachine_AtTable(ExecutionNode* table[], int machineID)
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
 
 	bool deletedAny = false;
 
-	ExecutionNode** currentTable = table;
-
 	for (int i = 0; i < HASH_TABLE_SIZE; i++) // percorre todas as posições da tabela
 	{
-		if (currentTable[i] == NULL || currentTable[i]->start == NULL)
+		if (table[i] == NULL || table[i]->start == NULL)
 		{
 			continue; // se a posição da tabela estiver vazia, passa para a próxima
 		}
@@ -855,11 +863,11 @@ bool deleteExecutions_ByMachine_AtTable(ExecutionNode** table[], int machineID)
 		{
 			// enquanto que remover, significa que ainda existem operações e portanto continuará a remover, até remover todas
 			// apagar execuções de operações associadas à máquina na lista
-			deleted = deleteExecution_ByMachine_AtList(&currentTable[i]->start, machineID);
+			deleted = deleteExecution_ByMachine_AtList(&table[i]->start, machineID);
 
 			if (deleted)
 			{
-				currentTable[i]->numberOfExecutions--;
+				table[i]->numberOfExecutions--;
 				deletedAny = true;
 			}
 		} while (deleted);
@@ -877,9 +885,7 @@ bool deleteExecutions_ByMachine_AtTable(ExecutionNode** table[], int machineID)
 ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 {
 	// iniciar tabela hash vazia
-	*table = newExecutionsTable_Empty(table);
-
-	if (table == NULL || *table == NULL)
+	if (newExecutionsTable_Empty(table) == NULL)
 	{
 		return NULL;
 	}
@@ -888,79 +894,79 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 
 	// execuções de operações do trabalho 1
 	execution = newExecution(1, 1, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(1, 3, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(2, 2, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(2, 4, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(3, 3, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(3, 4, 6);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(4, 2, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(4, 3, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(4, 4, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 
 	// execuções de operações do trabalho 2
 	execution = newExecution(5, 1, 1);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(5, 4, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(6, 2, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(6, 4, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(7, 1, 1);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(7, 2, 6);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(8, 1, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(8, 2, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(8, 3, 7);
+	insertExecution_AtTable(table, execution);
 
 	// execuções de operações do trabalho 3
 	execution = newExecution(9, 2, 7);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(9, 3, 6);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(9, 4, 8);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(10, 1, 7);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(10, 2, 7);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 
 	// execuções de operações do trabalho 4
 	execution = newExecution(11, 1, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(11, 3, 3);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(11, 4, 7);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(12, 2, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(12, 3, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(13, 1, 4);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(13, 2, 5);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 	execution = newExecution(13, 3, 6);
-	*table = insertExecution_AtTable(table, execution);
+	insertExecution_AtTable(table, execution);
 
-	return *table; // 38 execuções de operações
+	return table; // 31 execuções de operações
 }
 
 
 /**
- * @brief	Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro binário
  * @brief	Ler de ficheiro binário, os registos de todas as execuções de operações para a tabela hash
  * @param	fileName	Nome do ficheiro para ler a lista
  * @param	table		Tabela hash de execuções de operações
@@ -969,43 +975,31 @@ ExecutionNode** readExecutions_AtTable_Example(ExecutionNode* table[])
 ExecutionNode** readExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 {
 	// iniciar tabela hash vazia
-	*table = newExecutionsTable_Empty(table);
-
-	if (table == NULL || *table == NULL)
+	if (newExecutionsTable_Empty(table) == NULL)
 	{
 		return NULL;
 	}
 
-	FILE* file = NULL;
-	if ((file = fopen(fileName, "rb")) == NULL) // erro ao abrir o ficheiro
-	{
-		return NULL;
-	}
+	Execution* list = readExecutions_AtList_Binary(fileName);
+	Execution* current = list;
 
-	Execution* execution = NULL;
-	Execution* list = NULL;
-	list = readExecutions_AtList_Binary(fileName);
-
-	if (list == NULL) // erro ao ler dados do ficheiro
+	while (current != NULL) // enquanto que houver dados na lista, guarda-os na tabela
 	{
-		return NULL;
-	}
-
-	while (list != NULL) // enquanto que houver dados na lista, guarda-os na tabela
-	{
-		execution = newExecution(list->operationID, list->machineID, list->runtime);
+		Execution* execution = newExecution(current->operationID, current->machineID, current->runtime);
 		if (execution == NULL)
 		{
-			fclose(file);
+			cleanExecutions_List(&list);
 			return NULL;
 		}
 
-		*table = insertExecution_AtTable(table, execution);
+		insertExecution_AtTable(table, execution);
 
-		list = list->next;
+		current = current->next;
 	}
 
-	return *table;
+	cleanExecutions_List(&list);
+
+	return table;
 }
 
 
@@ -1018,9 +1012,7 @@ ExecutionNode** readExecutions_AtTable_Binary(char fileName[], ExecutionNode* ta
 ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 {
 	// iniciar tabela hash vazia
-	*table = newExecutionsTable_Empty(table);
-
-	if (table == NULL || *table == NULL)
+	if (newExecutionsTable_Empty(table) == NULL)
 	{
 		return NULL;
 	}
@@ -1040,7 +1032,7 @@ ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* tabl
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%d;%d", &operationID, &machineID, &runtime) == 3 && runtime > 0) // ignora o cabeçalho do .csv
 		{
 			execution = newExecution(operationID, machineID, runtime);
 			if (execution == NULL)
@@ -1049,13 +1041,16 @@ ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* tabl
 				return NULL;
 			}
 
-			*table = insertExecution_AtTable(table, execution);
+			if (insertExecution_AtTable(table, execution) == NULL)
+			{
+				free(execution); // linha repetida no ficheiro
+			}
 		}
 	}
 
 	fclose(file);
 
-	return *table;
+	return table;
 }
 
 
@@ -1067,7 +1062,7 @@ ExecutionNode** readExecutions_AtTable_Text(char fileName[], ExecutionNode* tabl
 */
 bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
@@ -1080,7 +1075,7 @@ bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
-		Execution* current = table[i]->start;
+		Execution* current = table[i] != NULL ? table[i]->start : NULL;
 		FileExecution currentInFile; // é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro
 
 		while (current != NULL)
@@ -1108,7 +1103,7 @@ bool writeExecutions_AtTable_Binary(char fileName[], ExecutionNode* table[])
 */
 bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
@@ -1123,7 +1118,7 @@ bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
-		Execution* current = table[i]->start;
+		Execution* current = table[i] != NULL ? table[i]->start : NULL;
 
 		while (current != NULL)
 		{
@@ -1145,7 +1140,7 @@ bool writeExecutions_AtTable_Text(char fileName[], ExecutionNode* table[])
 */
 bool displayExecutions_AtTable(ExecutionNode* table[])
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
@@ -1175,20 +1170,14 @@ bool displayExecutions_AtTable(ExecutionNode* table[])
 */
 Execution* searchExecution_AtTable(ExecutionNode* table[], int operationID, int machineID)
 {
-	if (table == NULL || *table == NULL)
-	{
-		return NULL;
-	}
-
 	int index = generateHash(machineID);
-	Execution* executionFound = getExecution_AtList(table[index]->start, operationID, machineID);
 
-	if (executionFound == NULL)
+	if (table == NULL || table[index] == NULL)
 	{
 		return NULL;
 	}
 
-	return executionFound;
+	return getExecution_AtList(table[index]->start, operationID, machineID);
 }
 
 
@@ -1197,87 +1186,22 @@ Execution* searchExecution_AtTable(ExecutionNode* table[], int operationID, int 
  * @param	table	Lista de execuções de operações
  * @return	Booleano para o resultado da função (se funcionou ou não)
 */
-bool cleanExecutions_Table(ExecutionNode** table[])
+bool cleanExecutions_Table(ExecutionNode* table[])
 {
-	if (table == NULL || *table == NULL)
+	if (table == NULL)
 	{
 		return false;
 	}
 
-	//if (table != NULL && *table != NULL)
-	//{
-	//	for (int i = 0; i < HASH_TABLE_SIZE; i++)
-	//	{
-	//		ExecutionNode* current = *table[i];
-	//		if (current != NULL)
-	//		{
-	//			//printf("%d", &current->start->machineID);
-	//			printf("\n");
-	//			cleanExecutions_List(&current->start);
-
-	//			free(current);
-
-	//			*table[i] = NULL;
-	//		}
-	//	}
-
-	//	free(table);
-
-	//	return true;
-	//}
-
-	//ExecutionNode** currentTable = *table;
-	//Execution* currentExecution;
-
-	//for (int i = 0; i < HASH_TABLE_SIZE; i++)
-	// {
-	//	ExecutionNode* currentNode = currentTable[i];
-
-	//	if (currentNode != NULL)
-	//	{
-	//		//cleanExecutions_List(&current->start);
-	//		//currentNode->start = currentTable[i];
-	//		free(currentNode);
-	//		table[i] = NULL;
-	//	}
-	//}
-
-
-	ExecutionNode* currentNode;
-	Execution* currentExecution;
-
 	for (int i = 0; i < HASH_TABLE_SIZE; i++)
 	{
-		currentNode = table[i];
-
-		if (currentNode == NULL)
+		if (table[i] == NULL)
 		{
-			continue; // se uma posição da tabela estiver vazia, passa para o próximo
+			continue; // se uma posição da tabela estiver vazia, passa para a próxima
 		}
 
-		while (currentNode != NULL)
-		{
-			currentExecution = currentNode->start;
-			cleanExecutions_List(&currentExecution);
-
-			/*		while (currentExecution != NULL)
-			{
-						ExecutionNode* tempExecution = currentExecution;
-						currentExecution = currentExecution->next;
-						free(tempExecution);
-						tempExecution = NULL;*/
-						/*	current = *head;
-							*head = (*head)->next;
-							free(current);*/
-							//}
-
-			free(currentNode);
-
-			//ExecutionNode* tempNode = currentNode;
-			currentNode = NULL;
-			//free(tempNode);
-		}
-
+		cleanExecutions_List(&table[i]->start);
+		free(table[i]);
 		table[i] = NULL;
 	}
 

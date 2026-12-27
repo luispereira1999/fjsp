@@ -13,6 +13,7 @@
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <locale.h>
 #include "data-types.h"
 #include "lists.h"
@@ -39,6 +40,7 @@ int main()
 
 	// matriz do plano de produção
 	Cell plan[NUMBER_MACHINES][MAX_TIME];
+	startPlan(plan, -1, -1, -1);
 
 	int menuOption = 0;
 
@@ -65,16 +67,16 @@ int main()
 		printf("   15 -> Trocar ordem de 2 operações\n");
 		printf("   16 -> Remover uma operação\n");
 		printf("   17 -> Guardar dados\n");
-		printf("   18 -> Sobre\n\n");
+		printf("   18 -> Sobre\n");
+		printf("   0 -> Sair\n\n");
 		printf("   © Luís Pereira | 2022\n\n");
 		printf("--------------------------------------\n");
 		printf("Escolha uma das opções acima: ");
 
-		if (!scanf("%d", &menuOption)) // se não introduzir um número
+		if (!readNumber(&menuOption)) // se não introduzir um número
 		{
-			fseek(stdin, 0, SEEK_END); // limpar buffer de entrada para evitar ciclo infinito
 			printf("\n");
-			printf("Opção inválido, tente novamente.\n");
+			printf("Opção inválida, tente novamente.\n");
 		}
 		else
 		{
@@ -90,8 +92,8 @@ int main()
 				cleanJobs(&jobs);
 				cleanMachines(&machines);
 				cleanOperations(&operations);
-				cleanExecutions_Table(&executionsTable);
-				// FALTA WORK PLANS ?
+				cleanExecutions_Table(executionsTable);
+				startPlan(plan, -1, -1, -1);
 
 				// carregar listas em memória a partir de dados em código
 				jobs = readJobs_Example();
@@ -99,7 +101,7 @@ int main()
 				operations = readOperations_Example();
 
 				// carregar tabela hash em memória a partir de dados em código
-				*executionsTable = readExecutions_AtTable_Example(executionsTable);
+				readExecutions_AtTable_Example(executionsTable);
 
 				printf("Dados carregados em memória com sucesso!\n");
 #pragma endregion
@@ -113,8 +115,8 @@ int main()
 				cleanJobs(&jobs);
 				cleanMachines(&machines);
 				cleanOperations(&operations);
-				cleanExecutions_Table(&executionsTable);
-				// FALTA WORK PLANS ?
+				cleanExecutions_Table(executionsTable);
+				startPlan(plan, -1, -1, -1);
 
 				// carregar listas em memória a partir de ficheiros .csv
 				jobs = readJobs_Text(JOBS_FILENAME_TEXT);
@@ -122,7 +124,7 @@ int main()
 				operations = readOperations_Text(OPERATIONS_FILENAME_TEXT);
 
 				// carregar tabela hash em memória a partir de um ficheiro .csv
-				*executionsTable = readExecutions_AtTable_Text(EXECUTIONS_FILENAME_TEXT, executionsTable);
+				readExecutions_AtTable_Text(EXECUTIONS_FILENAME_TEXT, executionsTable);
 
 				// carregar listas em memória a partir de ficheiros binários
 				//jobs = readJobs_Binary(JOBS_FILENAME_BINARY);
@@ -130,7 +132,13 @@ int main()
 				//operations = readOperations_Binary(OPERATIONS_FILENAME_BINARY);
 
 				// carregar tabela hash em memória a partir de um ficheiro binário
-				//*executionsTable = readExecutions_AtTable_Binary(EXECUTIONS_FILENAME_BINARY, executionsTable);
+				//readExecutions_AtTable_Binary(EXECUTIONS_FILENAME_BINARY, executionsTable);
+
+				if (jobs == NULL && machines == NULL && operations == NULL)
+				{
+					printf("Não existem dados para carregar.\n");
+					break;
+				}
 
 				printf("Dados carregados com sucesso!\n");
 #pragma endregion
@@ -156,7 +164,7 @@ int main()
 				printf("Operações:\n");
 				if (!displayOperations(operations))
 				{
-					printf("Não existem execuções de operações.\n");
+					printf("Não existem operações.\n");
 				}
 
 				printf("Execuções de Operações:\n");
@@ -181,8 +189,8 @@ int main()
 				cleanJobs(&jobs);
 				cleanMachines(&machines);
 				cleanOperations(&operations);
-				cleanExecutions_Table(&executionsTable);
-				// FALTA WORK PLANS ?
+				cleanExecutions_Table(executionsTable);
+				startPlan(plan, -1, -1, -1);
 
 				printf("Dados removidos com sucesso!\n");
 #pragma endregion
@@ -233,8 +241,6 @@ int main()
 					printf("Não existem máquinas.\n");
 				}
 
-				fseek(stdin, 0, SEEK_END);
-
 				char newMachineName[NAME_SIZE];
 				printf("Introduza o nome da nova máquina: ");
 				fgets(newMachineName, sizeof(newMachineName), stdin);
@@ -266,9 +272,7 @@ int main()
 
 				int machineIdToUpdate;
 				printf("Introduza o ID da máquina a ser atualizada: ");
-				scanf("%d", &machineIdToUpdate);
-
-				fseek(stdin, 0, SEEK_END);
+				readNumber(&machineIdToUpdate);
 
 				char updatedMachineName[NAME_SIZE];
 				printf("Introduza o novo nome da máquina: ");
@@ -276,7 +280,7 @@ int main()
 
 				removeNewLine(updatedMachineName);
 
-				if (!updateMachine(machines, machineIdToUpdate, updatedMachineName))
+				if (!updateMachine(&machines, machineIdToUpdate, updatedMachineName))
 				{
 					printf("Não foi possível atualizar a máquina.\n");
 					break;
@@ -299,7 +303,7 @@ int main()
 
 				int machineIdToDelete;
 				printf("Introduza o ID da máquina a ser removida: ");
-				scanf("%d", &machineIdToDelete);
+				readNumber(&machineIdToDelete);
 
 				if (!deleteMachine(&machines, machineIdToDelete))
 				{
@@ -324,8 +328,6 @@ int main()
 				{
 					printf("Não existem tarefas.\n");
 				}
-
-				fseek(stdin, 0, SEEK_END);
 
 				char newJobName[NAME_SIZE];
 				printf("Introduza o nome da nova tarefa: ");
@@ -358,9 +360,7 @@ int main()
 
 				int jobIdToUpdate;
 				printf("Introduza o ID da tarefa a ser atualizado: ");
-				scanf("%d", &jobIdToUpdate);
-
-				fseek(stdin, 0, SEEK_END);
+				readNumber(&jobIdToUpdate);
 
 				char updatedJobName[NAME_SIZE];
 				printf("Introduza o novo nome da tarefa: ");
@@ -368,7 +368,7 @@ int main()
 
 				removeNewLine(updatedJobName);
 
-				if (!updateJob(jobs, jobIdToUpdate, updatedJobName))
+				if (!updateJob(&jobs, jobIdToUpdate, updatedJobName))
 				{
 					printf("Não foi possível atualizar a tarefa.\n");
 					break;
@@ -391,7 +391,7 @@ int main()
 
 				int jobIdToDelete;
 				printf("Introduza o ID da tarefa a ser removida: ");
-				scanf("%d", &jobIdToDelete);
+				readNumber(&jobIdToDelete);
 
 				if (!deleteJob(&jobs, jobIdToDelete))
 				{
@@ -402,16 +402,14 @@ int main()
 				printf("Tarefa removida com sucesso!\n");
 
 				int operationDeletedID = 0;
-				int machineID = 0;
 
 				do
 				{
 					// remover as operações associadas à tarefa
 					operationDeletedID = deleteOperation_ByJob(&operations, jobIdToDelete);
-					printf("operationDeletedID:%d\n", operationDeletedID);
 
 					// remover as execuções de operações associadas a cada operação
-					deleteExecutions_ByOperation_AtTable(&executionsTable, operationDeletedID);
+					deleteExecutions_ByOperation_AtTable(executionsTable, operationDeletedID);
 				} while (operationDeletedID != -1);
 
 				printf("Operações associadas à tarefa removidas com sucesso!\n");
@@ -449,13 +447,11 @@ int main()
 
 				int jobIdToInsertOperation;
 				printf("Introduza o ID da tarefa à qual deseja adicionar a operação: ");
-				scanf("%d", &jobIdToInsertOperation);
+				readNumber(&jobIdToInsertOperation);
 
 				int positionToInsertOperation;
 				printf("Introduza a ordem de execução da operação dentro da tarefa: ");
-				scanf("%d", &positionToInsertOperation);
-
-				fseek(stdin, 0, SEEK_END);
+				readNumber(&positionToInsertOperation);
 
 				char newOperationName[NAME_SIZE];
 				printf("Introduza o novo nome da operação: ");
@@ -465,11 +461,18 @@ int main()
 
 				int machineIdToInsertOperation;
 				printf("Introduza o ID da máquina onde a operação será realizada: ");
-				scanf("%d", &machineIdToInsertOperation);
+				readNumber(&machineIdToInsertOperation);
 
 				int runtimeToInsertExecution;
 				printf("Introduza o tempo de execução associada à execução da operação: ");
-				scanf("%d", &runtimeToInsertExecution);
+				readNumber(&runtimeToInsertExecution);
+
+				if (!searchJob(jobs, jobIdToInsertOperation) || !searchMachine(machines, machineIdToInsertOperation)
+					|| positionToInsertOperation < 1 || runtimeToInsertExecution < 1)
+				{
+					printf("Não foi possível adicionar a operação. A tarefa e a máquina têm de existir, e a ordem e o tempo têm de ser maiores que 0.\n");
+					break;
+				}
 
 				Operation* operation = newOperation(operations, jobIdToInsertOperation, positionToInsertOperation, newOperationName);
 				if (operation == NULL)
@@ -480,12 +483,6 @@ int main()
 
 				// inserir nova operação
 				operations = insertOperation_AtStart(operations, operation);
-				if (operations == NULL)
-				{
-					printf("Não foi possível adicionar a operação.\n");
-					break;
-				}
-
 				printf("Operação adicionada com sucesso!\n");
 
 				Execution* execution = newExecution(operation->operationID, machineIdToInsertOperation, runtimeToInsertExecution);
@@ -496,14 +493,20 @@ int main()
 				}
 
 				// inserir nova execução de uma operação
-				*executionsTable = insertExecution_AtTable(executionsTable, execution);
+				if (insertExecution_AtTable(executionsTable, execution) == NULL)
+				{
+					free(execution);
+					printf("Não foi possível adicionar a execução de operação.\n");
+					break;
+				}
+
 				printf("Execução de operação adicionada com sucesso!\n");
 #pragma endregion
 				break;
 
 			case 13:
-#pragma region opção 13: atualizar nome de uma opereção
-				printf("-> Opção 13. Atualizar nome de uma opereção\n");
+#pragma region opção 13: atualizar nome de uma operação
+				printf("-> Opção 13. Atualizar nome de uma operação\n");
 
 				printf("Operações:\n");
 				if (!displayOperations(operations))
@@ -513,20 +516,18 @@ int main()
 				}
 
 				int operationIdToUpdate;
-				printf("Introduza o ID da opereção a ser atualizada: ");
-				scanf("%d", &operationIdToUpdate);
-
-				fseek(stdin, 0, SEEK_END);
+				printf("Introduza o ID da operação a ser atualizada: ");
+				readNumber(&operationIdToUpdate);
 
 				char updatedOperationName[NAME_SIZE];
-				printf("Introduza o novo nome da opereção: ");
+				printf("Introduza o novo nome da operação: ");
 				fgets(updatedOperationName, sizeof(updatedOperationName), stdin);
 
 				removeNewLine(updatedOperationName);
 
-				if (!updateOperation_Name(operations, operationIdToUpdate, updatedOperationName))
+				if (!updateOperation_Name(&operations, operationIdToUpdate, updatedOperationName))
 				{
-					printf("Não foi possível atualizar a opereção.\n");
+					printf("Não foi possível atualizar a operação.\n");
 					break;
 				}
 
@@ -546,23 +547,23 @@ int main()
 
 				int operationIdToUpdateRuntime;
 				printf("Introduza o ID da operação: ");
-				scanf("%d", &operationIdToUpdateRuntime);
+				readNumber(&operationIdToUpdateRuntime);
 
 				int machineIdToUpdateRuntime;
 				printf("Introduza o ID da máquina: ");
-				scanf("%d", &machineIdToUpdateRuntime);
+				readNumber(&machineIdToUpdateRuntime);
 
 				int runtimeToUpdateRuntime;
 				printf("Introduza o novo tempo de execução: ");
-				scanf("%d", &runtimeToUpdateRuntime);
+				readNumber(&runtimeToUpdateRuntime);
 
-				if (!updateRuntime_ByOperation_AtTable(&executionsTable, operationIdToUpdateRuntime, machineIdToUpdateRuntime, runtimeToUpdateRuntime))
+				if (!updateRuntime_ByOperation_AtTable(executionsTable, operationIdToUpdateRuntime, machineIdToUpdateRuntime, runtimeToUpdateRuntime))
 				{
-					printf("Não foi possível atualizar a execução de opereção.\n");
+					printf("Não foi possível atualizar a execução de operação.\n");
 					break;
 				}
 
-				printf("Execução de opereção atualizada com sucesso!\n");
+				printf("Execução de operação atualizada com sucesso!\n");
 #pragma endregion
 				break;
 
@@ -579,19 +580,19 @@ int main()
 
 				int jobIdToUpdatePositions;
 				printf("Introduza o ID da tarefa que as posições fazem parte: ");
-				scanf("%d", &jobIdToUpdatePositions);
+				readNumber(&jobIdToUpdatePositions);
 
 				int operation1IdToUpdate;
-				printf("Introduza o ID da 1º opereção para trocar: ");
-				scanf("%d", &operation1IdToUpdate);
+				printf("Introduza o ID da 1º operação para trocar: ");
+				readNumber(&operation1IdToUpdate);
 
 				int operation2IdToUpdate;
-				printf("Introduza o ID da 2º opereção para trocar: ");
-				scanf("%d", &operation2IdToUpdate);
+				printf("Introduza o ID da 2º operação para trocar: ");
+				readNumber(&operation2IdToUpdate);
 
 				if (!updateOperation_Position(&operations, jobIdToUpdatePositions, operation1IdToUpdate, operation2IdToUpdate))
 				{
-					printf("Não foi possível atualizar a execução de opereção.\n");
+					printf("Não foi possível trocar a ordem das operações.\n");
 					break;
 				}
 
@@ -612,7 +613,7 @@ int main()
 
 				int operationIdToDelete;
 				printf("Introduza o ID da operação a ser removida: ");
-				scanf("%d", &operationIdToDelete);
+				readNumber(&operationIdToDelete);
 
 				// remover operação
 				if (!deleteOperation(&operations, operationIdToDelete))
@@ -624,7 +625,7 @@ int main()
 				printf("Operação removida com sucesso!\n");
 
 				// remover execuções de operações associadas à operação
-				if (!deleteExecutions_ByOperation_AtTable(&executionsTable, operationIdToDelete))
+				if (!deleteExecutions_ByOperation_AtTable(executionsTable, operationIdToDelete))
 				{
 					printf("Não foi possível remover as execuções de operações associadas à operação.\n");
 					break;
@@ -659,9 +660,13 @@ int main()
 				printf("-> Opção 18. Sobre\n");
 
 				printf("Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de um determinado produto numa fábrica, que envolve várias operações e a utilização de várias máquinas e seus colaboradores.\n");
-				printf("Neste contexto, um trabalho refere-se a... e uma operação a...\n");
+				printf("Neste contexto, uma tarefa (trabalho) refere-se à produção de um produto e uma operação a cada um dos passos dessa produção, feitos por ordem e cada um numa das máquinas capazes de o executar.\n");
 				printf("Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, no âmbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto Politécnico do Cávado e do Ave, a 14 até 31 de março de 2022, durante o 2º semestre do 1º ano de curso.\n");
 #pragma endregion
+				break;
+
+			case 0:
+				printf("Até à próxima!\n");
 				break;
 
 			default:
@@ -671,14 +676,13 @@ int main()
 		}
 
 		printf("\n");
-	} while (true);
+	} while (menuOption != 0 && !feof(stdin));
 
 	// libertar memória das estruturas dinâmicas antes de fechar o programa
 	cleanJobs(&jobs);
 	cleanMachines(&machines);
 	cleanOperations(&operations);
-	cleanExecutions_Table(&executionsTable);
-	// FALTA WORK PLANS ?
+	cleanExecutions_Table(executionsTable);
 
-	return true;
+	return 0;
 }

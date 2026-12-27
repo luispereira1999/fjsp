@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "data-types.h"
 #include "lists.h"
 
@@ -19,13 +20,18 @@
 */
 Job* newJob(Job* head, const char* name)
 {
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoção
+	int nextId = 1;
+	while (searchJob(head, nextId))
+	{
+		nextId++;
+	}
+
 	Job* new = (Job*)malloc(sizeof(Job));
 	if (new == NULL) // se não houver memória para alocar
 	{
 		return NULL;
 	}
-
-	int nextId = countJobs(head) + 1;
 
 	new->id = nextId;
 	strncpy(new->name, name, NAME_SIZE - 1);
@@ -46,7 +52,7 @@ Job* insertJob_AtStart(Job* head, Job* new)
 {
 	if (searchJob(head, new->id)) // não permitir inserir um novo com o mesmo ID
 	{
-		return NULL;
+		return head;
 	}
 
 	if (head == NULL)
@@ -77,12 +83,12 @@ bool updateJob(Job* head[], int id, const char* newName)
 		return false;
 	}
 
-	if (!searchMachine(head, id)) // se a máquina não existir
+	if (!searchJob(*head, id)) // se o trabalho não existir
 	{
 		return false;
 	}
 
-	Job* current = head;
+	Job* current = *head;
 
 	while (current != NULL)
 	{
@@ -182,6 +188,12 @@ Job* readJobs_Binary(char fileName[])
 	while (fread(&currentInFile, sizeof(FileJob), 1, file)) // lê todos os registos do ficheiro e guarda na lista
 	{
 		current = newJob(head, currentInFile.name);
+		if (current == NULL)
+		{
+			break;
+		}
+
+		current->id = currentInFile.id; // manter o identificador que estava guardado
 		head = insertJob_AtStart(head, current);
 	}
 
@@ -213,7 +225,7 @@ Job* readJobs_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%99[^\n]", &id, name) == 2) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabeçalho do .csv
 		{
 			job = (Job*)malloc(sizeof(Job));
 			if (job == NULL)
@@ -283,11 +295,6 @@ bool writeJobs_Binary(char fileName[], Job* head)
 */
 bool writeJobs_Text(char fileName[], Job* head)
 {
-	if (head == NULL)
-	{
-		return false;
-	}
-
 	FILE* file = NULL;
 	if ((file = fopen(fileName, "w")) == NULL) // erro ao abrir o ficheiro
 	{
@@ -300,7 +307,6 @@ bool writeJobs_Text(char fileName[], Job* head)
 
 	while (current != NULL)
 	{
-		// usa aspas ao redor do nome para garantir que não haja problemas com caracteres especiais
 		fprintf(file, "%d;%s\n", current->id, current->name);
 		current = current->next;
 	}
@@ -409,5 +415,5 @@ bool cleanJobs(Job* head[])
 		free(current);
 	}
 
-	return false;
+	return true;
 }

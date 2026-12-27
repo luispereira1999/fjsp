@@ -9,6 +9,8 @@
 #ifndef DATATYPES
 #define DATATYPES 1
 
+#include <stdbool.h>
+
 #pragma region constantes
 
 // tamanho relativos às estruturas de dados
@@ -30,20 +32,6 @@
 #define MACHINES_FILENAME_BINARY "binary/machines.bin"
 #define OPERATIONS_FILENAME_BINARY "binary/operations.bin"
 #define EXECUTIONS_FILENAME_BINARY "binary/executions.bin"
-
-#pragma endregion
-
-
-#pragma region representações
-
-/**
- * @brief	Criar tipo de dados booleano
-*/
-typedef enum bool
-{
-   false = 0,
-   true = 1
-} bool;
 
 #pragma endregion
 

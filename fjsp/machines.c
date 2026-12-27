@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "data-types.h"
 #include "lists.h"
 
@@ -19,13 +20,23 @@
 */
 Machine* newMachine(Machine* head, const char* name)
 {
+	// usar o identificador livre mais baixo, porque contar os elementos repetia identificadores depois de uma remoção
+	int nextId = 1;
+	while (searchMachine(head, nextId))
+	{
+		nextId++;
+	}
+
+	if (nextId > NUMBER_MACHINES) // o plano de produção só tem espaço para este número de máquinas
+	{
+		return NULL;
+	}
+
 	Machine* new = (Machine*)malloc(sizeof(Machine));
 	if (new == NULL) // se não houver memória para alocar
 	{
 		return NULL;
 	}
-
-	int nextId = countMachines(head) + 1;
 
 	new->id = nextId;
 	strncpy(new->name, name, NAME_SIZE - 1);
@@ -46,7 +57,7 @@ Machine* insertMachine_AtStart(Machine* head, Machine* new)
 {
 	if (searchMachine(head, new->id)) // não permitir inserir uma nova com o mesmo ID
 	{
-		return NULL;
+		return head;
 	}
 
 	if (head == NULL)
@@ -77,12 +88,12 @@ bool updateMachine(Machine* head[], int id, const char* newName)
 		return false;
 	}
 
-	if (!searchMachine(head, id)) // se a máquina não existir
+	if (!searchMachine(*head, id)) // se a máquina não existir
 	{
 		return false;
 	}
 
-	Machine* current = head;
+	Machine* current = *head;
 
 	while (current != NULL)
 	{
@@ -182,6 +193,12 @@ Machine* readMachines_Binary(char fileName[])
 	while (fread(&currentInFile, sizeof(FileMachine), 1, file)) // lê todos os registos do ficheiro e guarda na lista
 	{
 		current = newMachine(head, currentInFile.name);
+		if (current == NULL)
+		{
+			break;
+		}
+
+		current->id = currentInFile.id; // manter o identificador que estava guardado
 		head = insertMachine_AtStart(head, current);
 	}
 
@@ -213,7 +230,7 @@ Machine* readMachines_Text(char fileName[])
 
 	while (fgets(line, FILE_LINE_SIZE, file) != NULL)
 	{
-		if (sscanf(line, "%d;%99[^\n]", &id, name) == 2) // ignora o cabeçalho do .csv
+		if (sscanf(line, "%d;%99[^\r\n]", &id, name) == 2) // ignora o cabeçalho do .csv
 		{
 			machine = (Machine*)malloc(sizeof(Machine));
 			if (machine == NULL)
@@ -283,11 +300,6 @@ bool writeMachines_Binary(char fileName[], Machine* head)
 */
 bool writeMachines_Text(char fileName[], Machine* head)
 {
-	if (head == NULL)
-	{
-		return false;
-	}
-
 	FILE* file = NULL;
 	if ((file = fopen(fileName, "w")) == NULL) // erro ao abrir o ficheiro
 	{
@@ -300,7 +312,6 @@ bool writeMachines_Text(char fileName[], Machine* head)
 
 	while (current != NULL)
 	{
-		// usa aspas ao redor do nome para garantir que não haja problemas com caracteres especiais
 		fprintf(file, "%d;%s\n", current->id, current->name);
 		current = current->next;
 	}
@@ -409,5 +420,5 @@ bool cleanMachines(Machine* head[])
 		free(current);
 	}
 
-	return false;
+	return true;
 }
