@@ -5,6 +5,7 @@ const WORK_FOLDER = "/work"; // pasta em memória onde o código C guarda os dad
 const UNDO_FOLDER = "/undo"; // pasta em memória com uma cópia dos dados antes de cada mudança: /undo/1, /undo/2...
 const PLAN_FILE = "/work/plan.csv";
 const MOVE_DURATION = 600; // milissegundos que as barras demoram a mudar de sítio
+const TICK_WIDTH = 56; // espaço mínimo, em píxeis, para cada marca do eixo do tempo
 const NUMBER_COLORS = 8;
 const MAX_SUMMARY_NAMES = 8; // número de máquinas até ao qual cabem os nomes no resumo
 const MAX_TIME = 200; // igual ao MAX_TIME do código C
@@ -74,7 +75,7 @@ async function start() {
 	document.getElementById("insertMachine").addEventListener("click", () => insertItem("insertMachine_Web", "Máquina", machines));
 	undoButtons.forEach(button => button.addEventListener("click", undo));
 	reset.addEventListener("click", () => change(loadExample));
-	window.addEventListener("resize", fitLabels);
+	window.addEventListener("resize", fitGantt);
 	window.addEventListener("scroll", hideTooltip, true);
 
 	loadExample();
@@ -278,6 +279,10 @@ function playPlan() {
 	gantt.querySelector(".gantt__lines").append(playhead);
 	play.textContent = "Parar";
 
+	// no telemóvel, o gráfico fica abaixo do botão e fora do ecrã
+	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	gantt.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
+
 	const step = now => {
 		const current = Math.min((now - startTime) / duration, 1) * fullTime;
 
@@ -453,14 +458,6 @@ function showGantt() {
 	const lines = createElement("div", "gantt__lines");
 	const axis = createElement("div", "gantt__axis");
 
-	for (const time of getTicks()) {
-		const line = createElement("div", "gantt__line");
-		const tick = createElement("span", "gantt__tick", `${time} h`);
-		line.style.left = tick.style.left = `${time / fullTime * 100}%`;
-		lines.append(line);
-		axis.append(tick);
-	}
-
 	const rows = machines.map(machine => {
 		const row = createElement("div", "gantt__row");
 		const track = createElement("div", "gantt__track");
@@ -474,8 +471,31 @@ function showGantt() {
 	});
 
 	gantt.replaceChildren(lines, ...rows, axis);
-	fitLabels();
+	fitGantt();
 	focusJob(pinnedJob);
+}
+
+// ajustar à largura do gráfico as marcas do eixo e o texto das barras
+function fitGantt() {
+	if (cells.length === 0) {
+		return;
+	}
+
+	const lines = gantt.querySelector(".gantt__lines");
+	const axis = gantt.querySelector(".gantt__axis");
+
+	lines.querySelectorAll(".gantt__line").forEach(line => line.remove());
+	axis.replaceChildren();
+
+	for (const time of getTicks(lines.clientWidth)) {
+		const line = createElement("div", "gantt__line");
+		const tick = createElement("span", "gantt__tick", `${time} h`);
+		line.style.left = tick.style.left = `${time / fullTime * 100}%`;
+		lines.append(line);
+		axis.append(tick);
+	}
+
+	fitLabels();
 }
 
 function createBar(cell) {
@@ -770,9 +790,10 @@ function getColor(jobID) {
 	return jobID <= NUMBER_COLORS ? `job-${jobID}` : "job-other";
 }
 
-// marcas do eixo do tempo, com o fim do plano incluído
-function getTicks() {
-	const step = [1, 2, 5, 10, 20, 50].find(value => fullTime / value <= 12);
+// marcas do eixo do tempo que cabem na largura, com o fim do plano incluído
+function getTicks(width) {
+	const maxTicks = Math.min(Math.max(Math.floor(width / TICK_WIDTH), 4), 12);
+	const step = [1, 2, 5, 10, 20, 50].find(value => fullTime / value <= maxTicks);
 	const ticks = [];
 
 	for (let time = 0; time <= fullTime - step * 0.6; time += step) {
