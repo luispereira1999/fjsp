@@ -174,9 +174,10 @@ bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans)
  * @param	operations		Lista de operações
  * @param	executions		Lista de execuções de operações
  * @param	proposal		Proposta de escalonamento
+ * @param	attempts		Quantidade máxima de tentativas para melhorar o plano (só conta na PROPOSAL_IMPROVED)
  * @return	Tempo total do plano (ou -1 se não couber nos limites do plano)
 */
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal)
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts)
 {
 	// obter todos os planos de trabalhos necessários para realizar um plano de produção
 	WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
@@ -184,7 +185,7 @@ int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Executio
 
 	if (proposal == PROPOSAL_IMPROVED)
 	{
-		improveWorkPlans(workPlans, executions);
+		improveWorkPlans(workPlans, executions, attempts);
 	}
 	else
 	{

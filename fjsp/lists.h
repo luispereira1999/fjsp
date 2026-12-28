@@ -116,7 +116,7 @@ bool swapWorkPlan_WithNext(WorkPlan* head, int index);
 int moveWorkPlan(WorkPlan* head, int from, int to);
 int getInitialTime_OfWorkPlan(WorkPlan* head, WorkPlan* workPlan, int machineID);
 int scheduleWorkPlans(WorkPlan* head, Execution* executions, bool onlyFastest);
-int improveWorkPlans(WorkPlan* head, Execution* executions);
+int improveWorkPlans(WorkPlan* head, Execution* executions, int attempts);
 bool cleanWorkPlans(WorkPlan* head[]);
 
 #pragma endregion
@@ -130,7 +130,7 @@ bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID,
 Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID);
 int getTimeOfPlan(Cell plan[][MAX_TIME]);
 bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans);
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal);
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts);
 bool displayPlan(Cell plan[][MAX_TIME]);
 bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, int finalTime);
 

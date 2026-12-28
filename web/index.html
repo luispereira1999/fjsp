@@ -47,7 +47,12 @@
 			<p class="section-text">Quatro maneiras de organizar o trabalho. Escolhe uma para veres o plano e quanto tempo demora.</p>
 
 			<div class="proposals" id="proposals" role="group" aria-label="Propostas de escalonamento"></div>
-			<p class="proposals__text" id="proposalText" aria-live="polite"></p>
+			<div class="proposals__details">
+				<p id="proposalText" aria-live="polite"></p>
+				<div class="attempts" id="attempts" role="group" aria-labelledby="attemptsLabel" hidden>
+					<span id="attemptsLabel">Tentativas</span>
+				</div>
+			</div>
 
 			<p class="message" id="message" role="status" hidden></p>
 			<p class="only-reader" id="effect" role="status"></p>

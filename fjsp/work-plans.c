@@ -453,9 +453,10 @@ int scheduleWorkPlans(WorkPlan* head, Execution* executions, bool onlyFastest)
  *			total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores
  * @param	head			Lista de planos de trabalhos, ordenada pelo tempo que falta
  * @param	executions		Lista de execuções de operações
+ * @param	attempts		Quantidade máxima de tentativas
  * @return	Tempo total
 */
-int improveWorkPlans(WorkPlan* head, Execution* executions)
+int improveWorkPlans(WorkPlan* head, Execution* executions, int attempts)
 {
 	int bestTime = scheduleWorkPlans(head, executions, false);
 	int numberOfWorkPlans = countWorkPlans(head);
@@ -464,7 +465,7 @@ int improveWorkPlans(WorkPlan* head, Execution* executions)
 	// nenhum plano demora menos do que o trabalho mais longo, que é o primeiro da lista
 	int longestJob = head == NULL ? 0 : head->remainingTime;
 
-	for (int i = 0; i < MAX_ATTEMPTS && bestTime > longestJob; i++)
+	for (int i = 0; i < attempts && bestTime > longestJob; i++)
 	{
 		int from = getRandomNumber(&seed, numberOfWorkPlans);
 		int to = moveWorkPlan(head, from, getRandomNumber(&seed, numberOfWorkPlans));

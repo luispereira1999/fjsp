@@ -10,12 +10,15 @@ const NUMBER_COLORS = 8;
 const MAX_SUMMARY_NAMES = 8; // número de máquinas até ao qual cabem os nomes no resumo
 const MAX_TIME = 200; // igual ao MAX_TIME do código C
 
+const ATTEMPTS = [100, 1000, 20000]; // tentativas que se podem escolher (a última é igual ao MAX_ATTEMPTS do código C)
+const IMPROVED_ID = 4; // proposta que usa as tentativas
+
 // propostas de escalonamento, com os mesmos números do código C
 const PROPOSALS = [
 	{ id: 1, name: "Produto a produto", text: "Planeia todos os passos de um produto antes de passar ao seguinte." },
 	{ id: 2, name: "Sempre a mais rápida", text: "Planeia um passo de cada produto à vez, sempre na máquina mais rápida, mesmo que seja preciso esperar por ela." },
 	{ id: 3, name: "Primeiro os demorados", text: "Dá prioridade aos produtos a que falta mais trabalho. Cada passo vai para a máquina que o acaba mais cedo." },
-	{ id: 4, name: "Por tentativas", text: "Testa até 20 000 trocas, como cortar a mesa antes do armário, e fica com o plano mais rápido que encontrar." }
+	{ id: IMPROVED_ID, name: "Por tentativas", text: "Testa até {tentativas} trocas, como cortar a mesa antes do armário, e fica com o plano mais rápido que encontrar." }
 ];
 
 const decoder = new TextDecoder("windows-1252"); // codificação dos ficheiros .csv
@@ -27,7 +30,8 @@ let operations = [];
 let executions = [];
 let plans = []; // plano de cada proposta
 let previousTimes = []; // tempo de cada proposta antes da última mudança
-let proposalID = 4; // proposta que está a ser mostrada
+let proposalID = IMPROVED_ID; // proposta que está a ser mostrada
+let attempts = ATTEMPTS[ATTEMPTS.length - 1]; // tentativas escolhidas
 let cells = []; // operações colocadas no plano dessa proposta
 let fullTime = 0;
 let pinnedJob = null; // produto destacado ao clicar na legenda
@@ -39,6 +43,7 @@ const visible = new Map(); // que parte de cada elemento se vê no ecrã, para s
 const play = document.getElementById("play");
 const proposals = document.getElementById("proposals");
 const proposalText = document.getElementById("proposalText");
+const attemptsGroup = document.getElementById("attempts");
 const stats = document.getElementById("stats");
 const message = document.getElementById("message");
 const legend = document.getElementById("legend");
@@ -78,6 +83,7 @@ async function start() {
 	window.addEventListener("resize", fitGantt);
 	window.addEventListener("scroll", hideTooltip, true);
 
+	createAttempts();
 	loadExample();
 	update();
 	watchSummary();
@@ -128,7 +134,7 @@ function readData() {
 
 // criar o plano de uma proposta no código C e lê-lo
 function createPlan(proposal) {
-	const time = call("createPlan_Web", PLAN_FILE, proposal.id);
+	const time = call("createPlan_Web", PLAN_FILE, proposal.id, attempts);
 
 	// -1 se não couber nos limites do plano e 0 se não houver operações
 	if (time < 1) {
@@ -362,7 +368,31 @@ function showChosenProposal() {
 	for (const list of [proposals, summaryProposals]) {
 		PROPOSALS.forEach((proposal, index) => list.children[index].setAttribute("aria-pressed", proposal.id === proposalID));
 	}
-	proposalText.textContent = PROPOSALS.find(proposal => proposal.id === proposalID).text;
+	proposalText.textContent = PROPOSALS.find(proposal => proposal.id === proposalID).text.replace("{tentativas}", formatNumber(attempts));
+	attemptsGroup.hidden = proposalID !== IMPROVED_ID;
+}
+
+// botões para escolher as tentativas. Não mudam os dados, por isso não contam para anular
+function createAttempts() {
+	const buttons = ATTEMPTS.map(number => {
+		const button = createElement("button", "button button--small", formatNumber(number));
+
+		button.type = "button";
+		button.setAttribute("aria-pressed", number === attempts);
+		button.addEventListener("click", () => {
+			if (number === attempts) {
+				return;
+			}
+
+			attempts = number;
+			buttons.forEach((item, index) => item.setAttribute("aria-pressed", ATTEMPTS[index] === attempts));
+			update(false);
+		});
+
+		return button;
+	});
+
+	attemptsGroup.append(...buttons);
 }
 
 // dizer aos leitores de ecrã o efeito da última mudança na proposta escolhida
@@ -801,6 +831,11 @@ function getRuntime(operationID, machineID) {
 // se o tempo de uma proposta mudou (0 e -1 mostram-se da mesma maneira, porque não há plano)
 function hasChanged(previousTime, time) {
 	return previousTime !== undefined && Math.max(previousTime, 0) !== Math.max(time, 0);
+}
+
+// 1000 e 20 000, com um espaço que não deixa partir o número em duas linhas
+function formatNumber(number) {
+	return number < 10000 ? `${number}` : `${number}`.replace(/(?=\d{3}$)/, "\u00a0");
 }
 
 function getHours(time) {

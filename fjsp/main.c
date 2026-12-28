@@ -204,7 +204,7 @@ int main()
 				Execution* executions = getExecutions_AtTable(executionsTable);
 
 				// criar o plano de produção
-				int fullTime = createPlan(plan, jobs, operations, executions, PROPOSAL_IMPROVED);
+				int fullTime = createPlan(plan, jobs, operations, executions, PROPOSAL_IMPROVED, MAX_ATTEMPTS);
 				int minTime = getMinTime_ToCompleteAllJobs(jobs, operations, executions, countMachines(machines));
 				cleanExecutions_List(&executions);
 
