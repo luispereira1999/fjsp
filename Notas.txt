@@ -20,16 +20,15 @@ Já resolvido das notas de cima: FALTA WORK PLANS, clean_attable e proposta de e
 
 Já feito: commits das correções e do escalonamento novo, e a interface web fechada (exemplo da carpintaria, quatro propostas,
 plano sempre visível, efeito de cada mudança, anular e repor o exemplo, plano à largura do telemóvel, foco do teclado,
-número de tentativas e ordem dos produtos). Também a documentação do Doxygen (docs/) gerada de novo e a pasta server/ apagada.
+número de tentativas e ordem dos produtos). Também a documentação do Doxygen (docs/) gerada de novo e a pasta server/ apagada, e o "Sobre" da consola revisto.
 
 1. Experimentar a interface num telemóvel a sério, com o teclado aberto
-2. Rever o "Sobre" da consola (opção 18)
-3. Visual Studio: não testado. O código da consola compila com o gcc num contentor e dá 18 horas
-4. README: juntar imagem e link da demo
-5. Portefólio, na pasta luispereiralabs e a seguir o CLAUDE.md de lá:
+2. Visual Studio: não testado. O código da consola compila com o gcc num contentor e dá 18 horas
+3. README: juntar imagem e link da demo
+4. Portefólio, na pasta luispereiralabs e a seguir o CLAUDE.md de lá:
    - ativar a entrada comentada do js/data.js e acertar os id
    - criar projetos/flexible-job-shop-problem.html e juntar ao sitemap.xml
    - page-cover.webp, card-cover.webp e page-cover.png no estilo do Lift & Fork (ideia: fábrica ou exemplo de plano)
    - imagens da interface nova e uma da consola de 2022
    - pôr a demo no site (docker build --target site --output dist .)
-6. No fim, apagar a pasta Trabalho, ou guardá-la fora do repositório
+5. No fim, apagar a pasta Trabalho, ou guardá-la fora do repositório

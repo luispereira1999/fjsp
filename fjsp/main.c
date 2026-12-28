@@ -668,9 +668,10 @@ int main()
 #pragma region opção 18: sobre
 				printf("-> Opção 18. Sobre\n");
 
-				printf("Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de um determinado produto numa fábrica, que envolve várias operações e a utilização de várias máquinas e seus colaboradores.\n");
+				printf("Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de vários produtos numa fábrica, que envolve várias operações e a utilização de várias máquinas.\n");
 				printf("Neste contexto, uma tarefa (trabalho) refere-se à produção de um produto e uma operação a cada um dos passos dessa produção, feitos por ordem e cada um numa das máquinas capazes de o executar.\n");
-				printf("Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, no âmbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto Politécnico do Cávado e do Ave, a 14 até 31 de março de 2022, durante o 2º semestre do 1º ano de curso.\n");
+				printf("A proposta começa pelas tarefas a que falta mais tempo, dá cada operação à máquina que a acaba mais cedo e, no fim, testa até %d trocas para encurtar o plano.\n", MAX_ATTEMPTS);
+				printf("Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, da Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais do Instituto Politécnico do Cávado e do Ave, entre 14 e 31 de março de 2022, no 2º semestre do 1º ano. Revisto em 2026, quando ganhou também uma interface web.\n");
 #pragma endregion
 				break;
 

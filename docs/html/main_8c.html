@@ -762,33 +762,34 @@ Funções</h2></td></tr>
 <div class="line"><span class="lineno">  668</span><span class="preprocessor">#pragma region opção 18: sobre</span></div>
 <div class="line"><span class="lineno">  669</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 18. Sobre\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  670</span> </div>
-<div class="line"><span class="lineno">  671</span>                printf(<span class="stringliteral">&quot;Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de um determinado produto numa fábrica, que envolve várias operações e a utilização de várias máquinas e seus colaboradores.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  671</span>                printf(<span class="stringliteral">&quot;Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de vários produtos numa fábrica, que envolve várias operações e a utilização de várias máquinas.\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  672</span>                printf(<span class="stringliteral">&quot;Neste contexto, uma tarefa (trabalho) refere-se à produção de um produto e uma operação a cada um dos passos dessa produção, feitos por ordem e cada um numa das máquinas capazes de o executar.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  673</span>                printf(<span class="stringliteral">&quot;Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, no âmbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto Politécnico do Cávado e do Ave, a 14 até 31 de março de 2022, durante o 2º semestre do 1º ano de curso.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  674</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  675</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  676</span> </div>
-<div class="line"><span class="lineno">  677</span>            <span class="keywordflow">case</span> 0:</div>
-<div class="line"><span class="lineno">  678</span>                printf(<span class="stringliteral">&quot;Até à próxima!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  679</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  680</span> </div>
-<div class="line"><span class="lineno">  681</span>            <span class="keywordflow">default</span>:</div>
-<div class="line"><span class="lineno">  682</span>                printf(<span class="stringliteral">&quot;Opção inválida. Tente novamente.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  683</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  684</span>            }</div>
-<div class="line"><span class="lineno">  685</span>        }</div>
-<div class="line"><span class="lineno">  686</span> </div>
-<div class="line"><span class="lineno">  687</span>        printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  688</span>    } <span class="keywordflow">while</span> (menuOption != 0 &amp;&amp; !feof(stdin));</div>
-<div class="line"><span class="lineno">  689</span> </div>
-<div class="line"><span class="lineno">  690</span>    <span class="comment">// libertar memória das estruturas dinâmicas antes de fechar o programa</span></div>
-<div class="line"><span class="lineno">  691</span>    <a class="code hl_function" href="jobs_8c.html#abe286178dd018bfd7e5b5ac8b35ebbe4">cleanJobs</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
-<div class="line"><span class="lineno">  692</span>    <a class="code hl_function" href="lists_8h.html#a45f26339cdb46eda38926b8dd57ea291">cleanMachines</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
-<div class="line"><span class="lineno">  693</span>    <a class="code hl_function" href="lists_8h.html#af393d314054cf90675e8f89e78e0c016">cleanOperations</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
-<div class="line"><span class="lineno">  694</span>    <a class="code hl_function" href="executions_8c.html#adef2147549ce8886a536315c4cac8387">cleanExecutions_Table</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
-<div class="line"><span class="lineno">  695</span> </div>
-<div class="line"><span class="lineno">  696</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  697</span>}</div>
+<div class="line"><span class="lineno">  673</span>                printf(<span class="stringliteral">&quot;A proposta começa pelas tarefas a que falta mais tempo, dá cada operação à máquina que a acaba mais cedo e, no fim, testa até %d trocas para encurtar o plano.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>);</div>
+<div class="line"><span class="lineno">  674</span>                printf(<span class="stringliteral">&quot;Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, da Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais do Instituto Politécnico do Cávado e do Ave, entre 14 e 31 de março de 2022, no 2º semestre do 1º ano. Revisto em 2026, quando ganhou também uma interface web.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  675</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  676</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  677</span> </div>
+<div class="line"><span class="lineno">  678</span>            <span class="keywordflow">case</span> 0:</div>
+<div class="line"><span class="lineno">  679</span>                printf(<span class="stringliteral">&quot;Até à próxima!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  680</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  681</span> </div>
+<div class="line"><span class="lineno">  682</span>            <span class="keywordflow">default</span>:</div>
+<div class="line"><span class="lineno">  683</span>                printf(<span class="stringliteral">&quot;Opção inválida. Tente novamente.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  684</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  685</span>            }</div>
+<div class="line"><span class="lineno">  686</span>        }</div>
+<div class="line"><span class="lineno">  687</span> </div>
+<div class="line"><span class="lineno">  688</span>        printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  689</span>    } <span class="keywordflow">while</span> (menuOption != 0 &amp;&amp; !feof(stdin));</div>
+<div class="line"><span class="lineno">  690</span> </div>
+<div class="line"><span class="lineno">  691</span>    <span class="comment">// libertar memória das estruturas dinâmicas antes de fechar o programa</span></div>
+<div class="line"><span class="lineno">  692</span>    <a class="code hl_function" href="jobs_8c.html#abe286178dd018bfd7e5b5ac8b35ebbe4">cleanJobs</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
+<div class="line"><span class="lineno">  693</span>    <a class="code hl_function" href="lists_8h.html#a45f26339cdb46eda38926b8dd57ea291">cleanMachines</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
+<div class="line"><span class="lineno">  694</span>    <a class="code hl_function" href="lists_8h.html#af393d314054cf90675e8f89e78e0c016">cleanOperations</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
+<div class="line"><span class="lineno">  695</span>    <a class="code hl_function" href="executions_8c.html#adef2147549ce8886a536315c4cac8387">cleanExecutions_Table</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
+<div class="line"><span class="lineno">  696</span> </div>
+<div class="line"><span class="lineno">  697</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  698</span>}</div>
 <div class="ttc" id="adata-types_8h_html_a06f928c4814f71d1aa98651c8b7d98f9"><div class="ttname"><a href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a></div><div class="ttdeci">Execution * executions</div></div>
 <div class="ttc" id="adata-types_8h_html_a0778c62b500b00edb448466ddcd06d13"><div class="ttname"><a href="data-types_8h.html#a0778c62b500b00edb448466ddcd06d13">EXECUTIONS_FILENAME_TEXT</a></div><div class="ttdeci">#define EXECUTIONS_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:34</div></div>
 <div class="ttc" id="adata-types_8h_html_a0cee344c6f8f2c5f0f1c953ae30ad79c"><div class="ttname"><a href="data-types_8h.html#a0cee344c6f8f2c5f0f1c953ae30ad79c">MACHINES_FILENAME_TEXT</a></div><div class="ttdeci">#define MACHINES_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:32</div></div>

@@ -694,32 +694,33 @@ Resultado do programa na linha de comandos
 \DoxyCodeLine{00668\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 18:\ sobre }}
 \DoxyCodeLine{00669\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 18.\ Sobre\(\backslash\)n"{}});}
 \DoxyCodeLine{00670\ }
-\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Flexible\ Job\ Shop\ Problem\ -\/\ Solução\ de\ escalonamento\ para\ minimizar\ o\ tempo\ necessário\ na\ produção\ de\ um\ determinado\ produto\ numa\ fábrica,\ que\ envolve\ várias\ operações\ e\ a\ utilização\ de\ várias\ máquinas\ e\ seus\ colaboradores.\(\backslash\)n"{}});}
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Flexible\ Job\ Shop\ Problem\ -\/\ Solução\ de\ escalonamento\ para\ minimizar\ o\ tempo\ necessário\ na\ produção\ de\ vários\ produtos\ numa\ fábrica,\ que\ envolve\ várias\ operações\ e\ a\ utilização\ de\ várias\ máquinas.\(\backslash\)n"{}});}
 \DoxyCodeLine{00672\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Neste\ contexto,\ uma\ tarefa\ (trabalho)\ refere-\/se\ à\ produção\ de\ um\ produto\ e\ uma\ operação\ a\ cada\ um\ dos\ passos\ dessa\ produção,\ feitos\ por\ ordem\ e\ cada\ um\ numa\ das\ máquinas\ capazes\ de\ o\ executar.\(\backslash\)n"{}});}
-\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Projeto\ desenvolvido\ na\ unidade\ curricular\ Estruturas\ de\ Dados\ Avançadas,\ no\ âmbito\ do\ curso\ Licenciatura\ em\ Engenharia\ em\ Desenvolvimento\ de\ Jogos\ Digitais.\ Realizado\ no\ Instituto\ Politécnico\ do\ Cávado\ e\ do\ Ave,\ a\ 14\ até\ 31\ de\ março\ de\ 2022,\ durante\ o\ 2º\ semestre\ do\ 1º\ ano\ de\ curso.\(\backslash\)n"{}});}
-\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#pragma\ endregion }}
-\DoxyCodeLine{00675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00676\ }
-\DoxyCodeLine{00677\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0:}
-\DoxyCodeLine{00678\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Até\ à\ próxima!\(\backslash\)n"{}});}
-\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00680\ }
-\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Opção\ inválida.\ Tente\ novamente.\(\backslash\)n"{}});}
-\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00686\ }
-\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
-\DoxyCodeLine{00688\ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (menuOption\ !=\ 0\ \&\&\ !feof(stdin));}
-\DoxyCodeLine{00689\ }
-\DoxyCodeLine{00690\ \ \ \ \ \textcolor{comment}{//\ libertar\ memória\ das\ estruturas\ dinâmicas\ antes\ de\ fechar\ o\ programa}}
-\DoxyCodeLine{00691\ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
-\DoxyCodeLine{00692\ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
-\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
-\DoxyCodeLine{00694\ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{00695\ }
-\DoxyCodeLine{00696\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{00697\ \}}
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}A\ proposta\ começa\ pelas\ tarefas\ a\ que\ falta\ mais\ tempo,\ dá\ cada\ operação\ à\ máquina\ que\ a\ acaba\ mais\ cedo\ e,\ no\ fim,\ testa\ até\ \%d\ trocas\ para\ encurtar\ o\ plano.\(\backslash\)n"{}},\ \mbox{\hyperlink{data-types_8h_a7e1856ac7c6ed757978fc30bb92ace74}{MAX\_ATTEMPTS}});}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Projeto\ desenvolvido\ na\ unidade\ curricular\ Estruturas\ de\ Dados\ Avançadas,\ da\ Licenciatura\ em\ Engenharia\ em\ Desenvolvimento\ de\ Jogos\ Digitais\ do\ Instituto\ Politécnico\ do\ Cávado\ e\ do\ Ave,\ entre\ 14\ e\ 31\ de\ março\ de\ 2022,\ no\ 2º\ semestre\ do\ 1º\ ano.\ Revisto\ em\ 2026,\ quando\ ganhou\ também\ uma\ interface\ web.\(\backslash\)n"{}});}
+\DoxyCodeLine{00675\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00676\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0:}
+\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Até\ à\ próxima!\(\backslash\)n"{}});}
+\DoxyCodeLine{00680\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00681\ }
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Opção\ inválida.\ Tente\ novamente.\(\backslash\)n"{}});}
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00686\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00687\ }
+\DoxyCodeLine{00688\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{00689\ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (menuOption\ !=\ 0\ \&\&\ !feof(stdin));}
+\DoxyCodeLine{00690\ }
+\DoxyCodeLine{00691\ \ \ \ \ \textcolor{comment}{//\ libertar\ memória\ das\ estruturas\ dinâmicas\ antes\ de\ fechar\ o\ programa}}
+\DoxyCodeLine{00692\ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00694\ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00695\ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00696\ }
+\DoxyCodeLine{00697\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00698\ \}}
 
 \end{DoxyCode}
