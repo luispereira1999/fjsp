@@ -1,73 +1,105 @@
-\hypertarget{struct_work_plan}{}\doxysection{Refer√™ncia √† estrutura Work\+Plan}
-\label{struct_work_plan}\index{WorkPlan@{WorkPlan}}
+\doxysection{Refer√™ncia √† estrutura Work\+Plan}
+\hypertarget{struct_work_plan}{}\label{struct_work_plan}\index{WorkPlan@{WorkPlan}}
 
 
-Estrutura de dados para guardar as operaÁıes e os restantes dados necess·rios que ser„o utilizados num plano de produÁ„o.  
+Estrutura de dados para guardar as opera√ß√µes e os restantes dados necess√°rios que ser√£o utilizados num plano de produ√ß√£o.  
 
 
 
 
 {\ttfamily \#include $<$data-\/types.\+h$>$}
 
-\doxysubsection*{Campos de Dados}
+\doxysubsubsection*{Campos de Dados}
 \begin{DoxyCompactItemize}
 \item 
-int \mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{job\+ID}}
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{job\+ID}}
 \item 
-int \mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operation\+ID}}
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operation\+ID}}
 \item 
 int \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machine\+ID}}
 \item 
-int \mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}}
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}}
 \item 
-int \mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}}
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remaining\+Time}}
 \item 
-struct \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}}
+\item 
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{job\+Position}}
+\item 
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_ababa900afd511e06fbc4fdc59153da5a}{initial\+Time}}
+\item 
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_work_plan_adefa6058e65d910b89b24511022d93d6}{final\+Time}}
+\item 
+\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{struct}} \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Descri√ß√£o detalhada}
-Estrutura de dados para guardar as operaÁıes e os restantes dados necess·rios que ser„o utilizados num plano de produÁ„o. 
+Estrutura de dados para guardar as opera√ß√µes e os restantes dados necess√°rios que ser√£o utilizados num plano de produ√ß√£o. 
 
 \doxysubsection{Documenta√ß√£o dos campos e atributos}
-\mbox{\Hypertarget{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}\label{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}} 
+\Hypertarget{struct_work_plan_adefa6058e65d910b89b24511022d93d6}\label{struct_work_plan_adefa6058e65d910b89b24511022d93d6} 
+\index{WorkPlan@{WorkPlan}!finalTime@{finalTime}}
+\index{finalTime@{finalTime}!WorkPlan@{WorkPlan}}
+\doxysubsubsection{\texorpdfstring{finalTime}{finalTime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} final\+Time}
+
+\Hypertarget{struct_work_plan_ababa900afd511e06fbc4fdc59153da5a}\label{struct_work_plan_ababa900afd511e06fbc4fdc59153da5a} 
+\index{WorkPlan@{WorkPlan}!initialTime@{initialTime}}
+\index{initialTime@{initialTime}!WorkPlan@{WorkPlan}}
+\doxysubsubsection{\texorpdfstring{initialTime}{initialTime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} initial\+Time}
+
+\Hypertarget{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}\label{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b} 
 \index{WorkPlan@{WorkPlan}!jobID@{jobID}}
 \index{jobID@{jobID}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{jobID}{jobID}}
-{\footnotesize\ttfamily int job\+ID}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} job\+ID}
 
-\mbox{\Hypertarget{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}\label{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}} 
+\Hypertarget{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}\label{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9} 
+\index{WorkPlan@{WorkPlan}!jobPosition@{jobPosition}}
+\index{jobPosition@{jobPosition}!WorkPlan@{WorkPlan}}
+\doxysubsubsection{\texorpdfstring{jobPosition}{jobPosition}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} job\+Position}
+
+\Hypertarget{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}\label{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c} 
 \index{WorkPlan@{WorkPlan}!machineID@{machineID}}
 \index{machineID@{machineID}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{machineID}{machineID}}
 {\footnotesize\ttfamily int machine\+ID}
 
-\mbox{\Hypertarget{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}\label{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}} 
+\Hypertarget{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}\label{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3} 
 \index{WorkPlan@{WorkPlan}!next@{next}}
 \index{next@{next}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{next}{next}}
-{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_work_plan}{Work\+Plan}}$\ast$ next}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{struct}} \mbox{\hyperlink{struct_work_plan}{Work\+Plan}}\texorpdfstring{$\ast$}{*} next}
 
-\mbox{\Hypertarget{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}\label{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}} 
+\Hypertarget{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}\label{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5} 
 \index{WorkPlan@{WorkPlan}!operationID@{operationID}}
 \index{operationID@{operationID}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{operationID}{operationID}}
-{\footnotesize\ttfamily int operation\+ID}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} operation\+ID}
 
-\mbox{\Hypertarget{struct_work_plan_a401e942526aac47cef94f478182486e7}\label{struct_work_plan_a401e942526aac47cef94f478182486e7}} 
+\Hypertarget{struct_work_plan_a401e942526aac47cef94f478182486e7}\label{struct_work_plan_a401e942526aac47cef94f478182486e7} 
 \index{WorkPlan@{WorkPlan}!position@{position}}
 \index{position@{position}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{position}{position}}
-{\footnotesize\ttfamily int position}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} position}
 
-\mbox{\Hypertarget{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}\label{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}} 
+\Hypertarget{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}\label{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423} 
+\index{WorkPlan@{WorkPlan}!remainingTime@{remainingTime}}
+\index{remainingTime@{remainingTime}!WorkPlan@{WorkPlan}}
+\doxysubsubsection{\texorpdfstring{remainingTime}{remainingTime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} remaining\+Time}
+
+\Hypertarget{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}\label{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f} 
 \index{WorkPlan@{WorkPlan}!runtime@{runtime}}
 \index{runtime@{runtime}!WorkPlan@{WorkPlan}}
 \doxysubsubsection{\texorpdfstring{runtime}{runtime}}
-{\footnotesize\ttfamily int runtime}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} runtime}
 
 
 
 A documenta√ß√£o para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
 \item 
-C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}
+fjsp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}

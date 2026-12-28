@@ -1,57 +1,57 @@
-\hypertarget{struct_execution}{}\doxysection{ReferÃªncia Ã  estrutura Execution}
-\label{struct_execution}\index{Execution@{Execution}}
+\doxysection{ReferÃªncia Ã  estrutura Execution}
+\hypertarget{struct_execution}{}\label{struct_execution}\index{Execution@{Execution}}
 
 
-Estrutura de dados para representar a lista das execuções das operações em máquinas (em memória)  
+Estrutura de dados para representar a lista de execuÃ§Ãµes de operaÃ§Ãµes em mÃ¡quinas (em memÃ³ria)  
 
 
 
 
 {\ttfamily \#include $<$data-\/types.\+h$>$}
 
-\doxysubsection*{Campos de Dados}
+\doxysubsubsection*{Campos de Dados}
 \begin{DoxyCompactItemize}
 \item 
-int \mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operation\+ID}}
+\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operation\+ID}}
 \item 
 int \mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machine\+ID}}
 \item 
-int \mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}
+\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} \mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}
 \item 
-struct \mbox{\hyperlink{struct_execution}{Execution}} $\ast$ \mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}}
+\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{struct}} \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{DescriÃ§Ã£o detalhada}
-Estrutura de dados para representar a lista das execuções das operações em máquinas (em memória) 
+Estrutura de dados para representar a lista de execuÃ§Ãµes de operaÃ§Ãµes em mÃ¡quinas (em memÃ³ria) 
 
 \doxysubsection{DocumentaÃ§Ã£o dos campos e atributos}
-\mbox{\Hypertarget{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}\label{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}} 
+\Hypertarget{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}\label{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c} 
 \index{Execution@{Execution}!machineID@{machineID}}
 \index{machineID@{machineID}!Execution@{Execution}}
 \doxysubsubsection{\texorpdfstring{machineID}{machineID}}
 {\footnotesize\ttfamily int machine\+ID}
 
-\mbox{\Hypertarget{struct_execution_a5118f41fd71744302713d58c7ce39bd4}\label{struct_execution_a5118f41fd71744302713d58c7ce39bd4}} 
+\Hypertarget{struct_execution_a5118f41fd71744302713d58c7ce39bd4}\label{struct_execution_a5118f41fd71744302713d58c7ce39bd4} 
 \index{Execution@{Execution}!next@{next}}
 \index{next@{next}!Execution@{Execution}}
 \doxysubsubsection{\texorpdfstring{next}{next}}
-{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_execution}{Execution}}$\ast$ next}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{struct}} \mbox{\hyperlink{struct_execution}{Execution}}\texorpdfstring{$\ast$}{*} next}
 
-\mbox{\Hypertarget{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}\label{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}} 
+\Hypertarget{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}\label{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5} 
 \index{Execution@{Execution}!operationID@{operationID}}
 \index{operationID@{operationID}!Execution@{Execution}}
 \doxysubsubsection{\texorpdfstring{operationID}{operationID}}
-{\footnotesize\ttfamily int operation\+ID}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} operation\+ID}
 
-\mbox{\Hypertarget{struct_execution_a6885fec41faff728c1e6173cfb69e81f}\label{struct_execution_a6885fec41faff728c1e6173cfb69e81f}} 
+\Hypertarget{struct_execution_a6885fec41faff728c1e6173cfb69e81f}\label{struct_execution_a6885fec41faff728c1e6173cfb69e81f} 
 \index{Execution@{Execution}!runtime@{runtime}}
 \index{runtime@{runtime}!Execution@{Execution}}
 \doxysubsubsection{\texorpdfstring{runtime}{runtime}}
-{\footnotesize\ttfamily int runtime}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{int}} runtime}
 
 
 
 A documentaÃ§Ã£o para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
 \item 
-C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}
+fjsp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}

@@ -14,7 +14,7 @@
 
 /**
  * @brief	Criar nova operação
- * @param	operationID		Identificador da operação
+ * @param	head			Lista de operações
  * @param	jobID			Identificador do trabalho
  * @param	position		Ordem da operação a ser executada
  * @param	name			Nome da operação
@@ -112,6 +112,7 @@ bool updateOperation_Name(Operation* head[], int operationID, const char* newNam
 /**
  * @brief	Atualizar a posição de uma operação X pela posição de uma operação Y e, vice-versa
  * @param	head			Apontador para a lista de operações
+ * @param	jobID			Identificador do trabalho
  * @param	xOperationID	Identificador de uma operação qualquer X
  * @param	yOperationID	Identificador de uma operação qualquer Y
  * @return	Booleano para o resultado da função (se funcionou ou não)

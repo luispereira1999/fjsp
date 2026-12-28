@@ -1,50 +1,58 @@
-\hypertarget{struct_operation}{}\doxysection{ReferÃªncia Ã  estrutura Operation}
-\label{struct_operation}\index{Operation@{Operation}}
+\doxysection{ReferÃªncia Ã  estrutura Operation}
+\hypertarget{struct_operation}{}\label{struct_operation}\index{Operation@{Operation}}
 
 
-Estrutura de dados para representar a lista de operações (em memória)  
+Estrutura de dados para representar a lista de operaÃ§Ãµes (em memÃ³ria)  
 
 
 
 
 {\ttfamily \#include $<$data-\/types.\+h$>$}
 
-\doxysubsection*{Campos de Dados}
+\doxysubsubsection*{Campos de Dados}
 \begin{DoxyCompactItemize}
 \item 
-int \mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}
+int \mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operation\+ID}}
 \item 
 int \mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{job\+ID}}
 \item 
 int \mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}
 \item 
-struct \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}
+char \mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}} \mbox{[}\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\+\_\+\+SIZE}}\mbox{]}
+\item 
+struct \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{DescriÃ§Ã£o detalhada}
-Estrutura de dados para representar a lista de operações (em memória) 
+Estrutura de dados para representar a lista de operaÃ§Ãµes (em memÃ³ria) 
 
 \doxysubsection{DocumentaÃ§Ã£o dos campos e atributos}
-\mbox{\Hypertarget{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}\label{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}} 
-\index{Operation@{Operation}!id@{id}}
-\index{id@{id}!Operation@{Operation}}
-\doxysubsubsection{\texorpdfstring{id}{id}}
-{\footnotesize\ttfamily int id}
-
-\mbox{\Hypertarget{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}\label{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}} 
+\Hypertarget{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}\label{struct_operation_ad71a8c2a978cd38c498b77c5b914983b} 
 \index{Operation@{Operation}!jobID@{jobID}}
 \index{jobID@{jobID}!Operation@{Operation}}
 \doxysubsubsection{\texorpdfstring{jobID}{jobID}}
 {\footnotesize\ttfamily int job\+ID}
 
-\mbox{\Hypertarget{struct_operation_a9db59830dec0306ea782bae1df0736d1}\label{struct_operation_a9db59830dec0306ea782bae1df0736d1}} 
+\Hypertarget{struct_operation_abf5b047e1f527e88ab5997329d1b557b}\label{struct_operation_abf5b047e1f527e88ab5997329d1b557b} 
+\index{Operation@{Operation}!name@{name}}
+\index{name@{name}!Operation@{Operation}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily char name\mbox{[}\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\+\_\+\+SIZE}}\mbox{]}}
+
+\Hypertarget{struct_operation_a9db59830dec0306ea782bae1df0736d1}\label{struct_operation_a9db59830dec0306ea782bae1df0736d1} 
 \index{Operation@{Operation}!next@{next}}
 \index{next@{next}!Operation@{Operation}}
 \doxysubsubsection{\texorpdfstring{next}{next}}
-{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_operation}{Operation}}$\ast$ next}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{struct_operation}{Operation}}\texorpdfstring{$\ast$}{*} next}
 
-\mbox{\Hypertarget{struct_operation_a401e942526aac47cef94f478182486e7}\label{struct_operation_a401e942526aac47cef94f478182486e7}} 
+\Hypertarget{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}\label{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5} 
+\index{Operation@{Operation}!operationID@{operationID}}
+\index{operationID@{operationID}!Operation@{Operation}}
+\doxysubsubsection{\texorpdfstring{operationID}{operationID}}
+{\footnotesize\ttfamily int operation\+ID}
+
+\Hypertarget{struct_operation_a401e942526aac47cef94f478182486e7}\label{struct_operation_a401e942526aac47cef94f478182486e7} 
 \index{Operation@{Operation}!position@{position}}
 \index{position@{position}!Operation@{Operation}}
 \doxysubsubsection{\texorpdfstring{position}{position}}
@@ -54,4 +62,4 @@ Estrutura de dados para representar a lista de operações (em memória)
 
 A documentaÃ§Ã£o para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
 \item 
-C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}
+fjsp/\mbox{\hyperlink{data-types_8h}{data-\/types.\+h}}\end{DoxyCompactItemize}

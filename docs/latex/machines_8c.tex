@@ -1,252 +1,331 @@
-\hypertarget{machines_8c}{}\doxysection{Referência ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/machines.c}
-\label{machines_8c}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/machines.c@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/machines.c}}
+\doxysection{Referência ao ficheiro fjsp/machines.c}
+\hypertarget{machines_8c}{}\label{machines_8c}\index{fjsp/machines.c@{fjsp/machines.c}}
 
 
-Ficheiro com todas as fun��es relativas �s m�quinas.  
+Ficheiro com todas as funções relativas às máquinas.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-{\ttfamily \#include \char`\"{}data-\/types.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}lists.\+h\char`\"{}}\newline
-\doxysubsection*{Funções}
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+\doxysubsubsection*{Funções}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{struct_machine}{Machine}} $\ast$ \mbox{\hyperlink{machines_8c_a66314cd1d0360ba77833955b765c6078}{load\+Machines}} (char $\ast$file\+Name)
-\begin{DoxyCompactList}\small\item\em Carrega dados das m�quinas de um ficheiro CSV para uma lista em mem�ria. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_machine}{Machine}} $\ast$ \mbox{\hyperlink{machines_8c_ad329e1d17488d364db7f1fe639e56709}{new\+Machine}} (int id)
-\begin{DoxyCompactList}\small\item\em Criar nova m�quina. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_machine}{Machine}} $\ast$ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insert\+Machine\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_machine}{Machine}} $\ast$head, \mbox{\hyperlink{struct_machine}{Machine}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir nova m�quina no in�cio da lista de m�quinas. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{machines_8c_adeb9a16e75fb2739e26d1ceed9fbec78}{write\+Machines}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_machine}{Machine}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Armazenar lista de m�quinas em ficheiro bin�rio. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_machine}{Machine}} $\ast$ \mbox{\hyperlink{machines_8c_af87a8e5a625b71b8bccc15d4c98d6d97}{read\+Machines}} (char file\+Name\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Ler lista de m�quinas de ficheiro bin�rio. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{machines_8c_aa54244730868e6e7083ed3035581e01a}{display\+Machines}} (\mbox{\hyperlink{struct_machine}{Machine}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Mostrar a lista de m�quinas na consola. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{search\+Machine}} (\mbox{\hyperlink{struct_machine}{Machine}} $\ast$head, int id)
-\begin{DoxyCompactList}\small\item\em Procurar por uma m�quina na lista de m�quinas. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{machines_8c_a45e40b72215808e4587470756ce0cd0f}{free\+Machines}} (\mbox{\hyperlink{struct_machine}{Machine}} $\ast$$\ast$head)
-\begin{DoxyCompactList}\small\item\em Libertar a lista de m�quinas da mem�ria. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{new\+Machine}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Criar nova máquina. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insert\+Machine\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}new)
+\begin{DoxyCompactList}\small\item\em Inserir nova máquina no início da lista de máquinas. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_ade1c07351de32a5e3265e319fcab94ce}{update\+Machine}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int id, const char \texorpdfstring{$\ast$}{*}new\+Name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de uma máquina existente. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_aa6997cb1c7d73d024259a778a2f1ac73}{delete\+Machine}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int id)
+\begin{DoxyCompactList}\small\item\em Remover uma máquina da lista de máquinas. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{machines_8c_ab0ce84721914bb21c2ad08277962e234}{read\+Machines\+\_\+\+Example}} ()
+\begin{DoxyCompactList}\small\item\em Ler lista de máquinas a partir do código. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{machines_8c_ad15fb464fe492574fc45b489f46942ac}{read\+Machines\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Ler lista de máquinas de ficheiro binário. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{machines_8c_a5fc0f1c3e3a5365b16521cd5f9c8528b}{read\+Machines\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Carrega dados dos máquinas de um ficheiro .csv para uma lista em memória. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_abc23f656948ad3d8642d17ad08b191ca}{write\+Machines\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de máquinas em ficheiro binário. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_a0f9341943cc7f6cf2c9b90aa5193d793}{write\+Machines\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de máquinas em ficheiro de texto. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_aa54244730868e6e7083ed3035581e01a}{display\+Machines}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Mostrar a lista de máquinas na consola. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{search\+Machine}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head, int id)
+\begin{DoxyCompactList}\small\item\em Procurar por uma máquina na lista de máquinas. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{machines_8c_ae2486727069c26f3fb2047169aac5df0}{count\+Machines}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Contar o número de máquinas existentes na lista de máquinas. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{machines_8c_a45f26339cdb46eda38926b8dd57ea291}{clean\+Machines}} (\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Limpar a lista de máquinas da memória. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrição detalhada}
-Ficheiro com todas as fun��es relativas �s m�quinas. 
+Ficheiro com todas as funções relativas às máquinas. 
 
 \begin{DoxyAuthor}{Autor}
-Lu�s Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+Luís Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-25/03/2022 
+15/08/2024 
 \end{DoxyDate}
 
 
 \doxysubsection{Documentação das funções}
-\mbox{\Hypertarget{machines_8c_aa54244730868e6e7083ed3035581e01a}\label{machines_8c_aa54244730868e6e7083ed3035581e01a}} 
+\Hypertarget{machines_8c_a45f26339cdb46eda38926b8dd57ea291}\label{machines_8c_a45f26339cdb46eda38926b8dd57ea291} 
+\index{machines.c@{machines.c}!cleanMachines@{cleanMachines}}
+\index{cleanMachines@{cleanMachines}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{cleanMachines()}{cleanMachines()}}
+{\footnotesize\ttfamily bool clean\+Machines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Limpar a lista de máquinas da memória. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Apontador para a lista de máquinas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00412\ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00414\ \ \ \ \ \{}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00416\ \ \ \ \ \}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current;}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordflow}{while}\ (*head\ !=\ NULL)}
+\DoxyCodeLine{00421\ \ \ \ \ \{}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ current\ =\ *head;}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ *head\ =\ (*head)-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00425\ \ \ \ \ \}}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00427\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00428\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_ae2486727069c26f3fb2047169aac5df0}\label{machines_8c_ae2486727069c26f3fb2047169aac5df0} 
+\index{machines.c@{machines.c}!countMachines@{countMachines}}
+\index{countMachines@{countMachines}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{countMachines()}{countMachines()}}
+{\footnotesize\ttfamily int count\+Machines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Contar o número de máquinas existentes na lista de máquinas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de máquinas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Quantidade de máquinas 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00387\ \{}
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00389\ \ \ \ \ \{}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00391\ \ \ \ \ \}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ head;}
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00397\ \ \ \ \ \{}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ counter++;}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00400\ \ \ \ \ \}}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00403\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_aa6997cb1c7d73d024259a778a2f1ac73}\label{machines_8c_aa6997cb1c7d73d024259a778a2f1ac73} 
+\index{machines.c@{machines.c}!deleteMachine@{deleteMachine}}
+\index{deleteMachine@{deleteMachine}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{deleteMachine()}{deleteMachine()}}
+{\footnotesize\ttfamily bool delete\+Machine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Remover uma máquina da lista de máquinas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Apontador para a lista de máquinas \\
+\hline
+{\em id} & Identificador da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00120\ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00122\ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00124\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ *head;}
+\DoxyCodeLine{00127\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})\ \textcolor{comment}{//\ se\ o\ elemento\ que\ será\ apagado\ é\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00130\ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ *head\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00134\ \ \ \ \ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ !=\ \textcolor{keywordtype}{id})\ \textcolor{comment}{//\ procurar\ o\ elemento\ a\ ser\ apagado}}
+\DoxyCodeLine{00137\ \ \ \ \ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ não\ foi\ encontrado}}
+\DoxyCodeLine{00143\ \ \ \ \ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00145\ \ \ \ \ \}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}}\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};\ \textcolor{comment}{//\ desassociar\ o\ elemento\ da\ lista}}
+\DoxyCodeLine{00148\ \ \ \ \ free(current);}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00151\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_aa54244730868e6e7083ed3035581e01a}\label{machines_8c_aa54244730868e6e7083ed3035581e01a} 
 \index{machines.c@{machines.c}!displayMachines@{displayMachines}}
 \index{displayMachines@{displayMachines}!machines.c@{machines.c}}
 \doxysubsubsection{\texorpdfstring{displayMachines()}{displayMachines()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} display\+Machines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$}]{head }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool display\+Machines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
 
 
 
-Mostrar a lista de m�quinas na consola. 
+Mostrar a lista de máquinas na consola. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em head} & Lista de m�quinas \\
+{\em head} & Lista de máquinas \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{171 \{}
-\DoxyCodeLine{172     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista est� vazia}}
-\DoxyCodeLine{173     \{}
-\DoxyCodeLine{174         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{175     \}}
-\DoxyCodeLine{176 }
-\DoxyCodeLine{177     \mbox{\hyperlink{struct_machine}{Machine}}* current = head;}
-\DoxyCodeLine{178 }
-\DoxyCodeLine{179     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{180     \{}
-\DoxyCodeLine{181         printf(\textcolor{stringliteral}{"{}ID: \%d;\(\backslash\)n"{}}, current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}});}
-\DoxyCodeLine{182         current = current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
-\DoxyCodeLine{183     \}}
-\DoxyCodeLine{184 }
-\DoxyCodeLine{185     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{186 \}}
+\DoxyCodeLine{00335\ \{}
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00337\ \ \ \ \ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00339\ \ \ \ \ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ head;}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00344\ \ \ \ \ \{}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}ID:\ \%d,\ Nome:\ \%s;\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ current-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00347\ \ \ \ \ \}}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00350\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_a45e40b72215808e4587470756ce0cd0f}\label{machines_8c_a45e40b72215808e4587470756ce0cd0f}} 
-\index{machines.c@{machines.c}!freeMachines@{freeMachines}}
-\index{freeMachines@{freeMachines}!machines.c@{machines.c}}
-\doxysubsubsection{\texorpdfstring{freeMachines()}{freeMachines()}}
-{\footnotesize\ttfamily void free\+Machines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$$\ast$}]{head }\end{DoxyParamCaption})}
-
-
-
-Libertar a lista de m�quinas da mem�ria. 
-
-
-\begin{DoxyParams}{Parâmetros}
-{\em head} & Lista de m�quinas \\
-\hline
-\end{DoxyParams}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{222 \{}
-\DoxyCodeLine{223     \textcolor{keywordflow}{if} (head != NULL)}
-\DoxyCodeLine{224     \{}
-\DoxyCodeLine{225         \mbox{\hyperlink{struct_machine}{Machine}}* current;}
-\DoxyCodeLine{226 }
-\DoxyCodeLine{227         \textcolor{keywordflow}{while} (*head)}
-\DoxyCodeLine{228         \{}
-\DoxyCodeLine{229             current = *head;}
-\DoxyCodeLine{230             *head = (*head)-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
-\DoxyCodeLine{231             free(current);}
-\DoxyCodeLine{232         \}}
-\DoxyCodeLine{233     \}}
-\DoxyCodeLine{234 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_a09fd34b09b768439c306f071a29aba75}\label{machines_8c_a09fd34b09b768439c306f071a29aba75}} 
+\Hypertarget{machines_8c_a09fd34b09b768439c306f071a29aba75}\label{machines_8c_a09fd34b09b768439c306f071a29aba75} 
 \index{machines.c@{machines.c}!insertMachine\_AtStart@{insertMachine\_AtStart}}
 \index{insertMachine\_AtStart@{insertMachine\_AtStart}!machines.c@{machines.c}}
 \doxysubsubsection{\texorpdfstring{insertMachine\_AtStart()}{insertMachine\_AtStart()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} $\ast$ insert\+Machine\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$}]{head,  }\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$}]{new }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} insert\+Machine\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{new }\end{DoxyParamCaption})}
 
 
 
-Inserir nova m�quina no in�cio da lista de m�quinas. 
-
-
-\begin{DoxyParams}{Parâmetros}
-{\em head} & Lista de m�quinas \\
-\hline
-{\em new} & Nova m�quina \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-Lista de m�quinas atualizada 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{78 \{}
-\DoxyCodeLine{79     \textcolor{keywordflow}{if} (\mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(head, new-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}})) \textcolor{comment}{// n�o permitir inserir uma nova com o mesmo ID}}
-\DoxyCodeLine{80     \{}
-\DoxyCodeLine{81         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{82     \}}
-\DoxyCodeLine{83 }
-\DoxyCodeLine{84     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{85     \{}
-\DoxyCodeLine{86         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{87     \}}
-\DoxyCodeLine{88     \textcolor{keywordflow}{else} \textcolor{comment}{// se existir algum elemento na lista}}
-\DoxyCodeLine{89     \{}
-\DoxyCodeLine{90         \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}} = head;}
-\DoxyCodeLine{91         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{92     \}}
-\DoxyCodeLine{93 }
-\DoxyCodeLine{94     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{95 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_a66314cd1d0360ba77833955b765c6078}\label{machines_8c_a66314cd1d0360ba77833955b765c6078}} 
-\index{machines.c@{machines.c}!loadMachines@{loadMachines}}
-\index{loadMachines@{loadMachines}!machines.c@{machines.c}}
-\doxysubsubsection{\texorpdfstring{loadMachines()}{loadMachines()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} $\ast$ load\+Machines (\begin{DoxyParamCaption}\item[{char $\ast$}]{file\+Name }\end{DoxyParamCaption})}
-
-
-
-Carrega dados das m�quinas de um ficheiro CSV para uma lista em mem�ria. 
+Inserir nova máquina no início da lista de máquinas. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em file\+Name} & Nome do ficheiro \\
+{\em head} & Lista de máquinas \\
+\hline
+{\em new} & Nova máquina \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-A lista de m�quinas do ficheiro CSV 
+A lista de máquinas atualizada 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{21 \{}
-\DoxyCodeLine{22     \textcolor{keywordtype}{char} line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
-\DoxyCodeLine{23     \textcolor{keywordtype}{int} a = 0, b = 0;}
-\DoxyCodeLine{24 }
-\DoxyCodeLine{25     \mbox{\hyperlink{struct_machine}{Machine}}* machine = NULL;}
-\DoxyCodeLine{26     \mbox{\hyperlink{struct_machine}{Machine}}* \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = NULL;}
-\DoxyCodeLine{27 }
-\DoxyCodeLine{28     FILE* file = fopen(fileName, \textcolor{stringliteral}{"{}r"{}});}
-\DoxyCodeLine{29     \textcolor{keywordflow}{if} (file == NULL)}
-\DoxyCodeLine{30     \{}
-\DoxyCodeLine{31         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{32     \}}
-\DoxyCodeLine{33 }
-\DoxyCodeLine{34     \textcolor{keywordflow}{while} (!feof(file))}
-\DoxyCodeLine{35     \{}
-\DoxyCodeLine{36         \textcolor{keywordflow}{if} (fgets(line, \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}, file) != NULL)}
-\DoxyCodeLine{37         \{}
-\DoxyCodeLine{38             \textcolor{comment}{// exemplo: 1;0}}
-\DoxyCodeLine{39             sscanf(line, \textcolor{stringliteral}{"{}\%d;\%d"{}}, \&a, \&b);}
-\DoxyCodeLine{40             machine = \mbox{\hyperlink{machines_8c_ad329e1d17488d364db7f1fe639e56709}{newMachine}}(a, b);}
-\DoxyCodeLine{41             \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}, machine);}
-\DoxyCodeLine{42         \}}
-\DoxyCodeLine{43     \}}
-\DoxyCodeLine{44 }
-\DoxyCodeLine{45     fclose(file);}
-\DoxyCodeLine{46 }
-\DoxyCodeLine{47     \textcolor{keywordflow}{return} \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}};}
-\DoxyCodeLine{48 \}}
+\DoxyCodeLine{00057\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(head,\ new-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}))\ \textcolor{comment}{//\ não\ permitir\ inserir\ uma\ nova\ com\ o\ mesmo\ ID}}
+\DoxyCodeLine{00059\ \ \ \ \ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00061\ \ \ \ \ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00064\ \ \ \ \ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00066\ \ \ \ \ \}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//\ se\ existir\ algum\ elemento\ na\ lista}}
+\DoxyCodeLine{00068\ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}}\ =\ head;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00071\ \ \ \ \ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00074\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_ad329e1d17488d364db7f1fe639e56709}\label{machines_8c_ad329e1d17488d364db7f1fe639e56709}} 
+\Hypertarget{machines_8c_a784ccb51b353cc6f03f3610661666e3e}\label{machines_8c_a784ccb51b353cc6f03f3610661666e3e} 
 \index{machines.c@{machines.c}!newMachine@{newMachine}}
 \index{newMachine@{newMachine}!machines.c@{machines.c}}
 \doxysubsubsection{\texorpdfstring{newMachine()}{newMachine()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} $\ast$ new\+Machine (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} new\+Machine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
 
 
 
-Criar nova m�quina. 
+Criar nova máquina. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em id} & Identificador da m�quina \\
+{\em head} & Lista de máquinas \\
+\hline
+{\em name} & Nome da máquina \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Nova m�quina 
+Nova máquina 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{57 \{}
-\DoxyCodeLine{58     \mbox{\hyperlink{struct_machine}{Machine}}* \textcolor{keyword}{new} = (\mbox{\hyperlink{struct_machine}{Machine}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_machine}{Machine}}));}
-\DoxyCodeLine{59     \textcolor{keywordflow}{if} (\textcolor{keyword}{new} == NULL) \textcolor{comment}{// se n�o houver mem�ria para alocar}}
-\DoxyCodeLine{60     \{}
-\DoxyCodeLine{61         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{62     \}}
-\DoxyCodeLine{63 }
-\DoxyCodeLine{64     \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = id;}
-\DoxyCodeLine{65     \textcolor{keyword}{new}-\/>next = NULL;}
-\DoxyCodeLine{66 }
-\DoxyCodeLine{67     \textcolor{keywordflow}{return} \textcolor{keyword}{new};}
-\DoxyCodeLine{68 \}}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ usar\ o\ identificador\ livre\ mais\ baixo,\ porque\ contar\ os\ elementos\ repetia\ identificadores\ depois\ de\ uma\ remoção}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ nextId\ =\ 1;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(head,\ nextId))}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ nextId++;}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{if}\ (nextId\ >\ \mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\_MACHINES}})\ \textcolor{comment}{//\ o\ plano\ de\ produção\ só\ tem\ espaço\ para\ este\ número\ de\ máquinas}}
+\DoxyCodeLine{00031\ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00033\ \ \ \ \ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ \textcolor{keyword}{new}\ =\ (\mbox{\hyperlink{struct_machine}{Machine}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_machine}{Machine}}));}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{new}\ ==\ NULL)\ \textcolor{comment}{//\ se\ não\ houver\ memória\ para\ alocar}}
+\DoxyCodeLine{00037\ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ nextId;}
+\DoxyCodeLine{00042\ \ \ \ \ strncpy(new-\/>name,\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{new}-\/>name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{new}-\/>next\ =\ NULL;\ \textcolor{comment}{//\ o\ próximo\ elemento\ é\ associado\ na\ função\ insert}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00047\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_af87a8e5a625b71b8bccc15d4c98d6d97}\label{machines_8c_af87a8e5a625b71b8bccc15d4c98d6d97}} 
-\index{machines.c@{machines.c}!readMachines@{readMachines}}
-\index{readMachines@{readMachines}!machines.c@{machines.c}}
-\doxysubsubsection{\texorpdfstring{readMachines()}{readMachines()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} $\ast$ read\+Machines (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+\Hypertarget{machines_8c_ad15fb464fe492574fc45b489f46942ac}\label{machines_8c_ad15fb464fe492574fc45b489f46942ac} 
+\index{machines.c@{machines.c}!readMachines\_Binary@{readMachines\_Binary}}
+\index{readMachines\_Binary@{readMachines\_Binary}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{readMachines\_Binary()}{readMachines\_Binary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} read\+Machines\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
 
 
 
-Ler lista de m�quinas de ficheiro bin�rio. 
+Ler lista de máquinas de ficheiro binário. 
 
 
 \begin{DoxyParams}{Parâmetros}
@@ -254,126 +333,325 @@ Ler lista de m�quinas de ficheiro bin�rio.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de m�quinas 
+A lista de máquinas 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{141 \{}
-\DoxyCodeLine{142     FILE* file = NULL;}
-\DoxyCodeLine{143 }
-\DoxyCodeLine{144     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}rb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{145     \{}
-\DoxyCodeLine{146         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{147     \}}
-\DoxyCodeLine{148 }
-\DoxyCodeLine{149     \mbox{\hyperlink{struct_machine}{Machine}}* head = NULL;}
-\DoxyCodeLine{150     \mbox{\hyperlink{struct_machine}{Machine}}* current = NULL;}
-\DoxyCodeLine{151     \mbox{\hyperlink{struct_file_machine}{FileMachine}} currentInFile; \textcolor{comment}{// � a mesma estrutura mas sem o campo *next, uma vez que esse campo n�o � armazenado no ficheiro}}
-\DoxyCodeLine{152 }
-\DoxyCodeLine{153     \textcolor{keywordflow}{while} (fread(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_machine}{FileMachine}}), 1, file)) \textcolor{comment}{// l� todos os registos do ficheiro e guarda na lista}}
-\DoxyCodeLine{154     \{}
-\DoxyCodeLine{155         current = \mbox{\hyperlink{machines_8c_ad329e1d17488d364db7f1fe639e56709}{newMachine}}(currentInFile.\mbox{\hyperlink{struct_file_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}});}
-\DoxyCodeLine{156         head = \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(head, current);}
-\DoxyCodeLine{157     \}}
-\DoxyCodeLine{158 }
-\DoxyCodeLine{159     fclose(file);}
-\DoxyCodeLine{160 }
-\DoxyCodeLine{161     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{162 \}}
+\DoxyCodeLine{00186\ \{}
+\DoxyCodeLine{00187\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}rb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00189\ \ \ \ \ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00191\ \ \ \ \ \}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ head\ =\ NULL;}
+\DoxyCodeLine{00194\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ NULL;}
+\DoxyCodeLine{00195\ \ \ \ \ \mbox{\hyperlink{struct_file_machine}{FileMachine}}\ currentInFile;\ \textcolor{comment}{//\ é\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ não\ é\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordflow}{while}\ (fread(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_machine}{FileMachine}}),\ 1,\ file))\ \textcolor{comment}{//\ lê\ todos\ os\ registos\ do\ ficheiro\ e\ guarda\ na\ lista}}
+\DoxyCodeLine{00198\ \ \ \ \ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ current\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(head,\ currentInFile.\mbox{\hyperlink{struct_file_machine_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ currentInFile.\mbox{\hyperlink{struct_file_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};\ \textcolor{comment}{//\ manter\ o\ identificador\ que\ estava\ guardado}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ head\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(head,\ current);}
+\DoxyCodeLine{00207\ \ \ \ \ \}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00212\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_abab511c59eca20b8d1960a5a2cad6436}\label{machines_8c_abab511c59eca20b8d1960a5a2cad6436}} 
-\index{machines.c@{machines.c}!searchMachine@{searchMachine}}
-\index{searchMachine@{searchMachine}!machines.c@{machines.c}}
-\doxysubsubsection{\texorpdfstring{searchMachine()}{searchMachine()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} search\+Machine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+\Hypertarget{machines_8c_ab0ce84721914bb21c2ad08277962e234}\label{machines_8c_ab0ce84721914bb21c2ad08277962e234} 
+\index{machines.c@{machines.c}!readMachines\_Example@{readMachines\_Example}}
+\index{readMachines\_Example@{readMachines\_Example}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{readMachines\_Example()}{readMachines\_Example()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} read\+Machines\+\_\+\+Example (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
 
 
-Procurar por uma m�quina na lista de m�quinas. 
+Ler lista de máquinas a partir do código. 
+
+\begin{DoxyReturn}{Retorna}
+A lista de máquinas 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00159\ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ NULL;}
+\DoxyCodeLine{00161\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ machine\ =\ NULL;}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Serra\ nova"{}});}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00165\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Serra\ antiga"{}});}
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00167\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Lixadora\ nova"{}});}
+\DoxyCodeLine{00168\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00169\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Lixadora\ antiga"{}});}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00171\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Cabine\ de\ pintura"{}});}
+\DoxyCodeLine{00172\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00173\ \ \ \ \ machine\ =\ \mbox{\hyperlink{machines_8c_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{stringliteral}{"{}Bancada"{}});}
+\DoxyCodeLine{00174\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}};}
+\DoxyCodeLine{00177\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_a5fc0f1c3e3a5365b16521cd5f9c8528b}\label{machines_8c_a5fc0f1c3e3a5365b16521cd5f9c8528b} 
+\index{machines.c@{machines.c}!readMachines\_Text@{readMachines\_Text}}
+\index{readMachines\_Text@{readMachines\_Text}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{readMachines\_Text()}{readMachines\_Text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} read\+Machines\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Carrega dados dos máquinas de um ficheiro .csv para uma lista em memória. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em head} & Lista de m�quinas \\
-\hline
-{\em id} & Identificador da m�quina \\
+{\em file\+Name} & Nome do ficheiro \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+A lista de máquinas do ficheiro .csv 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{196 \{}
-\DoxyCodeLine{197     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista est� vazia}}
-\DoxyCodeLine{198     \{}
-\DoxyCodeLine{199         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{200     \}}
-\DoxyCodeLine{201 }
-\DoxyCodeLine{202     \mbox{\hyperlink{struct_machine}{Machine}}* current = head;}
-\DoxyCodeLine{203 }
-\DoxyCodeLine{204     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{205     \{}
-\DoxyCodeLine{206         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id})}
-\DoxyCodeLine{207         \{}
-\DoxyCodeLine{208             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{209         \}}
-\DoxyCodeLine{210         current = current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
-\DoxyCodeLine{211     \}}
-\DoxyCodeLine{212 }
-\DoxyCodeLine{213     \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{214 \}}
+\DoxyCodeLine{00221\ \{}
+\DoxyCodeLine{00222\ \ \ \ \ FILE*\ file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordflow}{if}\ (file\ ==\ NULL)}
+\DoxyCodeLine{00224\ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00226\ \ \ \ \ \}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordtype}{char}\ line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id}\ =\ 0;}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{char}\ name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ machine\ =\ NULL;}
+\DoxyCodeLine{00233\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ NULL;}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordflow}{while}\ (fgets(line,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ file)\ !=\ NULL)}
+\DoxyCodeLine{00236\ \ \ \ \ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sscanf(line,\ \textcolor{stringliteral}{"{}\%d;\%99[\string^\(\backslash\)r\(\backslash\)n]"{}},\ \&\textcolor{keywordtype}{id},\ name)\ ==\ 2)\ \textcolor{comment}{//\ ignora\ o\ cabeçalho\ do\ .csv}}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ machine\ =\ (\mbox{\hyperlink{struct_machine}{Machine}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_machine}{Machine}}));}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (machine\ ==\ NULL)}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ machine-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ id;}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(machine-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}},\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ machine-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ machine-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}}\ =\ NULL;}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{machines_8c_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00253\ \ \ \ \ \}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}};}
+\DoxyCodeLine{00258\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{machines_8c_adeb9a16e75fb2739e26d1ceed9fbec78}\label{machines_8c_adeb9a16e75fb2739e26d1ceed9fbec78}} 
-\index{machines.c@{machines.c}!writeMachines@{writeMachines}}
-\index{writeMachines@{writeMachines}!machines.c@{machines.c}}
-\doxysubsubsection{\texorpdfstring{writeMachines()}{writeMachines()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} write\+Machines (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_machine}{Machine}} $\ast$}]{head }\end{DoxyParamCaption})}
+\Hypertarget{machines_8c_abab511c59eca20b8d1960a5a2cad6436}\label{machines_8c_abab511c59eca20b8d1960a5a2cad6436} 
+\index{machines.c@{machines.c}!searchMachine@{searchMachine}}
+\index{searchMachine@{searchMachine}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{searchMachine()}{searchMachine()}}
+{\footnotesize\ttfamily bool search\+Machine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
 
 
 
-Armazenar lista de m�quinas em ficheiro bin�rio. 
+Procurar por uma máquina na lista de máquinas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de máquinas \\
+\hline
+{\em id} & Identificador da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00360\ \{}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00362\ \ \ \ \ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00364\ \ \ \ \ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ head;}
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00369\ \ \ \ \ \{}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00375\ \ \ \ \ \}}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00377\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00378\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_ade1c07351de32a5e3265e319fcab94ce}\label{machines_8c_ade1c07351de32a5e3265e319fcab94ce} 
+\index{machines.c@{machines.c}!updateMachine@{updateMachine}}
+\index{updateMachine@{updateMachine}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{updateMachine()}{updateMachine()}}
+{\footnotesize\ttfamily bool update\+Machine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{id,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{new\+Name }\end{DoxyParamCaption})}
+
+
+
+Atualizar o nome de uma máquina existente. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Apontador para a lista de máquinas \\
+\hline
+{\em id} & Identificador da máquina a ser atualizada \\
+\hline
+{\em new\+Name} & Novo nome para a máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00085\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00087\ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00089\ \ \ \ \ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{machines_8c_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(*head,\ \textcolor{keywordtype}{id}))\ \textcolor{comment}{//\ se\ a\ máquina\ não\ existir}}
+\DoxyCodeLine{00092\ \ \ \ \ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00094\ \ \ \ \ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ *head;}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00099\ \ \ \ \ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(current-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}},\ newName,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00107\ \ \ \ \ \}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00110\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_abc23f656948ad3d8642d17ad08b191ca}\label{machines_8c_abc23f656948ad3d8642d17ad08b191ca} 
+\index{machines.c@{machines.c}!writeMachines\_Binary@{writeMachines\_Binary}}
+\index{writeMachines\_Binary@{writeMachines\_Binary}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{writeMachines\_Binary()}{writeMachines\_Binary()}}
+{\footnotesize\ttfamily bool write\+Machines\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de máquinas em ficheiro binário. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em file\+Name} & Nome do ficheiro para armazenar a lista \\
 \hline
-{\em head} & Lista de m�quinas \\
+{\em head} & Lista de máquinas \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{105 \{}
-\DoxyCodeLine{106     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista est� vazia}}
-\DoxyCodeLine{107     \{}
-\DoxyCodeLine{108         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{109     \}}
-\DoxyCodeLine{110 }
-\DoxyCodeLine{111     FILE* file = NULL;}
-\DoxyCodeLine{112 }
-\DoxyCodeLine{113     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}wb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{114     \{}
-\DoxyCodeLine{115         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{116     \}}
-\DoxyCodeLine{117 }
-\DoxyCodeLine{118     \mbox{\hyperlink{struct_machine}{Machine}}* current = head;}
-\DoxyCodeLine{119     \mbox{\hyperlink{struct_file_machine}{FileMachine}} currentInFile; \textcolor{comment}{// � a mesma estrutura mas sem o campo *next, uma vez que esse campo n�o � armazenado no ficheiro}}
-\DoxyCodeLine{120 }
-\DoxyCodeLine{121     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{122     \{}
-\DoxyCodeLine{123         currentInFile.\mbox{\hyperlink{struct_file_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
-\DoxyCodeLine{124         fwrite(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_machine}{FileMachine}}), 1, file); \textcolor{comment}{// guarda cada registo da lista no ficheiro}}
-\DoxyCodeLine{125 }
-\DoxyCodeLine{126         current = current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
-\DoxyCodeLine{127     \}}
-\DoxyCodeLine{128 }
-\DoxyCodeLine{129     fclose(file);}
-\DoxyCodeLine{130 }
-\DoxyCodeLine{131     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{132 \}}
+\DoxyCodeLine{00268\ \{}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00270\ \ \ \ \ \{}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00272\ \ \ \ \ \}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}wb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00276\ \ \ \ \ \{}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00278\ \ \ \ \ \}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ head;}
+\DoxyCodeLine{00281\ \ \ \ \ \mbox{\hyperlink{struct_file_machine}{FileMachine}}\ currentInFile;\ \textcolor{comment}{//\ é\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ não\ é\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00284\ \ \ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ strncpy(currentInFile.\mbox{\hyperlink{struct_file_machine_abf5b047e1f527e88ab5997329d1b557b}{name}},\ current-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}},\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}});}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ fwrite(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_machine}{FileMachine}}),\ 1,\ file);\ \textcolor{comment}{//\ guarda\ cada\ registo\ da\ lista\ no\ ficheiro}}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00296\ \}}
+
+\end{DoxyCode}
+\Hypertarget{machines_8c_a0f9341943cc7f6cf2c9b90aa5193d793}\label{machines_8c_a0f9341943cc7f6cf2c9b90aa5193d793} 
+\index{machines.c@{machines.c}!writeMachines\_Text@{writeMachines\_Text}}
+\index{writeMachines\_Text@{writeMachines\_Text}!machines.c@{machines.c}}
+\doxysubsubsection{\texorpdfstring{writeMachines\_Text()}{writeMachines\_Text()}}
+{\footnotesize\ttfamily bool write\+Machines\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de máquinas em ficheiro de texto. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em file\+Name} & Nome do ficheiro para armazenar a lista \\
+\hline
+{\em head} & Lista de máquinas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00306\ \{}
+\DoxyCodeLine{00307\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}w"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00309\ \ \ \ \ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00311\ \ \ \ \ \}}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ current\ =\ head;}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}ID;Nome\(\backslash\)n"{}});\ \textcolor{comment}{//\ escreve\ o\ cabeçalho\ do\ .csv}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00318\ \ \ \ \ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}\%d;\%s\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_machine_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ current-\/>\mbox{\hyperlink{struct_machine_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_machine_a6427ea1ae4ce02f843d5bdbbd2592b27}{next}};}
+\DoxyCodeLine{00321\ \ \ \ \ \}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00326\ \}}
 
 \end{DoxyCode}

@@ -1,9 +1,14 @@
 var searchData=
 [
-  ['lists_2eh_0',['lists.h',['../lists_8h.html',1,'']]],
-  ['loadexecutions_1',['loadExecutions',['../executions_8c.html#a53a932cfddc381cc966c1bc8f0fd05e8',1,'loadExecutions(char *fileName):&#160;executions.c'],['../lists_8h.html#a53a932cfddc381cc966c1bc8f0fd05e8',1,'loadExecutions(char *fileName):&#160;executions.c']]],
-  ['loadexecutionstable_2',['loadExecutionsTable',['../executions_8c.html#ae5d4ea413106ade02d7003df3d7c04f1',1,'loadExecutionsTable(char *fileName, ExecutionNode *table[]):&#160;executions.c'],['../hashing_8h.html#ae5d4ea413106ade02d7003df3d7c04f1',1,'loadExecutionsTable(char *fileName, ExecutionNode *table[]):&#160;executions.c']]],
-  ['loadjobs_3',['loadJobs',['../jobs_8c.html#a3767c4c6655e4d9db698c65cc1efc2cf',1,'loadJobs(char *fileName):&#160;jobs.c'],['../lists_8h.html#a3767c4c6655e4d9db698c65cc1efc2cf',1,'loadJobs(char *fileName):&#160;jobs.c']]],
-  ['loadmachines_4',['loadMachines',['../lists_8h.html#a66314cd1d0360ba77833955b765c6078',1,'loadMachines(char *fileName):&#160;machines.c'],['../machines_8c.html#a66314cd1d0360ba77833955b765c6078',1,'loadMachines(char *fileName):&#160;machines.c']]],
-  ['loadoperations_5',['loadOperations',['../lists_8h.html#aa207662e983cab853fbd1cd3d3415d4e',1,'loadOperations(char *fileName):&#160;operations.c'],['../operations_8c.html#aa207662e983cab853fbd1cd3d3415d4e',1,'loadOperations(char *fileName):&#160;operations.c']]]
+  ['machine_0',['machine',['../struct_machine.html',1,'Machine'],['../data-types_8h.html#ac5435b96779b7d7659b398b8275b6cbf',1,'Machine:&#160;data-types.h']]],
+  ['machineid_1',['machineid',['../struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c',1,'Execution::machineID'],['../struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c',1,'WorkPlan::machineID'],['../struct_file_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c',1,'FileExecution::machineID'],['../struct_file_cell.html#ae0b5e7043ba4f62c59a7a67c2c1c440c',1,'FileCell::machineID']]],
+  ['machines_2',['machines',['../web_8c.html#a7c589580d7f2357c2e3c5cbec30dcacf',1,'machines:&#160;web.c'],['../data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf',1,'machines:&#160;web.c']]],
+  ['machines_2ec_3',['machines.c',['../machines_8c.html',1,'']]],
+  ['machines_5ffilename_5fbinary_4',['MACHINES_FILENAME_BINARY',['../data-types_8h.html#a98c496e67aa9615cc4b453c809b23791',1,'data-types.h']]],
+  ['machines_5ffilename_5ftext_5',['MACHINES_FILENAME_TEXT',['../data-types_8h.html#a0cee344c6f8f2c5f0f1c953ae30ad79c',1,'data-types.h']]],
+  ['main_6',['main',['../main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.c']]],
+  ['main_2ec_7',['main.c',['../main_8c.html',1,'']]],
+  ['max_5fattempts_8',['MAX_ATTEMPTS',['../data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74',1,'data-types.h']]],
+  ['max_5ftime_9',['MAX_TIME',['../data-types_8h.html#a5320d4457a472d8888ec1905bc0e0a1c',1,'data-types.h']]],
+  ['moveworkplan_10',['moveworkplan',['../lists_8h.html#a93a08e2f4e76f6c8fe6a5c231350054b',1,'moveWorkPlan(WorkPlan *head, int from, int to):&#160;work-plans.c'],['../work-plans_8c.html#a93a08e2f4e76f6c8fe6a5c231350054b',1,'moveWorkPlan(WorkPlan *head, int from, int to):&#160;work-plans.c']]]
 ];

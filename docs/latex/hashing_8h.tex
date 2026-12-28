@@ -1,513 +1,927 @@
-\hypertarget{hashing_8h}{}\doxysection{Referência ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/hashing.h}
-\label{hashing_8h}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/hashing.h@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/hashing.h}}
+\doxysection{Referência ao ficheiro fjsp/hashing.h}
+\hypertarget{hashing_8h}{}\label{hashing_8h}\index{fjsp/hashing.h@{fjsp/hashing.h}}
 
 
-Ficheiro com todas as assinaturas globais necess�rios para a utiliza��o de hash tables.  
+Ficheiro com todas as assinaturas globais necessários para a utilização de hash tables.  
 
 
-\doxysubsection*{Funções}
+\doxysubsubsection*{Funções}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ \mbox{\hyperlink{hashing_8h_ae5d4ea413106ade02d7003df3d7c04f1}{load\+Executions\+Table}} (char $\ast$file\+Name, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Carrega dados das execu��es de um ficheiro CSV para uma tabela hash em mem�ria. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ \mbox{\hyperlink{hashing_8h_a0001c4cf520ad185db5413445b1e461a}{create\+Executions\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Criar tabela hash das execu��es vazia. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$ \mbox{\hyperlink{hashing_8h_a4c80c06ef32843a9af68abccd166cfaf}{create\+Execution\+Node}} ()
-\begin{DoxyCompactList}\small\item\em Criar n� vazio para uma posi��o da tabela hash das execu��es. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{hashing_8h_a482e8e08727fd13d388900a6ab98e45d}{generate\+Hash}} (int id)
-\begin{DoxyCompactList}\small\item\em Gerar hash atrav�s de uma fun��o. A fun��o � representada pelo resto da divis�o do identificador da opera��o pelo tamanho da tabela. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ \mbox{\hyperlink{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3}{insert\+Execution\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir nova execu��o na tabela hash das execu��es, numa determinada posi��o. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{hashing_8h_a2402b39f2448988448bf820534f21758}{update\+Runtime\+\_\+\+By\+Operation\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$table\mbox{[}$\,$\mbox{]}, int operation\+ID, int machine\+ID, int runtime)
-\begin{DoxyCompactList}\small\item\em Atualizar as unidades de tempo necess�rias para a execu��o de uma opera��o na tabela hash. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{hashing_8h_afe647db2279682c65d3262a7bfaa9ce4}{delete\+Executions\+\_\+\+By\+Operation\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$table\mbox{[}$\,$\mbox{]}, int operation\+ID)
-\begin{DoxyCompactList}\small\item\em Remover todas as execu��es pelo identificador da opera��o na tabela. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{hashing_8h_aefd476173ba3d625348e353c22707c36}{write\+Executions\+\_\+\+At\+Table}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Armazenar os registos de todas as listas de execu��es na tabela hash, em ficheiro bin�rio. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ \mbox{\hyperlink{hashing_8h_a34f3703871bfdbbca009e8d1f16f70d3}{read\+Executions\+\_\+\+At\+Table}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Armazenar os registos de todas as listas de execu��es na tabela hash, em ficheiro bin�rio. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{hashing_8h_abe6834a2be75b22fc1a593753608a024}{display\+Executions\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Mostrar a tabela hash com as listas de execu��es na consola. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_execution}{Execution}} $\ast$ \mbox{\hyperlink{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b}{search\+Execution\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$table\mbox{[}$\,$\mbox{]}, int operation\+ID, int machine\+ID)
-\begin{DoxyCompactList}\small\item\em Procurar por uma execu��o na tabela hash. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{hashing_8h_a7c503615b2b7aef617ccb9c6ff5cdfc2}{free\+Executions\+\_\+\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$table\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Libertar a tabela hash de execu��es da mem�ria. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_a5102fc6b4974369c7e8cd3e9c77d9471}{new\+Execution\+Node}} ()
+\begin{DoxyCompactList}\small\item\em Criar nó vazio para uma posição da tabela hash das execuções de operações. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_a9acd6a9b4c29cf2cedce3e0b33c8edf0}{new\+Executions\+Table\+\_\+\+Empty}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Criar tabela hash das execuções de operações vazia. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{hashing_8h_a0f84c744187d2cc49c9b7dad8e437ca3}{generate\+Hash}} (int machine\+ID)
+\begin{DoxyCompactList}\small\item\em Gerar hash para adicionar cada execução de operação a uma posição da tabela. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3}{insert\+Execution\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}new)
+\begin{DoxyCompactList}\small\item\em Inserir nova execução na tabela hash das execuções de operações, numa determinada posição. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_a81a3464a32ce6443cd325ec8b2c866d4}{update\+Runtime\+\_\+\+By\+Operation\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, int operation\+ID, int machine\+ID, int runtime)
+\begin{DoxyCompactList}\small\item\em Atualizar as unidades de tempo necessárias para a execução de uma operação na tabela hash. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_af32074cf4ae3aede0ed594064a68f768}{delete\+Execution\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, int operation\+ID, int machine\+ID)
+\begin{DoxyCompactList}\small\item\em Remover uma única execução de operação na tabela hash. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_aa9b19f4ac19e88e3aa588ae21cc4c11f}{delete\+Executions\+\_\+\+By\+Operation\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Remover todas as execuções de operações pelo identificador da operação na tabela hash. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_a29435d054205ffb9c6db28f4d5a8f982}{delete\+Executions\+\_\+\+By\+Machine\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, int machine\+ID)
+\begin{DoxyCompactList}\small\item\em Remover todas as execuções de operações pelo identificador da máquina na tabela hash. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_a8a107e9c62605d1825ecc0bfc53297db}{read\+Executions\+\_\+\+At\+Table\+\_\+\+Example}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Ler tabela hash de execuções de operações a partir do código. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_adf710bdb92bbe2170db1f3f6ffaf9f48}{read\+Executions\+\_\+\+At\+Table\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Ler de ficheiro binário, os registos de todas as execuções de operações para a tabela hash. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_a08601dd57b85047b805b8c9bd3fd396a}{read\+Executions\+\_\+\+At\+Table\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Carregar dados das execuções de operações um ficheiro .csv para uma tabela hash em memória. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_a04900c950740424d0cfa20f57206e88a}{write\+Executions\+\_\+\+At\+Table\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro binário. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_adfa6166b3bf299df4344e5efa2d08a36}{write\+Executions\+\_\+\+At\+Table\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro .csv. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_abe6834a2be75b22fc1a593753608a024}{display\+Executions\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Mostrar a tabela hash com as listas de execuções de operações na consola. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b}{search\+Execution\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]}, int operation\+ID, int machine\+ID)
+\begin{DoxyCompactList}\small\item\em Procurar por uma execução na tabela hash. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hashing_8h_acfbe15da2695881716801ae25711322d}{get\+Executions\+\_\+\+At\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Obter uma lista com uma cópia de todas as execuções de operações da tabela hash. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{hashing_8h_adef2147549ce8886a536315c4cac8387}{clean\+Executions\+\_\+\+Table}} (\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}table\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Limpar a tabela hash de execuções de operações da memória. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrição detalhada}
-Ficheiro com todas as assinaturas globais necess�rios para a utiliza��o de hash tables. 
+Ficheiro com todas as assinaturas globais necessários para a utilização de hash tables. 
 
 \begin{DoxyAuthor}{Autor}
-Lu�s Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+Luís Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-25/03/2022 
+15/08/2024 
 \end{DoxyDate}
 
 
 \doxysubsection{Documentação das funções}
-\mbox{\Hypertarget{hashing_8h_a4c80c06ef32843a9af68abccd166cfaf}\label{hashing_8h_a4c80c06ef32843a9af68abccd166cfaf}} 
-\index{hashing.h@{hashing.h}!createExecutionNode@{createExecutionNode}}
-\index{createExecutionNode@{createExecutionNode}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{createExecutionNode()}{createExecutionNode()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$ create\+Execution\+Node (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+\Hypertarget{hashing_8h_adef2147549ce8886a536315c4cac8387}\label{hashing_8h_adef2147549ce8886a536315c4cac8387} 
+\index{hashing.h@{hashing.h}!cleanExecutions\_Table@{cleanExecutions\_Table}}
+\index{cleanExecutions\_Table@{cleanExecutions\_Table}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{cleanExecutions\_Table()}{cleanExecutions\_Table()}}
+{\footnotesize\ttfamily bool clean\+Executions\+\_\+\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
 
 
 
-Criar n� vazio para uma posi��o da tabela hash das execu��es. 
-
-\begin{DoxyReturn}{Retorna}
-N� vazio da tabela hash das execu��es criado 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{514 \{}
-\DoxyCodeLine{515     \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}* node = malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_execution_node}{ExecutionNode}}));}
-\DoxyCodeLine{516 }
-\DoxyCodeLine{517     node-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}} = NULL;}
-\DoxyCodeLine{518     node-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}} = 0;}
-\DoxyCodeLine{519 }
-\DoxyCodeLine{520     \textcolor{keywordflow}{return} node;}
-\DoxyCodeLine{521 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a0001c4cf520ad185db5413445b1e461a}\label{hashing_8h_a0001c4cf520ad185db5413445b1e461a}} 
-\index{hashing.h@{hashing.h}!createExecutionsTable@{createExecutionsTable}}
-\index{createExecutionsTable@{createExecutionsTable}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{createExecutionsTable()}{createExecutionsTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ create\+Executions\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
-
-
-
-Criar tabela hash das execu��es vazia. 
+Limpar a tabela hash de execuções de operações da memória. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
+{\em table} & Lista de execuções de operações \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Tabela hash das execu��es criada 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{499 \{}
-\DoxyCodeLine{500     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}; i++)}
-\DoxyCodeLine{501     \{}
-\DoxyCodeLine{502         table[i] = \mbox{\hyperlink{executions_8c_a4c80c06ef32843a9af68abccd166cfaf}{createExecutionNode}}();}
-\DoxyCodeLine{503     \}}
-\DoxyCodeLine{504 }
-\DoxyCodeLine{505     \textcolor{keywordflow}{return} *table;}
-\DoxyCodeLine{506 \}}
+\DoxyCodeLine{01305\ \{}
+\DoxyCodeLine{01306\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{01307\ \ \ \ \ \{}
+\DoxyCodeLine{01308\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01309\ \ \ \ \ \}}
+\DoxyCodeLine{01310\ }
+\DoxyCodeLine{01311\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{01312\ \ \ \ \ \{}
+\DoxyCodeLine{01313\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[i]\ ==\ NULL)}
+\DoxyCodeLine{01314\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01315\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ se\ uma\ posição\ da\ tabela\ estiver\ vazia,\ passa\ para\ a\ próxima}}
+\DoxyCodeLine{01316\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01317\ }
+\DoxyCodeLine{01318\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&table[i]-\/>start);}
+\DoxyCodeLine{01319\ \ \ \ \ \ \ \ \ free(table[i]);}
+\DoxyCodeLine{01320\ \ \ \ \ \ \ \ \ table[i]\ =\ NULL;}
+\DoxyCodeLine{01321\ \ \ \ \ \}}
+\DoxyCodeLine{01322\ }
+\DoxyCodeLine{01323\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01324\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_afe647db2279682c65d3262a7bfaa9ce4}\label{hashing_8h_afe647db2279682c65d3262a7bfaa9ce4}} 
+\Hypertarget{hashing_8h_af32074cf4ae3aede0ed594064a68f768}\label{hashing_8h_af32074cf4ae3aede0ed594064a68f768} 
+\index{hashing.h@{hashing.h}!deleteExecution\_AtTable@{deleteExecution\_AtTable}}
+\index{deleteExecution\_AtTable@{deleteExecution\_AtTable}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{deleteExecution\_AtTable()}{deleteExecution\_AtTable()}}
+{\footnotesize\ttfamily bool delete\+Execution\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
+
+
+
+Remover uma única execução de operação na tabela hash. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+{\em operation\+ID} & Identificador da operação \\
+\hline
+{\em machine\+ID} & Identificador da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00824\ \{}
+\DoxyCodeLine{00825\ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ \mbox{\hyperlink{executions_8c_a0f84c744187d2cc49c9b7dad8e437ca3}{generateHash}}(machineID);}
+\DoxyCodeLine{00826\ }
+\DoxyCodeLine{00827\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL\ ||\ table[index]\ ==\ NULL)}
+\DoxyCodeLine{00828\ \ \ \ \ \{}
+\DoxyCodeLine{00829\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00830\ \ \ \ \ \}}
+\DoxyCodeLine{00831\ }
+\DoxyCodeLine{00832\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ table[index]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}};}
+\DoxyCodeLine{00833\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00834\ }
+\DoxyCodeLine{00835\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ !(current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID\ \&\&\ current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}\ ==\ machineID))\ \textcolor{comment}{//\ procurar\ o\ elemento\ a\ ser\ apagado}}
+\DoxyCodeLine{00836\ \ \ \ \ \{}
+\DoxyCodeLine{00837\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00838\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{00839\ \ \ \ \ \}}
+\DoxyCodeLine{00840\ }
+\DoxyCodeLine{00841\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ não\ foi\ encontrado}}
+\DoxyCodeLine{00842\ \ \ \ \ \{}
+\DoxyCodeLine{00843\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00844\ \ \ \ \ \}}
+\DoxyCodeLine{00845\ }
+\DoxyCodeLine{00846\ \ \ \ \ \textcolor{keywordflow}{if}\ (previous\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ que\ será\ apagado\ é\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00847\ \ \ \ \ \{}
+\DoxyCodeLine{00848\ \ \ \ \ \ \ \ \ table[index]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{00849\ \ \ \ \ \}}
+\DoxyCodeLine{00850\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00851\ \ \ \ \ \{}
+\DoxyCodeLine{00852\ \ \ \ \ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}}\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};\ \textcolor{comment}{//\ desassociar\ o\ elemento\ da\ lista}}
+\DoxyCodeLine{00853\ \ \ \ \ \}}
+\DoxyCodeLine{00854\ }
+\DoxyCodeLine{00855\ \ \ \ \ free(current);}
+\DoxyCodeLine{00856\ \ \ \ \ table[index]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}-\/-\/;}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00858\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00859\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_a29435d054205ffb9c6db28f4d5a8f982}\label{hashing_8h_a29435d054205ffb9c6db28f4d5a8f982} 
+\index{hashing.h@{hashing.h}!deleteExecutions\_ByMachine\_AtTable@{deleteExecutions\_ByMachine\_AtTable}}
+\index{deleteExecutions\_ByMachine\_AtTable@{deleteExecutions\_ByMachine\_AtTable}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{deleteExecutions\_ByMachine\_AtTable()}{deleteExecutions\_ByMachine\_AtTable()}}
+{\footnotesize\ttfamily bool delete\+Executions\+\_\+\+By\+Machine\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
+
+
+
+Remover todas as execuções de operações pelo identificador da máquina na tabela hash. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+{\em machine\+ID} & Identificador da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00911\ \{}
+\DoxyCodeLine{00912\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{00913\ \ \ \ \ \{}
+\DoxyCodeLine{00914\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00915\ \ \ \ \ \}}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00917\ \ \ \ \ \textcolor{keywordtype}{bool}\ deletedAny\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00918\ }
+\DoxyCodeLine{00919\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)\ \textcolor{comment}{//\ percorre\ todas\ as\ posições\ da\ tabela}}
+\DoxyCodeLine{00920\ \ \ \ \ \{}
+\DoxyCodeLine{00921\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[i]\ ==\ NULL\ ||\ table[i]-\/>start\ ==\ NULL)}
+\DoxyCodeLine{00922\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00923\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ se\ a\ posição\ da\ tabela\ estiver\ vazia,\ passa\ para\ a\ próxima}}
+\DoxyCodeLine{00924\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00925\ }
+\DoxyCodeLine{00926\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ deleted;}
+\DoxyCodeLine{00927\ }
+\DoxyCodeLine{00928\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00929\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00930\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ enquanto\ que\ remover,\ significa\ que\ ainda\ existem\ operações\ e\ portanto\ continuará\ a\ remover,\ até\ remover\ todas}}
+\DoxyCodeLine{00931\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ apagar\ execuções\ de\ operações\ associadas\ à\ máquina\ na\ lista}}
+\DoxyCodeLine{00932\ \ \ \ \ \ \ \ \ \ \ \ \ deleted\ =\ \mbox{\hyperlink{executions_8c_aafa6f97715c12c2a5bff7db603c91fce}{deleteExecution\_ByMachine\_AtList}}(\&table[i]-\/>start,\ machineID);}
+\DoxyCodeLine{00933\ }
+\DoxyCodeLine{00934\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (deleted)}
+\DoxyCodeLine{00935\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00936\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ table[i]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}-\/-\/;}
+\DoxyCodeLine{00937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ deletedAny\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00938\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00939\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (deleted);}
+\DoxyCodeLine{00940\ \ \ \ \ \}}
+\DoxyCodeLine{00941\ }
+\DoxyCodeLine{00942\ \ \ \ \ \textcolor{keywordflow}{return}\ deletedAny;}
+\DoxyCodeLine{00943\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_aa9b19f4ac19e88e3aa588ae21cc4c11f}\label{hashing_8h_aa9b19f4ac19e88e3aa588ae21cc4c11f} 
 \index{hashing.h@{hashing.h}!deleteExecutions\_ByOperation\_AtTable@{deleteExecutions\_ByOperation\_AtTable}}
 \index{deleteExecutions\_ByOperation\_AtTable@{deleteExecutions\_ByOperation\_AtTable}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{deleteExecutions\_ByOperation\_AtTable()}{deleteExecutions\_ByOperation\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} delete\+Executions\+\_\+\+By\+Operation\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool delete\+Executions\+\_\+\+By\+Operation\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Remover todas as execu��es pelo identificador da opera��o na tabela. 
+Remover todas as execuções de operações pelo identificador da operação na tabela hash. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
+{\em table} & Tabela hash das execuções de operações \\
 \hline
-{\em operation\+ID} & Identificador da opera��o \\
+{\em operation\+ID} & Identificador da operação \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{578 \{}
-\DoxyCodeLine{579     \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}** current = table;}
-\DoxyCodeLine{580 }
-\DoxyCodeLine{581     \textcolor{keywordtype}{int} index = \mbox{\hyperlink{executions_8c_a8c200281c48846597568efc4e71806c8}{generateHash}}(operationID);}
-\DoxyCodeLine{582     \textcolor{keywordflow}{if} (index <= -\/1)}
-\DoxyCodeLine{583     \{}
-\DoxyCodeLine{584         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{585     \}}
-\DoxyCodeLine{586 }
-\DoxyCodeLine{587     \textcolor{keywordtype}{bool} deleted = \textcolor{keyword}{false};}
-\DoxyCodeLine{588 }
-\DoxyCodeLine{589     \textcolor{keywordflow}{do}}
-\DoxyCodeLine{590     \{}
-\DoxyCodeLine{591         \textcolor{comment}{// enquanto que remover, significa que ainda existe opera��es e portanto continuar� a remover, at� remover todas}}
-\DoxyCodeLine{592         deleted = \mbox{\hyperlink{executions_8c_a3f1c8469fd5be248139fb23655a88787}{deleteExecution\_ByOperation\_AtList}}(\&current[index]-\/>start, operationID);}
-\DoxyCodeLine{593 }
-\DoxyCodeLine{594         \textcolor{keywordflow}{if} (deleted)}
-\DoxyCodeLine{595         \{}
-\DoxyCodeLine{596             current[index]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}-\/-\/;}
-\DoxyCodeLine{597         \}}
-\DoxyCodeLine{598     \} \textcolor{keywordflow}{while} (deleted == \textcolor{keyword}{true});}
-\DoxyCodeLine{599 }
-\DoxyCodeLine{600     \textcolor{keywordflow}{return} deleted;}
-\DoxyCodeLine{601 \}}
+\DoxyCodeLine{00869\ \{}
+\DoxyCodeLine{00870\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{00871\ \ \ \ \ \{}
+\DoxyCodeLine{00872\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00873\ \ \ \ \ \}}
+\DoxyCodeLine{00874\ }
+\DoxyCodeLine{00875\ \ \ \ \ \textcolor{keywordtype}{bool}\ deletedAny\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00876\ }
+\DoxyCodeLine{00877\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)\ \textcolor{comment}{//\ percorre\ todas\ as\ posições\ da\ tabela}}
+\DoxyCodeLine{00878\ \ \ \ \ \{}
+\DoxyCodeLine{00879\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[i]\ ==\ NULL\ ||\ table[i]-\/>start\ ==\ NULL)}
+\DoxyCodeLine{00880\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00881\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ se\ a\ posição\ da\ tabela\ estiver\ vazia,\ passa\ para\ a\ próxima}}
+\DoxyCodeLine{00882\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00883\ }
+\DoxyCodeLine{00884\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ deleted;}
+\DoxyCodeLine{00885\ }
+\DoxyCodeLine{00886\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00887\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00888\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ enquanto\ que\ remover,\ significa\ que\ ainda\ existem\ operações\ e\ portanto\ continuará\ a\ remover,\ até\ remover\ todas}}
+\DoxyCodeLine{00889\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ apagar\ execuções\ de\ operações\ associadas\ à\ operação\ na\ lista}}
+\DoxyCodeLine{00890\ \ \ \ \ \ \ \ \ \ \ \ \ deleted\ =\ \mbox{\hyperlink{executions_8c_a438e8b4241befc4ffd5b55d2affbad8d}{deleteExecution\_ByOperation\_AtList}}(\&table[i]-\/>start,\ operationID);}
+\DoxyCodeLine{00891\ }
+\DoxyCodeLine{00892\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (deleted)}
+\DoxyCodeLine{00893\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00894\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ table[i]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}-\/-\/;}
+\DoxyCodeLine{00895\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ deletedAny\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00896\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00897\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (deleted);}
+\DoxyCodeLine{00898\ \ \ \ \ \}}
+\DoxyCodeLine{00899\ }
+\DoxyCodeLine{00900\ \ \ \ \ \textcolor{keywordflow}{return}\ deletedAny;}
+\DoxyCodeLine{00901\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_abe6834a2be75b22fc1a593753608a024}\label{hashing_8h_abe6834a2be75b22fc1a593753608a024}} 
+\Hypertarget{hashing_8h_abe6834a2be75b22fc1a593753608a024}\label{hashing_8h_abe6834a2be75b22fc1a593753608a024} 
 \index{hashing.h@{hashing.h}!displayExecutions\_AtTable@{displayExecutions\_AtTable}}
 \index{displayExecutions\_AtTable@{displayExecutions\_AtTable}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{displayExecutions\_AtTable()}{displayExecutions\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} display\+Executions\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool display\+Executions\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
 
 
 
-Mostrar a tabela hash com as listas de execu��es na consola. 
-
-
-\begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{687 \{}
-\DoxyCodeLine{688     \textcolor{keywordflow}{if} (table == NULL)}
-\DoxyCodeLine{689     \{}
-\DoxyCodeLine{690         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{691     \}}
-\DoxyCodeLine{692 }
-\DoxyCodeLine{693     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}; i++)}
-\DoxyCodeLine{694     \{}
-\DoxyCodeLine{695         printf(\textcolor{stringliteral}{"{}Lista \%d -\/ N�mero de elementos: \%d\(\backslash\)n"{}}, i + 1, table[i]-\/>numberOfExecutions);}
-\DoxyCodeLine{696         \mbox{\hyperlink{executions_8c_af71ebace66f1a24bf562109b2c037c64}{displayExecutions\_AtList}}(table[i]-\/>start);}
-\DoxyCodeLine{697     \}}
-\DoxyCodeLine{698 }
-\DoxyCodeLine{699     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{700 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a7c503615b2b7aef617ccb9c6ff5cdfc2}\label{hashing_8h_a7c503615b2b7aef617ccb9c6ff5cdfc2}} 
-\index{hashing.h@{hashing.h}!freeExecutions\_Table@{freeExecutions\_Table}}
-\index{freeExecutions\_Table@{freeExecutions\_Table}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{freeExecutions\_Table()}{freeExecutions\_Table()}}
-{\footnotesize\ttfamily void free\+Executions\+\_\+\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
-
-
-
-Libertar a tabela hash de execu��es da mem�ria. 
+Mostrar a tabela hash com as listas de execuções de operações na consola. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em head} & Lista de execu��es \\
+{\em table} & Tabela hash das execuções de operações \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Tabela hash libertada da mem�ria 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{735 \{}
-\DoxyCodeLine{736     \textcolor{keywordflow}{if} (table != NULL)}
-\DoxyCodeLine{737     \{}
-\DoxyCodeLine{738         \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}** table2 = *table;}
-\DoxyCodeLine{739         \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}* current;}
-\DoxyCodeLine{740         \mbox{\hyperlink{struct_execution}{Execution}}* current2;}
-\DoxyCodeLine{741 }
-\DoxyCodeLine{742         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}; i++)}
-\DoxyCodeLine{743         \{}
-\DoxyCodeLine{744             current = table[i];}
-\DoxyCodeLine{745             free(current);}
-\DoxyCodeLine{746         \}}
-\DoxyCodeLine{747     \}}
-\DoxyCodeLine{748 \}}
+\DoxyCodeLine{01228\ \{}
+\DoxyCodeLine{01229\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{01230\ \ \ \ \ \{}
+\DoxyCodeLine{01231\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01232\ \ \ \ \ \}}
+\DoxyCodeLine{01233\ }
+\DoxyCodeLine{01234\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasData\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01235\ }
+\DoxyCodeLine{01236\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{01237\ \ \ \ \ \{}
+\DoxyCodeLine{01238\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[i]\ !=\ NULL\ \&\&\ table[i]-\/>start\ !=\ NULL)}
+\DoxyCodeLine{01239\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01240\ \ \ \ \ \ \ \ \ \ \ \ \ hasData\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01241\ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Lista\ \%d\ -\/\ Número\ de\ elementos:\ \%d\(\backslash\)n"{}},\ i\ +\ 1,\ table[i]-\/>numberOfExecutions);}
+\DoxyCodeLine{01242\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_af71ebace66f1a24bf562109b2c037c64}{displayExecutions\_AtList}}(table[i]-\/>start);}
+\DoxyCodeLine{01243\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01244\ \ \ \ \ \}}
+\DoxyCodeLine{01245\ }
+\DoxyCodeLine{01246\ \ \ \ \ \textcolor{keywordflow}{return}\ hasData;}
+\DoxyCodeLine{01247\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a482e8e08727fd13d388900a6ab98e45d}\label{hashing_8h_a482e8e08727fd13d388900a6ab98e45d}} 
+\Hypertarget{hashing_8h_a0f84c744187d2cc49c9b7dad8e437ca3}\label{hashing_8h_a0f84c744187d2cc49c9b7dad8e437ca3} 
 \index{hashing.h@{hashing.h}!generateHash@{generateHash}}
 \index{generateHash@{generateHash}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{generateHash()}{generateHash()}}
-{\footnotesize\ttfamily int generate\+Hash (\begin{DoxyParamCaption}\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int generate\+Hash (\begin{DoxyParamCaption}\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
 
 
 
-Gerar hash atrav�s de uma fun��o. A fun��o � representada pelo resto da divis�o do identificador da opera��o pelo tamanho da tabela. 
+Gerar hash para adicionar cada execução de operação a uma posição da tabela. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em operation\+ID} & Identificador da opera��o \\
+{\em machine\+ID} & Identificador da máquina \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Valor calculado pela fun��o hash 
+Valor calculado pela função hash 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{531 \{}
-\DoxyCodeLine{532     \textcolor{keywordflow}{return} operationID \% \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};}
-\DoxyCodeLine{533 \}}
+\DoxyCodeLine{00759\ \{}
+\DoxyCodeLine{00760\ \ \ \ \ \textcolor{keywordflow}{return}\ abs(machineID\ -\/\ 1)\ \%\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ \textcolor{comment}{//\ abs\ para\ nunca\ dar\ uma\ posição\ negativa,\ fora\ da\ tabela}}
+\DoxyCodeLine{00761\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3}\label{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3}} 
+\Hypertarget{hashing_8h_acfbe15da2695881716801ae25711322d}\label{hashing_8h_acfbe15da2695881716801ae25711322d} 
+\index{hashing.h@{hashing.h}!getExecutions\_AtTable@{getExecutions\_AtTable}}
+\index{getExecutions\_AtTable@{getExecutions\_AtTable}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{getExecutions\_AtTable()}{getExecutions\_AtTable()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*} get\+Executions\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Obter uma lista com uma cópia de todas as execuções de operações da tabela hash. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A lista de execuções de operações 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{01276\ \{}
+\DoxyCodeLine{01277\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ =\ NULL;}
+\DoxyCodeLine{01278\ }
+\DoxyCodeLine{01279\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{01280\ \ \ \ \ \{}
+\DoxyCodeLine{01281\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01282\ \ \ \ \ \}}
+\DoxyCodeLine{01283\ }
+\DoxyCodeLine{01284\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{01285\ \ \ \ \ \{}
+\DoxyCodeLine{01286\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ table[i]\ !=\ NULL\ ?\ table[i]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ :\ NULL;}
+\DoxyCodeLine{01287\ }
+\DoxyCodeLine{01288\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{01289\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01290\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ =\ \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}));}
+\DoxyCodeLine{01291\ \ \ \ \ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{01292\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01293\ \ \ \ \ \}}
+\DoxyCodeLine{01294\ }
+\DoxyCodeLine{01295\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
+\DoxyCodeLine{01296\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3}\label{hashing_8h_a6c9b801e5a5276639bad0c449566b0a3} 
 \index{hashing.h@{hashing.h}!insertExecution\_AtTable@{insertExecution\_AtTable}}
 \index{insertExecution\_AtTable@{insertExecution\_AtTable}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{insertExecution\_AtTable()}{insertExecution\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ insert\+Execution\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$}]{new }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} insert\+Execution\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{new }\end{DoxyParamCaption})}
 
 
 
-Inserir nova execu��o na tabela hash das execu��es, numa determinada posi��o. 
+Inserir nova execução na tabela hash das execuções de operações, numa determinada posição. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+{\em new} & Nova execução \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Tabela hash das execu��es atualizada 
+A tabela hash das execuções de operações atualizada (ou NULL se não foi possível inserir) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{542 \{}
-\DoxyCodeLine{543     \textcolor{keywordtype}{int} index = \mbox{\hyperlink{executions_8c_a8c200281c48846597568efc4e71806c8}{generateHash}}(new-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}});}
-\DoxyCodeLine{544 }
-\DoxyCodeLine{545     table[index]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}} = \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(table[index]-\/>start, \textcolor{keyword}{new});}
-\DoxyCodeLine{546     table[index]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}++;}
-\DoxyCodeLine{547 }
-\DoxyCodeLine{548     \textcolor{keywordflow}{return} *table;}
-\DoxyCodeLine{549 \}}
+\DoxyCodeLine{00771\ \{}
+\DoxyCodeLine{00772\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_ade482462e6c9fbe78b9134d1d95f996b}{searchExecution\_AtTable}}(table,\ new-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ new-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}})\ !=\ NULL)\ \textcolor{comment}{//\ não\ permitir\ inserir\ uma\ nova\ com\ o\ mesmo\ ID\ de\ operação\ e\ ID\ de\ máquina}}
+\DoxyCodeLine{00773\ \ \ \ \ \{}
+\DoxyCodeLine{00774\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00775\ \ \ \ \ \}}
+\DoxyCodeLine{00776\ }
+\DoxyCodeLine{00777\ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ \mbox{\hyperlink{executions_8c_a0f84c744187d2cc49c9b7dad8e437ca3}{generateHash}}(new-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}});}
+\DoxyCodeLine{00778\ }
+\DoxyCodeLine{00779\ \ \ \ \ \textcolor{keywordflow}{if}\ (table[index]\ ==\ NULL)\ \textcolor{comment}{//\ se\ ainda\ não\ foram\ carregados\ dados,\ a\ posição\ não\ existe}}
+\DoxyCodeLine{00780\ \ \ \ \ \{}
+\DoxyCodeLine{00781\ \ \ \ \ \ \ \ \ table[index]\ =\ \mbox{\hyperlink{executions_8c_a5102fc6b4974369c7e8cd3e9c77d9471}{newExecutionNode}}();}
+\DoxyCodeLine{00782\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[index]\ ==\ NULL)}
+\DoxyCodeLine{00783\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00784\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00785\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00786\ \ \ \ \ \}}
+\DoxyCodeLine{00787\ }
+\DoxyCodeLine{00788\ \ \ \ \ table[index]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ =\ \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(table[index]-\/>start,\ \textcolor{keyword}{new});}
+\DoxyCodeLine{00789\ \ \ \ \ table[index]-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}++;}
+\DoxyCodeLine{00790\ }
+\DoxyCodeLine{00791\ \ \ \ \ \textcolor{keywordflow}{return}\ table;}
+\DoxyCodeLine{00792\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_ae5d4ea413106ade02d7003df3d7c04f1}\label{hashing_8h_ae5d4ea413106ade02d7003df3d7c04f1}} 
-\index{hashing.h@{hashing.h}!loadExecutionsTable@{loadExecutionsTable}}
-\index{loadExecutionsTable@{loadExecutionsTable}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{loadExecutionsTable()}{loadExecutionsTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ load\+Executions\+Table (\begin{DoxyParamCaption}\item[{char $\ast$}]{file\+Name,  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+\Hypertarget{hashing_8h_a5102fc6b4974369c7e8cd3e9c77d9471}\label{hashing_8h_a5102fc6b4974369c7e8cd3e9c77d9471} 
+\index{hashing.h@{hashing.h}!newExecutionNode@{newExecutionNode}}
+\index{newExecutionNode@{newExecutionNode}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{newExecutionNode()}{newExecutionNode()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*} new\+Execution\+Node (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
 
 
-Carrega dados das execu��es de um ficheiro CSV para uma tabela hash em mem�ria. 
+Criar nó vazio para uma posição da tabela hash das execuções de operações. 
+
+\begin{DoxyReturn}{Retorna}
+Nó vazio da tabela hash das execuções de operações criado 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00711\ \{}
+\DoxyCodeLine{00712\ \ \ \ \ \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}*\ node\ =\ malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_execution_node}{ExecutionNode}}));}
+\DoxyCodeLine{00713\ \ \ \ \ \textcolor{keywordflow}{if}\ (node\ ==\ NULL)}
+\DoxyCodeLine{00714\ \ \ \ \ \{}
+\DoxyCodeLine{00715\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00716\ \ \ \ \ \}}
+\DoxyCodeLine{00717\ }
+\DoxyCodeLine{00718\ \ \ \ \ node-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ =\ NULL;}
+\DoxyCodeLine{00719\ \ \ \ \ node-\/>\mbox{\hyperlink{struct_execution_node_ab1f76925bf29b8f0f5c7f0702eaeb737}{numberOfExecutions}}\ =\ 0;}
+\DoxyCodeLine{00720\ }
+\DoxyCodeLine{00721\ \ \ \ \ \textcolor{keywordflow}{return}\ node;}
+\DoxyCodeLine{00722\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_a9acd6a9b4c29cf2cedce3e0b33c8edf0}\label{hashing_8h_a9acd6a9b4c29cf2cedce3e0b33c8edf0} 
+\index{hashing.h@{hashing.h}!newExecutionsTable\_Empty@{newExecutionsTable\_Empty}}
+\index{newExecutionsTable\_Empty@{newExecutionsTable\_Empty}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{newExecutionsTable\_Empty()}{newExecutionsTable\_Empty()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} new\+Executions\+Table\+\_\+\+Empty (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Criar tabela hash das execuções de operações vazia. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A tabela hash das execuções de operações criada 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00731\ \{}
+\DoxyCodeLine{00732\ \ \ \ \ \textcolor{comment}{//\ inicializar\ cada\ posição\ da\ tabela\ hash\ com\ um\ nó\ vazio}}
+\DoxyCodeLine{00733\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{00734\ \ \ \ \ \{}
+\DoxyCodeLine{00735\ \ \ \ \ \ \ \ \ table[i]\ =\ \mbox{\hyperlink{executions_8c_a5102fc6b4974369c7e8cd3e9c77d9471}{newExecutionNode}}();}
+\DoxyCodeLine{00736\ }
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (table[i]\ ==\ NULL)\ \textcolor{comment}{//\ se\ falhou\ ao\ alocar\ memória,\ liberta\ a\ memória\ previamente\ alocada}}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00739\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ i;\ j++)}
+\DoxyCodeLine{00740\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00741\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ free(table[j]);}
+\DoxyCodeLine{00742\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ table[j]\ =\ NULL;}
+\DoxyCodeLine{00743\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00744\ }
+\DoxyCodeLine{00745\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00746\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00747\ \ \ \ \ \}}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ \ \ \ \ \textcolor{keywordflow}{return}\ table;}
+\DoxyCodeLine{00750\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_adf710bdb92bbe2170db1f3f6ffaf9f48}\label{hashing_8h_adf710bdb92bbe2170db1f3f6ffaf9f48} 
+\index{hashing.h@{hashing.h}!readExecutions\_AtTable\_Binary@{readExecutions\_AtTable\_Binary}}
+\index{readExecutions\_AtTable\_Binary@{readExecutions\_AtTable\_Binary}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{readExecutions\_AtTable\_Binary()}{readExecutions\_AtTable\_Binary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} read\+Executions\+\_\+\+At\+Table\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Ler de ficheiro binário, os registos de todas as execuções de operações para a tabela hash. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em file\+Name} & Nome do ficheiro para ler a lista \\
+\hline
+{\em table} & Tabela hash de execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A tabela hash de execuções de operações 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{01062\ \{}
+\DoxyCodeLine{01063\ \ \ \ \ \textcolor{comment}{//\ iniciar\ tabela\ hash\ vazia}}
+\DoxyCodeLine{01064\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_a9acd6a9b4c29cf2cedce3e0b33c8edf0}{newExecutionsTable\_Empty}}(table)\ ==\ NULL)}
+\DoxyCodeLine{01065\ \ \ \ \ \{}
+\DoxyCodeLine{01066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01067\ \ \ \ \ \}}
+\DoxyCodeLine{01068\ }
+\DoxyCodeLine{01069\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ list\ =\ \mbox{\hyperlink{executions_8c_a03851cfbc91adb286f0970974fca4906}{readExecutions\_AtList\_Binary}}(fileName);}
+\DoxyCodeLine{01070\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ list;}
+\DoxyCodeLine{01071\ }
+\DoxyCodeLine{01072\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)\ \textcolor{comment}{//\ enquanto\ que\ houver\ dados\ na\ lista,\ guarda-\/os\ na\ tabela}}
+\DoxyCodeLine{01073\ \ \ \ \ \{}
+\DoxyCodeLine{01074\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}});}
+\DoxyCodeLine{01075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (execution\ ==\ NULL)}
+\DoxyCodeLine{01076\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01077\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&list);}
+\DoxyCodeLine{01078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01080\ }
+\DoxyCodeLine{01081\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01082\ }
+\DoxyCodeLine{01083\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{01084\ \ \ \ \ \}}
+\DoxyCodeLine{01085\ }
+\DoxyCodeLine{01086\ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&list);}
+\DoxyCodeLine{01087\ }
+\DoxyCodeLine{01088\ \ \ \ \ \textcolor{keywordflow}{return}\ table;}
+\DoxyCodeLine{01089\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_a8a107e9c62605d1825ecc0bfc53297db}\label{hashing_8h_a8a107e9c62605d1825ecc0bfc53297db} 
+\index{hashing.h@{hashing.h}!readExecutions\_AtTable\_Example@{readExecutions\_AtTable\_Example}}
+\index{readExecutions\_AtTable\_Example@{readExecutions\_AtTable\_Example}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{readExecutions\_AtTable\_Example()}{readExecutions\_AtTable\_Example()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} read\+Executions\+\_\+\+At\+Table\+\_\+\+Example (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Ler tabela hash de execuções de operações a partir do código. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A tabela hash de execuções de operações 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00952\ \{}
+\DoxyCodeLine{00953\ \ \ \ \ \textcolor{comment}{//\ iniciar\ tabela\ hash\ vazia}}
+\DoxyCodeLine{00954\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_a9acd6a9b4c29cf2cedce3e0b33c8edf0}{newExecutionsTable\_Empty}}(table)\ ==\ NULL)}
+\DoxyCodeLine{00955\ \ \ \ \ \{}
+\DoxyCodeLine{00956\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00957\ \ \ \ \ \}}
+\DoxyCodeLine{00958\ }
+\DoxyCodeLine{00959\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ execution\ =\ NULL;}
+\DoxyCodeLine{00960\ }
+\DoxyCodeLine{00961\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 1\ (armário)}}
+\DoxyCodeLine{00962\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(1,\ 1,\ 5);}
+\DoxyCodeLine{00963\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00964\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(1,\ 2,\ 7);}
+\DoxyCodeLine{00965\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00966\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(2,\ 3,\ 5);}
+\DoxyCodeLine{00967\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00968\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(2,\ 4,\ 7);}
+\DoxyCodeLine{00969\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00970\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(3,\ 5,\ 2);}
+\DoxyCodeLine{00971\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00972\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(3,\ 6,\ 3);}
+\DoxyCodeLine{00973\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00974\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(4,\ 6,\ 3);}
+\DoxyCodeLine{00975\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00976\ }
+\DoxyCodeLine{00977\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 2\ (banco)}}
+\DoxyCodeLine{00978\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(5,\ 1,\ 1);}
+\DoxyCodeLine{00979\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00980\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(5,\ 2,\ 2);}
+\DoxyCodeLine{00981\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00982\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(6,\ 6,\ 1);}
+\DoxyCodeLine{00983\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00984\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(7,\ 3,\ 2);}
+\DoxyCodeLine{00985\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00986\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(7,\ 4,\ 3);}
+\DoxyCodeLine{00987\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00988\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(8,\ 5,\ 2);}
+\DoxyCodeLine{00989\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00990\ }
+\DoxyCodeLine{00991\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 3\ (estante)}}
+\DoxyCodeLine{00992\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(9,\ 1,\ 2);}
+\DoxyCodeLine{00993\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00994\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(9,\ 2,\ 3);}
+\DoxyCodeLine{00995\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00996\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(10,\ 3,\ 2);}
+\DoxyCodeLine{00997\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{00998\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(10,\ 4,\ 3);}
+\DoxyCodeLine{00999\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01000\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(11,\ 5,\ 3);}
+\DoxyCodeLine{01001\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01002\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(12,\ 6,\ 4);}
+\DoxyCodeLine{01003\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01004\ }
+\DoxyCodeLine{01005\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 4\ (cadeira)}}
+\DoxyCodeLine{01006\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(13,\ 1,\ 1);}
+\DoxyCodeLine{01007\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01008\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(13,\ 2,\ 2);}
+\DoxyCodeLine{01009\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01010\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(14,\ 3,\ 1);}
+\DoxyCodeLine{01011\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01012\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(14,\ 4,\ 3);}
+\DoxyCodeLine{01013\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01014\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(15,\ 6,\ 2);}
+\DoxyCodeLine{01015\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01016\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(16,\ 5,\ 1);}
+\DoxyCodeLine{01017\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01018\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(16,\ 6,\ 2);}
+\DoxyCodeLine{01019\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01020\ }
+\DoxyCodeLine{01021\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 5\ (mesa)}}
+\DoxyCodeLine{01022\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(17,\ 1,\ 2);}
+\DoxyCodeLine{01023\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01024\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(17,\ 2,\ 3);}
+\DoxyCodeLine{01025\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01026\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(18,\ 3,\ 2);}
+\DoxyCodeLine{01027\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01028\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(18,\ 4,\ 3);}
+\DoxyCodeLine{01029\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01030\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(18,\ 6,\ 5);}
+\DoxyCodeLine{01031\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01032\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(19,\ 6,\ 3);}
+\DoxyCodeLine{01033\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01034\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(20,\ 5,\ 2);}
+\DoxyCodeLine{01035\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01036\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(20,\ 6,\ 3);}
+\DoxyCodeLine{01037\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01038\ }
+\DoxyCodeLine{01039\ \ \ \ \ \textcolor{comment}{//\ execuções\ de\ operações\ do\ trabalho\ 6\ (porta)}}
+\DoxyCodeLine{01040\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(21,\ 1,\ 2);}
+\DoxyCodeLine{01041\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01042\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(21,\ 2,\ 3);}
+\DoxyCodeLine{01043\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01044\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(22,\ 3,\ 3);}
+\DoxyCodeLine{01045\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01046\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(22,\ 4,\ 5);}
+\DoxyCodeLine{01047\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01048\ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(23,\ 5,\ 3);}
+\DoxyCodeLine{01049\ \ \ \ \ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution);}
+\DoxyCodeLine{01050\ }
+\DoxyCodeLine{01051\ \ \ \ \ \textcolor{keywordflow}{return}\ table;\ \textcolor{comment}{//\ 39\ execuções\ de\ operações}}
+\DoxyCodeLine{01052\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_a08601dd57b85047b805b8c9bd3fd396a}\label{hashing_8h_a08601dd57b85047b805b8c9bd3fd396a} 
+\index{hashing.h@{hashing.h}!readExecutions\_AtTable\_Text@{readExecutions\_AtTable\_Text}}
+\index{readExecutions\_AtTable\_Text@{readExecutions\_AtTable\_Text}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{readExecutions\_AtTable\_Text()}{readExecutions\_AtTable\_Text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} read\+Executions\+\_\+\+At\+Table\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Carregar dados das execuções de operações um ficheiro .csv para uma tabela hash em memória. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em file\+Name} & Nome do ficheiro \\
 \hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-A tabela hash de execu��es do ficheiro CSV 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{461 \{}
-\DoxyCodeLine{462     \textcolor{keywordtype}{char} line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
-\DoxyCodeLine{463     \textcolor{keywordtype}{int} a = 0, b = 0, c = 0;}
-\DoxyCodeLine{464 }
-\DoxyCodeLine{465     \mbox{\hyperlink{struct_execution}{Execution}}* execution = NULL;}
-\DoxyCodeLine{466 }
-\DoxyCodeLine{467     FILE* file = fopen(fileName, \textcolor{stringliteral}{"{}r"{}});}
-\DoxyCodeLine{468     \textcolor{keywordflow}{if} (file == NULL)}
-\DoxyCodeLine{469     \{}
-\DoxyCodeLine{470         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{471     \}}
-\DoxyCodeLine{472 }
-\DoxyCodeLine{473     \textcolor{comment}{// iniciar tabela hash vazia}}
-\DoxyCodeLine{474     *table = \mbox{\hyperlink{executions_8c_a0001c4cf520ad185db5413445b1e461a}{createExecutionsTable}}(table);}
-\DoxyCodeLine{475 }
-\DoxyCodeLine{476     \textcolor{keywordflow}{while} (!feof(file))}
-\DoxyCodeLine{477     \{}
-\DoxyCodeLine{478         \textcolor{keywordflow}{if} (fgets(line, \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}, file) != NULL)}
-\DoxyCodeLine{479         \{}
-\DoxyCodeLine{480             \textcolor{comment}{// exemplo: 1;1;1}}
-\DoxyCodeLine{481             sscanf(line, \textcolor{stringliteral}{"{}\%d;\%d;\%d"{}}, \&a, \&b, \&c);}
-\DoxyCodeLine{482 }
-\DoxyCodeLine{483             execution = \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(a, b, c);}
-\DoxyCodeLine{484             *table = \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table, execution);}
-\DoxyCodeLine{485         \}}
-\DoxyCodeLine{486     \}}
-\DoxyCodeLine{487     fclose(file);}
-\DoxyCodeLine{488 }
-\DoxyCodeLine{489     \textcolor{keywordflow}{return} *table;}
-\DoxyCodeLine{490 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a34f3703871bfdbbca009e8d1f16f70d3}\label{hashing_8h_a34f3703871bfdbbca009e8d1f16f70d3}} 
-\index{hashing.h@{hashing.h}!readExecutions\_AtTable@{readExecutions\_AtTable}}
-\index{readExecutions\_AtTable@{readExecutions\_AtTable}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{readExecutions\_AtTable()}{readExecutions\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$ read\+Executions\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
-
-
-
-Armazenar os registos de todas as listas de execu��es na tabela hash, em ficheiro bin�rio. 
-
-Ler de ficheiro bin�rio, os registos de todas as execu��es para a tabela hash 
-\begin{DoxyParams}{Parâmetros}
-{\em file\+Name} & Nome do ficheiro para ler a lista \\
+{\em table} & Tabela hash de execuções de operações \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Tabela hash de execu��ess 
+A tabela hash de execuções de operações do ficheiro .csv 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{652 \{}
-\DoxyCodeLine{653     FILE* file = NULL;}
-\DoxyCodeLine{654 }
-\DoxyCodeLine{655     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}rb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{656     \{}
-\DoxyCodeLine{657         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{658     \}}
-\DoxyCodeLine{659 }
-\DoxyCodeLine{660     \mbox{\hyperlink{struct_execution}{Execution}}* execution = NULL;}
-\DoxyCodeLine{661     \mbox{\hyperlink{struct_execution}{Execution}}* list = NULL;}
-\DoxyCodeLine{662     list = \mbox{\hyperlink{executions_8c_ac243dbf8dd9253190d63d7523d403c42}{readExecutions\_AtList}}(fileName);}
-\DoxyCodeLine{663 }
-\DoxyCodeLine{664     \textcolor{keywordflow}{if} (list == NULL) \textcolor{comment}{// erro ao ler dados do ficheiro}}
-\DoxyCodeLine{665     \{}
-\DoxyCodeLine{666         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{667     \}}
-\DoxyCodeLine{668 }
-\DoxyCodeLine{669     \textcolor{keywordflow}{while} (list != NULL) \textcolor{comment}{// enquanto que houver dados na lista, guarda-\/os na tabela}}
-\DoxyCodeLine{670     \{}
-\DoxyCodeLine{671         execution = \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(list-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, list-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, list-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}});}
-\DoxyCodeLine{672         *table = \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table, execution);}
-\DoxyCodeLine{673 }
-\DoxyCodeLine{674         list = list-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{675     \}}
-\DoxyCodeLine{676 }
-\DoxyCodeLine{677     \textcolor{keywordflow}{return} *table;}
-\DoxyCodeLine{678 \}}
+\DoxyCodeLine{01099\ \{}
+\DoxyCodeLine{01100\ \ \ \ \ \textcolor{comment}{//\ iniciar\ tabela\ hash\ vazia}}
+\DoxyCodeLine{01101\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_a9acd6a9b4c29cf2cedce3e0b33c8edf0}{newExecutionsTable\_Empty}}(table)\ ==\ NULL)}
+\DoxyCodeLine{01102\ \ \ \ \ \{}
+\DoxyCodeLine{01103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01104\ \ \ \ \ \}}
+\DoxyCodeLine{01105\ }
+\DoxyCodeLine{01106\ \ \ \ \ FILE*\ file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{01107\ \ \ \ \ \textcolor{keywordflow}{if}\ (file\ ==\ NULL)}
+\DoxyCodeLine{01108\ \ \ \ \ \{}
+\DoxyCodeLine{01109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01110\ \ \ \ \ \}}
+\DoxyCodeLine{01111\ }
+\DoxyCodeLine{01112\ \ \ \ \ \textcolor{keywordtype}{char}\ line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{01113\ \ \ \ \ \textcolor{keywordtype}{int}\ operationID\ =\ 0;}
+\DoxyCodeLine{01114\ \ \ \ \ \textcolor{keywordtype}{int}\ machineID\ =\ 0;}
+\DoxyCodeLine{01115\ \ \ \ \ \textcolor{keywordtype}{int}\ runtime\ =\ 0;}
+\DoxyCodeLine{01116\ }
+\DoxyCodeLine{01117\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ execution\ =\ NULL;}
+\DoxyCodeLine{01118\ }
+\DoxyCodeLine{01119\ \ \ \ \ \textcolor{keywordflow}{while}\ (fgets(line,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ file)\ !=\ NULL)}
+\DoxyCodeLine{01120\ \ \ \ \ \{}
+\DoxyCodeLine{01121\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sscanf(line,\ \textcolor{stringliteral}{"{}\%d;\%d;\%d"{}},\ \&operationID,\ \&machineID,\ \&runtime)\ ==\ 3\ \&\&\ runtime\ >\ 0)\ \textcolor{comment}{//\ ignora\ o\ cabeçalho\ do\ .csv}}
+\DoxyCodeLine{01122\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01123\ \ \ \ \ \ \ \ \ \ \ \ \ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(operationID,\ machineID,\ runtime);}
+\DoxyCodeLine{01124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (execution\ ==\ NULL)}
+\DoxyCodeLine{01125\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fclose(file);}
+\DoxyCodeLine{01127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01128\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01129\ }
+\DoxyCodeLine{01130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(table,\ execution)\ ==\ NULL)}
+\DoxyCodeLine{01131\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ free(execution);\ \textcolor{comment}{//\ linha\ repetida\ no\ ficheiro}}
+\DoxyCodeLine{01133\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01134\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01135\ \ \ \ \ \}}
+\DoxyCodeLine{01136\ }
+\DoxyCodeLine{01137\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{01138\ }
+\DoxyCodeLine{01139\ \ \ \ \ \textcolor{keywordflow}{return}\ table;}
+\DoxyCodeLine{01140\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b}\label{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b}} 
+\Hypertarget{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b}\label{hashing_8h_ade482462e6c9fbe78b9134d1d95f996b} 
 \index{hashing.h@{hashing.h}!searchExecution\_AtTable@{searchExecution\_AtTable}}
 \index{searchExecution\_AtTable@{searchExecution\_AtTable}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{searchExecution\_AtTable()}{searchExecution\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution}{Execution}} $\ast$ search\+Execution\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*} search\+Execution\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
 
 
 
-Procurar por uma execu��o na tabela hash. 
+Procurar por uma execução na tabela hash. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
+{\em table} & Tabela hash das execuções de operações \\
 \hline
-{\em operation\+ID} & Identificador da opera��o \\
+{\em operation\+ID} & Identificador da operação \\
 \hline
-{\em machine\+ID} & Identificador da m�quina \\
+{\em machine\+ID} & Identificador da máquina \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Execu��o encontrada ou retorna nulo se n�o encontrar 
+Execução encontrada ou retorna nulo se não encontrar 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{711 \{}
-\DoxyCodeLine{712     \textcolor{keywordflow}{if} (table == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{713     \{}
-\DoxyCodeLine{714         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{715     \}}
-\DoxyCodeLine{716 }
-\DoxyCodeLine{717     \textcolor{keywordtype}{int} index = \mbox{\hyperlink{executions_8c_a8c200281c48846597568efc4e71806c8}{generateHash}}(operationID);}
-\DoxyCodeLine{718     \mbox{\hyperlink{struct_execution}{Execution}}* search = \mbox{\hyperlink{executions_8c_ac992cca7f2da24cbd1b940efce93a06e}{searchExecution\_AtList}}(table[index]-\/>start, operationID, machineID);}
-\DoxyCodeLine{719 }
-\DoxyCodeLine{720     \textcolor{keywordflow}{if} (search == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{721     \{}
-\DoxyCodeLine{722         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{723     \}}
-\DoxyCodeLine{724 }
-\DoxyCodeLine{725     \textcolor{keywordflow}{return} search;}
-\DoxyCodeLine{726 \}}
+\DoxyCodeLine{01258\ \{}
+\DoxyCodeLine{01259\ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ \mbox{\hyperlink{executions_8c_a0f84c744187d2cc49c9b7dad8e437ca3}{generateHash}}(machineID);}
+\DoxyCodeLine{01260\ }
+\DoxyCodeLine{01261\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL\ ||\ table[index]\ ==\ NULL)}
+\DoxyCodeLine{01262\ \ \ \ \ \{}
+\DoxyCodeLine{01263\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{01264\ \ \ \ \ \}}
+\DoxyCodeLine{01265\ }
+\DoxyCodeLine{01266\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{executions_8c_ad42fe2e5843d940565f017ad23d2b4cc}{getExecution\_AtList}}(table[index]-\/>start,\ operationID,\ machineID);}
+\DoxyCodeLine{01267\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_a2402b39f2448988448bf820534f21758}\label{hashing_8h_a2402b39f2448988448bf820534f21758}} 
+\Hypertarget{hashing_8h_a81a3464a32ce6443cd325ec8b2c866d4}\label{hashing_8h_a81a3464a32ce6443cd325ec8b2c866d4} 
 \index{hashing.h@{hashing.h}!updateRuntime\_ByOperation\_AtTable@{updateRuntime\_ByOperation\_AtTable}}
 \index{updateRuntime\_ByOperation\_AtTable@{updateRuntime\_ByOperation\_AtTable}!hashing.h@{hashing.h}}
 \doxysubsubsection{\texorpdfstring{updateRuntime\_ByOperation\_AtTable()}{updateRuntime\_ByOperation\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} update\+Runtime\+\_\+\+By\+Operation\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$$\ast$}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID,  }\item[{int}]{runtime }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool update\+Runtime\+\_\+\+By\+Operation\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID,  }\item[{int}]{runtime }\end{DoxyParamCaption})}
 
 
 
-Atualizar as unidades de tempo necess�rias para a execu��o de uma opera��o na tabela hash. 
+Atualizar as unidades de tempo necessárias para a execução de uma operação na tabela hash. 
 
 
 \begin{DoxyParams}{Parâmetros}
-{\em table} & Tabela hash das execu��es \\
+{\em table} & Tabela hash das execuções de operações \\
 \hline
-{\em operation\+ID} & Identificador da opera��o \\
+{\em operation\+ID} & Identificador da operação \\
 \hline
-{\em machine\+ID} & Identificador da m�quina \\
+{\em machine\+ID} & Identificador da máquina \\
 \hline
 {\em runtime} & Unidades de tempo \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{561 \{}
-\DoxyCodeLine{562     \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}** current = table;}
-\DoxyCodeLine{563 }
-\DoxyCodeLine{564     \textcolor{keywordtype}{int} index = \mbox{\hyperlink{executions_8c_a8c200281c48846597568efc4e71806c8}{generateHash}}(operationID);}
-\DoxyCodeLine{565     \textcolor{keywordtype}{bool} updated = \mbox{\hyperlink{executions_8c_aa707b2d78dce25e19aff4d2a2ce77c36}{updateRuntime\_AtList}}(\&current[index]-\/>start, operationID, machineID, runtime);}
-\DoxyCodeLine{566 }
-\DoxyCodeLine{567     \textcolor{keywordflow}{return} updated;}
-\DoxyCodeLine{568 \}}
+\DoxyCodeLine{00804\ \{}
+\DoxyCodeLine{00805\ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ \mbox{\hyperlink{executions_8c_a0f84c744187d2cc49c9b7dad8e437ca3}{generateHash}}(machineID);}
+\DoxyCodeLine{00806\ }
+\DoxyCodeLine{00807\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL\ ||\ table[index]\ ==\ NULL)}
+\DoxyCodeLine{00808\ \ \ \ \ \{}
+\DoxyCodeLine{00809\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00810\ \ \ \ \ \}}
+\DoxyCodeLine{00811\ }
+\DoxyCodeLine{00812\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{executions_8c_ac8b082dfff8178f6747ba545c582ad0a}{updateRuntime\_AtList}}(\&table[index]-\/>start,\ operationID,\ machineID,\ runtime);}
+\DoxyCodeLine{00813\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{hashing_8h_aefd476173ba3d625348e353c22707c36}\label{hashing_8h_aefd476173ba3d625348e353c22707c36}} 
-\index{hashing.h@{hashing.h}!writeExecutions\_AtTable@{writeExecutions\_AtTable}}
-\index{writeExecutions\_AtTable@{writeExecutions\_AtTable}!hashing.h@{hashing.h}}
-\doxysubsubsection{\texorpdfstring{writeExecutions\_AtTable()}{writeExecutions\_AtTable()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} write\+Executions\+\_\+\+At\+Table (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} $\ast$}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+\Hypertarget{hashing_8h_a04900c950740424d0cfa20f57206e88a}\label{hashing_8h_a04900c950740424d0cfa20f57206e88a} 
+\index{hashing.h@{hashing.h}!writeExecutions\_AtTable\_Binary@{writeExecutions\_AtTable\_Binary}}
+\index{writeExecutions\_AtTable\_Binary@{writeExecutions\_AtTable\_Binary}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{writeExecutions\_AtTable\_Binary()}{writeExecutions\_AtTable\_Binary()}}
+{\footnotesize\ttfamily bool write\+Executions\+\_\+\+At\+Table\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
 
 
 
-Armazenar os registos de todas as listas de execu��es na tabela hash, em ficheiro bin�rio. 
+Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro binário. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em file\+Name} & Nome do ficheiro para armazenar os registos \\
 \hline
-{\em head} & Lista de execu��es \\
+{\em table} & Tabela hash de execuções de operações \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{611 \{}
-\DoxyCodeLine{612     \textcolor{keywordflow}{if} (table == NULL) \textcolor{comment}{// se tabela est� vazia}}
-\DoxyCodeLine{613     \{}
-\DoxyCodeLine{614         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{615     \}}
-\DoxyCodeLine{616 }
-\DoxyCodeLine{617     FILE* file = NULL;}
-\DoxyCodeLine{618     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}wb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{619     \{}
-\DoxyCodeLine{620         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{621     \}}
-\DoxyCodeLine{622 }
-\DoxyCodeLine{623     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}; i++)}
-\DoxyCodeLine{624     \{}
-\DoxyCodeLine{625         \mbox{\hyperlink{struct_execution}{Execution}}* current = table[i]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}};}
-\DoxyCodeLine{626         \mbox{\hyperlink{struct_file_execution}{FileExecution}} currentInFile; \textcolor{comment}{// � a mesma estrutura mas sem o campo *next, uma vez que esse campo n�o � armazenado no ficheiro}}
-\DoxyCodeLine{627 }
-\DoxyCodeLine{628         \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{629         \{}
-\DoxyCodeLine{630             currentInFile.\mbox{\hyperlink{struct_file_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}} = current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
-\DoxyCodeLine{631             currentInFile.\mbox{\hyperlink{struct_file_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}} = current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}};}
-\DoxyCodeLine{632             currentInFile.\mbox{\hyperlink{struct_file_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}} = current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
-\DoxyCodeLine{633             fwrite(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_execution}{FileExecution}}), 1, file); \textcolor{comment}{// guarda cada registo da lista no ficheiro}}
-\DoxyCodeLine{634 }
-\DoxyCodeLine{635             current = current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{636         \}}
-\DoxyCodeLine{637     \}}
-\DoxyCodeLine{638 }
-\DoxyCodeLine{639     fclose(file);}
-\DoxyCodeLine{640 }
-\DoxyCodeLine{641     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{642 \}}
+\DoxyCodeLine{01150\ \{}
+\DoxyCodeLine{01151\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{01152\ \ \ \ \ \{}
+\DoxyCodeLine{01153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01154\ \ \ \ \ \}}
+\DoxyCodeLine{01155\ }
+\DoxyCodeLine{01156\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{01157\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}wb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{01158\ \ \ \ \ \{}
+\DoxyCodeLine{01159\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01160\ \ \ \ \ \}}
+\DoxyCodeLine{01161\ }
+\DoxyCodeLine{01162\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{01163\ \ \ \ \ \{}
+\DoxyCodeLine{01164\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ table[i]\ !=\ NULL\ ?\ table[i]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ :\ NULL;}
+\DoxyCodeLine{01165\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_file_execution}{FileExecution}}\ currentInFile;\ \textcolor{comment}{//\ é\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ não\ é\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01167\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{01168\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01169\ \ \ \ \ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ =\ current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
+\DoxyCodeLine{01170\ \ \ \ \ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}\ =\ current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}};}
+\DoxyCodeLine{01171\ \ \ \ \ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}\ =\ current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
+\DoxyCodeLine{01172\ \ \ \ \ \ \ \ \ \ \ \ \ fwrite(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_execution}{FileExecution}}),\ 1,\ file);\ \textcolor{comment}{//\ guarda\ cada\ registo\ da\ lista\ no\ ficheiro}}
+\DoxyCodeLine{01173\ }
+\DoxyCodeLine{01174\ \ \ \ \ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{01175\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01176\ \ \ \ \ \}}
+\DoxyCodeLine{01177\ }
+\DoxyCodeLine{01178\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{01179\ }
+\DoxyCodeLine{01180\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01181\ \}}
+
+\end{DoxyCode}
+\Hypertarget{hashing_8h_adfa6166b3bf299df4344e5efa2d08a36}\label{hashing_8h_adfa6166b3bf299df4344e5efa2d08a36} 
+\index{hashing.h@{hashing.h}!writeExecutions\_AtTable\_Text@{writeExecutions\_AtTable\_Text}}
+\index{writeExecutions\_AtTable\_Text@{writeExecutions\_AtTable\_Text}!hashing.h@{hashing.h}}
+\doxysubsubsection{\texorpdfstring{writeExecutions\_AtTable\_Text()}{writeExecutions\_AtTable\_Text()}}
+{\footnotesize\ttfamily bool write\+Executions\+\_\+\+At\+Table\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*}}]{table\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Armazenar os registos de todas as listas de execuções de operações na tabela hash, em ficheiro .csv. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em file\+Name} & Nome do ficheiro para armazenar os registos \\
+\hline
+{\em table} & Tabela hash das execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{01191\ \{}
+\DoxyCodeLine{01192\ \ \ \ \ \textcolor{keywordflow}{if}\ (table\ ==\ NULL)}
+\DoxyCodeLine{01193\ \ \ \ \ \{}
+\DoxyCodeLine{01194\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01195\ \ \ \ \ \}}
+\DoxyCodeLine{01196\ }
+\DoxyCodeLine{01197\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{01198\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}w"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{01199\ \ \ \ \ \{}
+\DoxyCodeLine{01200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01201\ \ \ \ \ \}}
+\DoxyCodeLine{01202\ }
+\DoxyCodeLine{01203\ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}ID\ da\ Operação;ID\ da\ Máquina;Tempo\ de\ Execução\(\backslash\)n"{}});\ \textcolor{comment}{//\ escreve\ o\ cabeçalho\ do\ .csv}}
+\DoxyCodeLine{01204\ }
+\DoxyCodeLine{01205\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}};\ i++)}
+\DoxyCodeLine{01206\ \ \ \ \ \{}
+\DoxyCodeLine{01207\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ table[i]\ !=\ NULL\ ?\ table[i]-\/>\mbox{\hyperlink{struct_execution_node_aa95a151910734e9c0dd67a2912c2621c}{start}}\ :\ NULL;}
+\DoxyCodeLine{01208\ }
+\DoxyCodeLine{01209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{01210\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01211\ \ \ \ \ \ \ \ \ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}\%d;\%d;\%d\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}});}
+\DoxyCodeLine{01212\ \ \ \ \ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{01213\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01214\ \ \ \ \ \}}
+\DoxyCodeLine{01215\ }
+\DoxyCodeLine{01216\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{01217\ }
+\DoxyCodeLine{01218\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01219\ \}}
 
 \end{DoxyCode}

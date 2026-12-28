@@ -1,9 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.3"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Flexible Job Shop Problem: ReferÃªncia Ã  estrutura Execution</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
@@ -30,10 +30,10 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Gerado por Doxygen 1.9.3 -->
+<!-- Gerado por Doxygen 1.9.8 -->
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-var searchBox = new SearchBox("searchBox", "search",'Localizar','.html');
+var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
 <script type="text/javascript" src="menudata.js"></script>
@@ -56,9 +56,16 @@ $(function() {
 
 <!-- iframe showing the search results (closed by default) -->
 <div id="MSearchResultsWindow">
-<iframe src="javascript:void(0)" frameborder="0" 
-        name="MSearchResults" id="MSearchResults">
-</iframe>
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
 </div>
 
 </div><!-- top -->
@@ -69,27 +76,27 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Estrutura de dados para representar a lista das execuções das operações em máquinas (em memória)  
+<p>Estrutura de dados para representar a lista de execuÃ§Ãµes de operaÃ§Ãµes em mÃ¡quinas (em memÃ³ria)  
  <a href="struct_execution.html#details">Mais...</a></p>
 
 <p><code>#include &lt;<a class="el" href="data-types_8h_source.html">data-types.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Campos de Dados</h2></td></tr>
-<tr class="memitem:a0be948f2b8f4cdb1a8527811a08ecfd5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a></td></tr>
+<tr class="memitem:a0be948f2b8f4cdb1a8527811a08ecfd5" id="r_a0be948f2b8f4cdb1a8527811a08ecfd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a></td></tr>
 <tr class="separator:a0be948f2b8f4cdb1a8527811a08ecfd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae0b5e7043ba4f62c59a7a67c2c1c440c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a></td></tr>
+<tr class="memitem:ae0b5e7043ba4f62c59a7a67c2c1c440c" id="r_ae0b5e7043ba4f62c59a7a67c2c1c440c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a></td></tr>
 <tr class="separator:ae0b5e7043ba4f62c59a7a67c2c1c440c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6885fec41faff728c1e6173cfb69e81f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a></td></tr>
+<tr class="memitem:a6885fec41faff728c1e6173cfb69e81f" id="r_a6885fec41faff728c1e6173cfb69e81f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a></td></tr>
 <tr class="separator:a6885fec41faff728c1e6173cfb69e81f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5118f41fd71744302713d58c7ce39bd4"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="struct_execution.html">Execution</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a></td></tr>
+<tr class="memitem:a5118f41fd71744302713d58c7ce39bd4" id="r_a5118f41fd71744302713d58c7ce39bd4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">struct</a> <a class="el" href="struct_execution.html">Execution</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a></td></tr>
 <tr class="separator:a5118f41fd71744302713d58c7ce39bd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">DescriÃ§Ã£o detalhada</h2>
-<div class="textblock"><p >Estrutura de dados para representar a lista das execuções das operações em máquinas (em memória) </p>
+<div class="textblock"><p>Estrutura de dados para representar a lista de execuÃ§Ãµes de operaÃ§Ãµes em mÃ¡quinas (em memÃ³ria) </p>
 </div><h2 class="groupheader">DocumentaÃ§Ã£o dos campos e atributos</h2>
 <a id="ae0b5e7043ba4f62c59a7a67c2c1c440c" name="ae0b5e7043ba4f62c59a7a67c2c1c440c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0b5e7043ba4f62c59a7a67c2c1c440c">&#9670;&nbsp;</a></span>machineID</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b5e7043ba4f62c59a7a67c2c1c440c">&#9670;&#160;</a></span>machineID</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -103,13 +110,13 @@ Campos de Dados</h2></td></tr>
 </div>
 </div>
 <a id="a5118f41fd71744302713d58c7ce39bd4" name="a5118f41fd71744302713d58c7ce39bd4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5118f41fd71744302713d58c7ce39bd4">&#9670;&nbsp;</a></span>next</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5118f41fd71744302713d58c7ce39bd4">&#9670;&#160;</a></span>next</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">struct <a class="el" href="struct_execution.html">Execution</a>* next</td>
+          <td class="memname"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">struct</a> <a class="el" href="struct_execution.html">Execution</a>* next</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -117,13 +124,13 @@ Campos de Dados</h2></td></tr>
 </div>
 </div>
 <a id="a0be948f2b8f4cdb1a8527811a08ecfd5" name="a0be948f2b8f4cdb1a8527811a08ecfd5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0be948f2b8f4cdb1a8527811a08ecfd5">&#9670;&nbsp;</a></span>operationID</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0be948f2b8f4cdb1a8527811a08ecfd5">&#9670;&#160;</a></span>operationID</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int operationID</td>
+          <td class="memname"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">int</a> operationID</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -131,13 +138,13 @@ Campos de Dados</h2></td></tr>
 </div>
 </div>
 <a id="a6885fec41faff728c1e6173cfb69e81f" name="a6885fec41faff728c1e6173cfb69e81f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6885fec41faff728c1e6173cfb69e81f">&#9670;&nbsp;</a></span>runtime</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6885fec41faff728c1e6173cfb69e81f">&#9670;&#160;</a></span>runtime</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int runtime</td>
+          <td class="memname"><a class="el" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">int</a> runtime</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -145,12 +152,12 @@ Campos de Dados</h2></td></tr>
 </div>
 </div>
 <hr/>A documentaÃ§Ã£o para esta estrutura foi gerada a partir do seguinte ficheiro:<ul>
-<li>C:/LUIS-PEREIRA/Repositorios/fjssp/fjssp/<a class="el" href="data-types_8h_source.html">data-types.h</a></li>
+<li>fjsp/<a class="el" href="data-types_8h_source.html">data-types.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.3
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>

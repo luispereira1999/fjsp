@@ -1,319 +1,380 @@
-\hypertarget{operations_8c}{}\doxysection{ReferÃªncia ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/operations.c}
-\label{operations_8c}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/operations.c@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/operations.c}}
+\doxysection{ReferÃªncia ao ficheiro fjsp/operations.c}
+\hypertarget{operations_8c}{}\label{operations_8c}\index{fjsp/operations.c@{fjsp/operations.c}}
 
 
-Ficheiro com todas as funções relativas às operações.  
+Ficheiro com todas as funÃ§Ãµes relativas Ã s operaÃ§Ãµes.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-{\ttfamily \#include \char`\"{}data-\/types.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}lists.\+h\char`\"{}}\newline
-\doxysubsection*{FunÃ§Ãµes}
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+\doxysubsubsection*{FunÃ§Ãµes}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{operations_8c_aa207662e983cab853fbd1cd3d3415d4e}{load\+Operations}} (char $\ast$file\+Name)
-\begin{DoxyCompactList}\small\item\em Carrega dados das operações de um ficheiro CSV para uma lista em memória. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}{new\+Operation}} (int id, int job\+ID, int position)
-\begin{DoxyCompactList}\small\item\em Criar nova operação. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insert\+Operation\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$head, \mbox{\hyperlink{struct_operation}{Operation}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir nova operação no início da lista de operações. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_a972c19e4f8dc3006cf300b9e8bd0e172}{update\+Position}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$head, int x\+Operation\+ID, int y\+Operation\+ID)
-\begin{DoxyCompactList}\small\item\em Atualizar a posição de uma operação X pela posição de uma operação Y, e vice-\/versa. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_a233173b4692808bbaa16f5887ae19789}{delete\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$head, int id)
-\begin{DoxyCompactList}\small\item\em Remover uma operação da lista de operações. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{operations_8c_a7bd69f169a9c02bdc3d8fe298fbabab3}{delete\+Operation\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$head, int job\+ID)
-\begin{DoxyCompactList}\small\item\em Remover operação pelo identificador do trabalho. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_a535c92168a17ff038c2007300a75d708}{write\+Operations}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_operation}{Operation}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Armazenar lista de operações em ficheiro binário. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{operations_8c_a0d7a168cfe9d62f2deb7f01f19966c7b}{read\+Operations}} (char file\+Name\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Ler lista de operações de ficheiro binário. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_a1cac0b2d491be7953af600a2b434cc56}{display\+Operations}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Mostrar a lista de operações na consola. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_a885845bc6bd1e81fb26161ba1a82979d}{search\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$head, int id)
-\begin{DoxyCompactList}\small\item\em Procurar por uma operação na lista de operações. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{operations_8c_ab49dd927385119f3193df3b0ab8bea3c}{search\+Operation\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$head, int job\+ID)
-\begin{DoxyCompactList}\small\item\em Procurar por uma operação através do identificador do trabalho, na lista de operações. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_operation}{Operation}} $\ast$ \mbox{\hyperlink{operations_8c_a824f152dae067c44c4a2c3ce6676cfa0}{get\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$head, int id)
-\begin{DoxyCompactList}\small\item\em Obter uma operação da lista de operações. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{operations_8c_ae41e1ffc9f3b9524442901a6a6598615}{get\+Min\+Time\+\_\+\+To\+Complete\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int job\+ID, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$$\ast$min\+Executions)
-\begin{DoxyCompactList}\small\item\em Obter o mínimo de tempo necessário para completo um trabalho e as respetivas execuções. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1}{get\+Max\+Time\+\_\+\+To\+Complete\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int job\+ID, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$$\ast$max\+Executions)
-\begin{DoxyCompactList}\small\item\em Obter o máximo de tempo necessário para completo um trabalho e as respetivas execuções. \end{DoxyCompactList}\item 
-float \mbox{\hyperlink{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0}{get\+Average\+Time\+\_\+\+To\+Complete\+Operation}} (\mbox{\hyperlink{struct_execution}{Execution}} $\ast$head, int operation\+ID)
-\begin{DoxyCompactList}\small\item\em Obter a média de tempo necessário para completar uma operação, considerando todas as alternativas possíveis. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{operations_8c_a67f132c293a67eb039eeaccad8a6cd36}{free\+Operations}} (\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$head)
-\begin{DoxyCompactList}\small\item\em Libertar a lista de operações da memória. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{new\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int job\+ID, int position, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Criar nova operaÃ§Ã£o. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insert\+Operation\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}new)
+\begin{DoxyCompactList}\small\item\em Inserir nova operaÃ§Ã£o no inÃ­cio da lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_ae5d6c97f8c604d3f7ff66a51b0864cc2}{update\+Operation\+\_\+\+Name}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int operation\+ID, const char \texorpdfstring{$\ast$}{*}new\+Name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de uma operaÃ§Ã£o existente. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_a029efd25cbcbc8e69b4ba040a9d25556}{update\+Operation\+\_\+\+Position}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int job\+ID, int x\+Operation\+ID, int y\+Operation\+ID)
+\begin{DoxyCompactList}\small\item\em Atualizar a posiÃ§Ã£o de uma operaÃ§Ã£o X pela posiÃ§Ã£o de uma operaÃ§Ã£o Y e, vice-\/versa. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_a8ed3a9796e2dbcd41a50758c882ba170}{delete\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Remover uma operaÃ§Ã£o da lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{operations_8c_afa1e7d5692821777099e539d194bd3a2}{delete\+Operation\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int job\+ID)
+\begin{DoxyCompactList}\small\item\em Remover operaÃ§Ã£o pelo identificador do trabalho. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_a3baa42be341cf130470e1f02031b0a4b}{read\+Operations\+\_\+\+Example}} ()
+\begin{DoxyCompactList}\small\item\em Ler lista de operaÃ§Ãµes a partir do cÃ³digo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_a3d1569eecbd0a20ef7a80e8cf08f7e4c}{read\+Operations\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Ler lista de operaÃ§Ãµes de ficheiro binÃ¡rio. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_aefc4d28cc8556d9e6bf27b63ba486241}{read\+Operations\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Carrega dados dos operaÃ§Ãµes de um ficheiro .csv para uma lista em memÃ³ria. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_a65bcea0f1e0d038dbbb3f5eca8619f9d}{write\+Operations\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de operaÃ§Ãµes em ficheiro binÃ¡rio. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_a2406c791c763134d5ffdb757554ecdf6}{write\+Operations\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de operaÃ§Ãµes em ficheiro de texto. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_a1cac0b2d491be7953af600a2b434cc56}{display\+Operations}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Mostrar a lista de operaÃ§Ãµes na consola. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0}{search\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Procurar por uma operaÃ§Ã£o na lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_ab49dd927385119f3193df3b0ab8bea3c}{search\+Operation\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int job\+ID)
+\begin{DoxyCompactList}\small\item\em Procurar por uma operaÃ§Ã£o atravÃ©s do identificador do trabalho, na lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_a596f42bf953668c72e2b852a4a5a40a4}{get\+Operation}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{operations_8c_a34f6584f519ab078c71bf221d7aee13f}{get\+Operation\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int operation\+ID, int job\+ID)
+\begin{DoxyCompactList}\small\item\em Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes pelo identificador do trabalho. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{operations_8c_ae41e1ffc9f3b9524442901a6a6598615}{get\+Min\+Time\+\_\+\+To\+Complete\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int job\+ID, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}min\+Executions)
+\begin{DoxyCompactList}\small\item\em Obter o mÃ­nimo de tempo necessÃ¡rio para completar um trabalho e as respetivas execuÃ§Ãµes. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1}{get\+Max\+Time\+\_\+\+To\+Complete\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int job\+ID, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}max\+Executions)
+\begin{DoxyCompactList}\small\item\em Obter o mÃ¡ximo de tempo necessÃ¡rio para completar um trabalho e as respetivas execuÃ§Ãµes. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0}{get\+Average\+Time\+\_\+\+To\+Complete\+Operation}} (\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}head, int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Obter a mÃ©dia de tempo necessÃ¡rio para completar uma operaÃ§Ã£o, considerando todas as alternativas possÃ­veis. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{operations_8c_ae28c8635f8893bfaa2c1264ef91e5db2}{get\+Next\+Position\+\_\+\+Of\+Job}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head, int job\+ID)
+\begin{DoxyCompactList}\small\item\em Obter a posiÃ§Ã£o a dar a uma nova operaÃ§Ã£o, para ser a Ãºltima de um trabalho. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{operations_8c_a1835959685330e64a911dd83b2e2ce06}{count\+Operations}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Contar o nÃºmero de operaÃ§Ãµes existentes na lista de operaÃ§Ãµes. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{operations_8c_af393d314054cf90675e8f89e78e0c016}{clean\+Operations}} (\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Limpar a lista de operaÃ§Ãµes da memÃ³ria. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{DescriÃ§Ã£o detalhada}
-Ficheiro com todas as funções relativas às operações. 
+Ficheiro com todas as funÃ§Ãµes relativas Ã s operaÃ§Ãµes. 
 
 \begin{DoxyAuthor}{Autor}
-Luís Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+LuÃ­s Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-25/03/2022 
+15/08/2024 
 \end{DoxyDate}
 
 
 \doxysubsection{DocumentaÃ§Ã£o das funÃ§Ãµes}
-\mbox{\Hypertarget{operations_8c_a233173b4692808bbaa16f5887ae19789}\label{operations_8c_a233173b4692808bbaa16f5887ae19789}} 
+\Hypertarget{operations_8c_af393d314054cf90675e8f89e78e0c016}\label{operations_8c_af393d314054cf90675e8f89e78e0c016} 
+\index{operations.c@{operations.c}!cleanOperations@{cleanOperations}}
+\index{cleanOperations@{cleanOperations}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{cleanOperations()}{cleanOperations()}}
+{\footnotesize\ttfamily bool clean\+Operations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Limpar a lista de operaÃ§Ãµes da memÃ³ria. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Apontador para a lista de operaÃ§Ãµes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00816\ \{}
+\DoxyCodeLine{00817\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00818\ \ \ \ \ \{}
+\DoxyCodeLine{00819\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00820\ \ \ \ \ \}}
+\DoxyCodeLine{00821\ }
+\DoxyCodeLine{00822\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current;}
+\DoxyCodeLine{00823\ }
+\DoxyCodeLine{00824\ \ \ \ \ \textcolor{keywordflow}{while}\ (*head\ !=\ NULL)}
+\DoxyCodeLine{00825\ \ \ \ \ \{}
+\DoxyCodeLine{00826\ \ \ \ \ \ \ \ \ current\ =\ *head;}
+\DoxyCodeLine{00827\ \ \ \ \ \ \ \ \ *head\ =\ (*head)-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00828\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00829\ \ \ \ \ \}}
+\DoxyCodeLine{00830\ }
+\DoxyCodeLine{00831\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00832\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a1835959685330e64a911dd83b2e2ce06}\label{operations_8c_a1835959685330e64a911dd83b2e2ce06} 
+\index{operations.c@{operations.c}!countOperations@{countOperations}}
+\index{countOperations@{countOperations}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{countOperations()}{countOperations()}}
+{\footnotesize\ttfamily int count\+Operations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Contar o nÃºmero de operaÃ§Ãµes existentes na lista de operaÃ§Ãµes. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Quantidade de operaÃ§Ãµes 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00791\ \{}
+\DoxyCodeLine{00792\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00793\ \ \ \ \ \{}
+\DoxyCodeLine{00794\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00795\ \ \ \ \ \}}
+\DoxyCodeLine{00796\ }
+\DoxyCodeLine{00797\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00798\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00799\ }
+\DoxyCodeLine{00800\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00801\ \ \ \ \ \{}
+\DoxyCodeLine{00802\ \ \ \ \ \ \ \ \ counter++;}
+\DoxyCodeLine{00803\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00804\ \ \ \ \ \}}
+\DoxyCodeLine{00805\ }
+\DoxyCodeLine{00806\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00807\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a8ed3a9796e2dbcd41a50758c882ba170}\label{operations_8c_a8ed3a9796e2dbcd41a50758c882ba170} 
 \index{operations.c@{operations.c}!deleteOperation@{deleteOperation}}
 \index{deleteOperation@{deleteOperation}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{deleteOperation()}{deleteOperation()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} delete\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool delete\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Remover uma operação da lista de operações. 
+Remover uma operaÃ§Ã£o da lista de operaÃ§Ãµes. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Apontador para a lista de operações \\
+{\em head} & Apontador para a lista de operaÃ§Ãµes \\
 \hline
-{\em id} & Identificador da operação \\
+{\em operation\+ID} & Identificador da operaÃ§Ã£o \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{159 \{}
-\DoxyCodeLine{160     \textcolor{keywordflow}{if} (*head == NULL)}
-\DoxyCodeLine{161     \{}
-\DoxyCodeLine{162         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{163     \}}
-\DoxyCodeLine{164 }
-\DoxyCodeLine{165     \mbox{\hyperlink{struct_operation}{Operation}}* current = *head;}
-\DoxyCodeLine{166     \mbox{\hyperlink{struct_operation}{Operation}}* previous = NULL;}
-\DoxyCodeLine{167 }
-\DoxyCodeLine{168     \textcolor{keywordflow}{if} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id}) \{ \textcolor{comment}{// se o elemento que será apagado é o primeiro da lista}}
-\DoxyCodeLine{169         *head = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{170         free(current);}
-\DoxyCodeLine{171         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{172     \}}
-\DoxyCodeLine{173 }
-\DoxyCodeLine{174     \textcolor{keywordflow}{while} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} != \textcolor{keywordtype}{id}) \textcolor{comment}{// procurar o elemento a ser apagado}}
-\DoxyCodeLine{175     \{}
-\DoxyCodeLine{176         previous = current;}
-\DoxyCodeLine{177         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{178     \}}
-\DoxyCodeLine{179 }
-\DoxyCodeLine{180     \textcolor{keywordflow}{if} (current == NULL) \textcolor{comment}{// se o elemento não foi encontrado}}
-\DoxyCodeLine{181     \{}
-\DoxyCodeLine{182         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{183     \}}
-\DoxyCodeLine{184 }
-\DoxyCodeLine{185     previous-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}} = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}; \textcolor{comment}{// desassociar o elemento da lista}}
-\DoxyCodeLine{186     free(current);}
-\DoxyCodeLine{187 }
-\DoxyCodeLine{188     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{189 \}}
+\DoxyCodeLine{00172\ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00174\ \ \ \ \ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00176\ \ \ \ \ \}}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ *head;}
+\DoxyCodeLine{00179\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID)\ \textcolor{comment}{//\ se\ o\ elemento\ que\ serÃ¡\ apagado\ Ã©\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00182\ \ \ \ \ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ *head\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00186\ \ \ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ !=\ operationID)\ \textcolor{comment}{//\ procurar\ o\ elemento\ a\ ser\ apagado}}
+\DoxyCodeLine{00189\ \ \ \ \ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00192\ \ \ \ \ \}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ nÃ£o\ foi\ encontrado}}
+\DoxyCodeLine{00195\ \ \ \ \ \{}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00197\ \ \ \ \ \}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};\ \textcolor{comment}{//\ desassociar\ o\ elemento\ da\ lista}}
+\DoxyCodeLine{00200\ \ \ \ \ free(current);}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00203\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a7bd69f169a9c02bdc3d8fe298fbabab3}\label{operations_8c_a7bd69f169a9c02bdc3d8fe298fbabab3}} 
+\Hypertarget{operations_8c_afa1e7d5692821777099e539d194bd3a2}\label{operations_8c_afa1e7d5692821777099e539d194bd3a2} 
 \index{operations.c@{operations.c}!deleteOperation\_ByJob@{deleteOperation\_ByJob}}
 \index{deleteOperation\_ByJob@{deleteOperation\_ByJob}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{deleteOperation\_ByJob()}{deleteOperation\_ByJob()}}
-{\footnotesize\ttfamily int delete\+Operation\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$}]{head,  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int delete\+Operation\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
 
 
 
-Remover operação pelo identificador do trabalho. 
+Remover operaÃ§Ã£o pelo identificador do trabalho. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Apontador para a lista de operações \\
+{\em head} & Apontador para a lista de operaÃ§Ãµes \\
 \hline
 {\em job\+ID} & Identificador do trabalho \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Inteiro com o identificador da operação removida 
+Inteiro com o identificador da operaÃ§Ã£o removida 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{199 \{}
-\DoxyCodeLine{200     \textcolor{keywordflow}{if} (*head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{201     \{}
-\DoxyCodeLine{202         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{203     \}}
-\DoxyCodeLine{204 }
-\DoxyCodeLine{205     \mbox{\hyperlink{struct_operation}{Operation}}* current = *head;}
-\DoxyCodeLine{206     \mbox{\hyperlink{struct_operation}{Operation}}* previous = NULL;}
-\DoxyCodeLine{207     \textcolor{keywordtype}{int} operationDeleted = 0;}
-\DoxyCodeLine{208 }
-\DoxyCodeLine{209     \textcolor{keywordflow}{if} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} == jobID) \{ \textcolor{comment}{// se o elemento que será apagado é o primeiro da lista}}
-\DoxyCodeLine{210         operationDeleted = current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
-\DoxyCodeLine{211         *head = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{212         free(current);}
-\DoxyCodeLine{213 }
-\DoxyCodeLine{214         \textcolor{keywordflow}{return} operationDeleted;}
-\DoxyCodeLine{215     \}}
-\DoxyCodeLine{216 }
-\DoxyCodeLine{217     \textcolor{keywordflow}{while} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} != jobID) \textcolor{comment}{// procurar o elemento a ser apagado}}
-\DoxyCodeLine{218     \{}
-\DoxyCodeLine{219         previous = current;}
-\DoxyCodeLine{220         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{221     \}}
-\DoxyCodeLine{222 }
-\DoxyCodeLine{223     \textcolor{keywordflow}{if} (current == NULL) \textcolor{comment}{// se o elemento não foi encontrado}}
-\DoxyCodeLine{224     \{}
-\DoxyCodeLine{225         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{226     \}}
-\DoxyCodeLine{227 }
-\DoxyCodeLine{228     operationDeleted = current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
-\DoxyCodeLine{229     previous-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}} = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}; \textcolor{comment}{// desassociar o elemento da lista}}
-\DoxyCodeLine{230     free(current);}
-\DoxyCodeLine{231 }
-\DoxyCodeLine{232     \textcolor{keywordflow}{return} operationDeleted;}
-\DoxyCodeLine{233 \}}
+\DoxyCodeLine{00213\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00215\ \ \ \ \ \{}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00217\ \ \ \ \ \}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ *head;}
+\DoxyCodeLine{00220\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordtype}{int}\ operationDeleted\ =\ 0;}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID)\ \textcolor{comment}{//\ se\ o\ elemento\ que\ serÃ¡\ apagado\ Ã©\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00224\ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ operationDeleted\ =\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ *head\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ operationDeleted;}
+\DoxyCodeLine{00230\ \ \ \ \ \}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ !=\ jobID)\ \textcolor{comment}{//\ procurar\ o\ elemento\ a\ ser\ apagado}}
+\DoxyCodeLine{00233\ \ \ \ \ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00236\ \ \ \ \ \}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ nÃ£o\ foi\ encontrado}}
+\DoxyCodeLine{00239\ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00241\ \ \ \ \ \}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ operationDeleted\ =\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
+\DoxyCodeLine{00244\ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};\ \textcolor{comment}{//\ desassociar\ o\ elemento\ da\ lista}}
+\DoxyCodeLine{00245\ \ \ \ \ free(current);}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordflow}{return}\ operationDeleted;}
+\DoxyCodeLine{00248\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a1cac0b2d491be7953af600a2b434cc56}\label{operations_8c_a1cac0b2d491be7953af600a2b434cc56}} 
+\Hypertarget{operations_8c_a1cac0b2d491be7953af600a2b434cc56}\label{operations_8c_a1cac0b2d491be7953af600a2b434cc56} 
 \index{operations.c@{operations.c}!displayOperations@{displayOperations}}
 \index{displayOperations@{displayOperations}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{displayOperations()}{displayOperations()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} display\+Operations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool display\+Operations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
 
 
 
-Mostrar a lista de operações na consola. 
+Mostrar a lista de operaÃ§Ãµes na consola. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
+{\em head} & Lista de operaÃ§Ãµes \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{311 \{}
-\DoxyCodeLine{312     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{313     \{}
-\DoxyCodeLine{314         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{315     \}}
-\DoxyCodeLine{316 }
-\DoxyCodeLine{317     \mbox{\hyperlink{struct_operation}{Operation}}* current = head;}
-\DoxyCodeLine{318 }
-\DoxyCodeLine{319     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{320     \{}
-\DoxyCodeLine{321         printf(\textcolor{stringliteral}{"{}ID: \%d, ID Trabalho: \%d, Posição: \%d;\(\backslash\)n"{}}, current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}, current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}, current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}});}
-\DoxyCodeLine{322         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{323     \}}
-\DoxyCodeLine{324 }
-\DoxyCodeLine{325     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{326 \}}
+\DoxyCodeLine{00483\ \{}
+\DoxyCodeLine{00484\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00485\ \ \ \ \ \{}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00487\ \ \ \ \ \}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00491\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00492\ \ \ \ \ \{}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}ID\ da\ operaÃ§Ã£o:\ \%d,\ ID\ da\ Tarefa:\ \%d,\ Ordem\ de\ ExecuÃ§Ã£o:\ \%d,\ Nome:\ \%s;\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}},\ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}},\ current-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00495\ \ \ \ \ \}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00498\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a67f132c293a67eb039eeaccad8a6cd36}\label{operations_8c_a67f132c293a67eb039eeaccad8a6cd36}} 
-\index{operations.c@{operations.c}!freeOperations@{freeOperations}}
-\index{freeOperations@{freeOperations}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{freeOperations()}{freeOperations()}}
-{\footnotesize\ttfamily void free\+Operations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$}]{head }\end{DoxyParamCaption})}
-
-
-
-Libertar a lista de operações da memória. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
-\hline
-\end{DoxyParams}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{573 \{}
-\DoxyCodeLine{574     \textcolor{keywordflow}{if} (head != NULL)}
-\DoxyCodeLine{575     \{}
-\DoxyCodeLine{576         \mbox{\hyperlink{struct_operation}{Operation}}* current;}
-\DoxyCodeLine{577 }
-\DoxyCodeLine{578         \textcolor{keywordflow}{while} (*head)}
-\DoxyCodeLine{579         \{}
-\DoxyCodeLine{580             current = *head;}
-\DoxyCodeLine{581             *head = (*head)-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{582             free(current);}
-\DoxyCodeLine{583         \}}
-\DoxyCodeLine{584     \}}
-\DoxyCodeLine{585 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0}\label{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0}} 
+\Hypertarget{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0}\label{operations_8c_a4753b850ae4cab838edb5f6a3bb10ca0} 
 \index{operations.c@{operations.c}!getAverageTime\_ToCompleteOperation@{getAverageTime\_ToCompleteOperation}}
 \index{getAverageTime\_ToCompleteOperation@{getAverageTime\_ToCompleteOperation}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{getAverageTime\_ToCompleteOperation()}{getAverageTime\_ToCompleteOperation()}}
-{\footnotesize\ttfamily float get\+Average\+Time\+\_\+\+To\+Complete\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$}]{head,  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily float get\+Average\+Time\+\_\+\+To\+Complete\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Obter a média de tempo necessário para completar uma operação, considerando todas as alternativas possíveis. 
+Obter a mÃ©dia de tempo necessÃ¡rio para completar uma operaÃ§Ã£o, considerando todas as alternativas possÃ­veis. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de execuções \\
+{\em head} & Lista de execuÃ§Ãµes de operaÃ§Ãµes \\
 \hline
-{\em operation\+ID} & Identificador da operação \\
+{\em operation\+ID} & Identificador da operaÃ§Ã£o \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Valor da média de tempo 
+Valor da mÃ©dia de tempo 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{537 \{}
-\DoxyCodeLine{538     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{539     \{}
-\DoxyCodeLine{540         \textcolor{keywordflow}{return} -\/1.0f;}
-\DoxyCodeLine{541     \}}
-\DoxyCodeLine{542 }
-\DoxyCodeLine{543     \textcolor{keywordtype}{int} sum = 0;}
-\DoxyCodeLine{544     \textcolor{keywordtype}{float} average = 0;}
-\DoxyCodeLine{545     \textcolor{keywordtype}{float} numberOfExecutions = 0;}
-\DoxyCodeLine{546 }
-\DoxyCodeLine{547     \mbox{\hyperlink{struct_execution}{Execution}}* current = head;}
-\DoxyCodeLine{548 }
-\DoxyCodeLine{549     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{550     \{}
-\DoxyCodeLine{551         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}} == operationID) \textcolor{comment}{// se encontrar a execução de operação relativa à operação}}
-\DoxyCodeLine{552         \{}
-\DoxyCodeLine{553             sum += current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
-\DoxyCodeLine{554             numberOfExecutions++;}
-\DoxyCodeLine{555         \}}
-\DoxyCodeLine{556         current = current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{557     \}}
-\DoxyCodeLine{558 }
-\DoxyCodeLine{559     \textcolor{keywordflow}{if} (numberOfExecutions > 0) \textcolor{comment}{// para não permitir divisão por 0}}
-\DoxyCodeLine{560     \{}
-\DoxyCodeLine{561         average = sum / numberOfExecutions;}
-\DoxyCodeLine{562     \}}
-\DoxyCodeLine{563 }
-\DoxyCodeLine{564     \textcolor{keywordflow}{return} average;}
-\DoxyCodeLine{565 \}}
+\DoxyCodeLine{00730\ \{}
+\DoxyCodeLine{00731\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00732\ \ \ \ \ \{}
+\DoxyCodeLine{00733\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1.0f;}
+\DoxyCodeLine{00734\ \ \ \ \ \}}
+\DoxyCodeLine{00735\ }
+\DoxyCodeLine{00736\ \ \ \ \ \textcolor{keywordtype}{int}\ sum\ =\ 0;}
+\DoxyCodeLine{00737\ \ \ \ \ \textcolor{keywordtype}{float}\ average\ =\ 0;}
+\DoxyCodeLine{00738\ \ \ \ \ \textcolor{keywordtype}{float}\ numberOfExecutions\ =\ 0;}
+\DoxyCodeLine{00739\ }
+\DoxyCodeLine{00740\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ head;}
+\DoxyCodeLine{00741\ }
+\DoxyCodeLine{00742\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00743\ \ \ \ \ \{}
+\DoxyCodeLine{00744\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID)\ \textcolor{comment}{//\ se\ encontrar\ a\ execuÃ§Ã£o\ de\ operaÃ§Ã£o\ relativa\ Ã \ operaÃ§Ã£o}}
+\DoxyCodeLine{00745\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00746\ \ \ \ \ \ \ \ \ \ \ \ \ sum\ +=\ current-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
+\DoxyCodeLine{00747\ \ \ \ \ \ \ \ \ \ \ \ \ numberOfExecutions++;}
+\DoxyCodeLine{00748\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00749\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{00750\ \ \ \ \ \}}
+\DoxyCodeLine{00751\ }
+\DoxyCodeLine{00752\ \ \ \ \ \textcolor{keywordflow}{if}\ (numberOfExecutions\ >\ 0)\ \textcolor{comment}{//\ para\ nÃ£o\ permitir\ divisÃ£o\ por\ 0}}
+\DoxyCodeLine{00753\ \ \ \ \ \{}
+\DoxyCodeLine{00754\ \ \ \ \ \ \ \ \ average\ =\ sum\ /\ numberOfExecutions;}
+\DoxyCodeLine{00755\ \ \ \ \ \}}
+\DoxyCodeLine{00756\ }
+\DoxyCodeLine{00757\ \ \ \ \ \textcolor{keywordflow}{return}\ average;}
+\DoxyCodeLine{00758\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1}\label{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1}} 
+\Hypertarget{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1}\label{operations_8c_a1073d5880eec1c93cb694a7e418ab1d1} 
 \index{operations.c@{operations.c}!getMaxTime\_ToCompleteJob@{getMaxTime\_ToCompleteJob}}
 \index{getMaxTime\_ToCompleteJob@{getMaxTime\_ToCompleteJob}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{getMaxTime\_ToCompleteJob()}{getMaxTime\_ToCompleteJob()}}
-{\footnotesize\ttfamily int get\+Max\+Time\+\_\+\+To\+Complete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$}]{executions,  }\item[{int}]{job\+ID,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$$\ast$}]{max\+Executions }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int get\+Max\+Time\+\_\+\+To\+Complete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions,  }\item[{int}]{job\+ID,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{max\+Executions }\end{DoxyParamCaption})}
 
 
 
-Obter o máximo de tempo necessário para completo um trabalho e as respetivas execuções. 
+Obter o mÃ¡ximo de tempo necessÃ¡rio para completar um trabalho e as respetivas execuÃ§Ãµes. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em operations} & Lista de operações \\
+{\em operations} & Lista de operaÃ§Ãµes \\
 \hline
-{\em executions} & Lista de execuções \\
+{\em executions} & Lista de execuÃ§Ãµes de operaÃ§Ãµes \\
 \hline
 {\em job\+ID} & Identificador do trabalho \\
 \hline
-{\em max\+Executions} & Apontador para a lista de execuções a ser devolvida, relativamente ao tempo máximo \\
+{\em max\+Executions} & Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes a ser devolvida, relativamente ao tempo mÃ¡ximo \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
@@ -321,74 +382,70 @@ Quantidade de tempo
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{481 \{}
-\DoxyCodeLine{482     \textcolor{keywordflow}{if} (\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} == NULL || \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}} == NULL) \textcolor{comment}{// se as listas estiverem vazias}}
-\DoxyCodeLine{483     \{}
-\DoxyCodeLine{484         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{485     \}}
-\DoxyCodeLine{486 }
-\DoxyCodeLine{487     \textcolor{keywordtype}{int} time = 0;}
-\DoxyCodeLine{488     \textcolor{keywordtype}{int} counter = 0;}
-\DoxyCodeLine{489 }
-\DoxyCodeLine{490     \mbox{\hyperlink{struct_operation}{Operation}}* currentOperation = \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
-\DoxyCodeLine{491     \mbox{\hyperlink{struct_execution}{Execution}}* currentExecution = \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
-\DoxyCodeLine{492     \mbox{\hyperlink{struct_execution}{Execution}}* maxExecution = NULL;}
-\DoxyCodeLine{493 }
-\DoxyCodeLine{494     \textcolor{keywordflow}{while} (currentOperation != NULL) \textcolor{comment}{// percorrer lista de operações}}
-\DoxyCodeLine{495     \{}
-\DoxyCodeLine{496         \textcolor{keywordflow}{if} (currentOperation-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} == jobID) \textcolor{comment}{// se encontrar o job relativo à operação}}
-\DoxyCodeLine{497         \{}
-\DoxyCodeLine{498             \textcolor{keywordflow}{while} (currentExecution != NULL) \textcolor{comment}{// percorrer lista de execução de operações}}
-\DoxyCodeLine{499             \{}
-\DoxyCodeLine{500                 \textcolor{keywordflow}{if} (currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}} == currentOperation-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}) \textcolor{comment}{// se encontrar a execução de operação relativa à operação}}
-\DoxyCodeLine{501                 \{}
-\DoxyCodeLine{502                     \textcolor{comment}{// guardar execução de operação com maior tempo de utilização}}
-\DoxyCodeLine{503                     \textcolor{keywordflow}{if} (currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}} > time)}
-\DoxyCodeLine{504                     \{}
-\DoxyCodeLine{505                         time = currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
-\DoxyCodeLine{506                         maxExecution = \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, currentExecution-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}});}
-\DoxyCodeLine{507                     \}}
-\DoxyCodeLine{508                 \}}
-\DoxyCodeLine{509 }
-\DoxyCodeLine{510                 currentExecution = currentExecution-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{511             \}}
-\DoxyCodeLine{512 }
-\DoxyCodeLine{513             *maxExecutions = \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(*maxExecutions, maxExecution);}
-\DoxyCodeLine{514 }
-\DoxyCodeLine{515             \textcolor{comment}{// repor lista percorrida (currentExecution), para que se for necessário voltar a percorrer o while da execução de operações de novo}}
-\DoxyCodeLine{516             currentExecution = NULL;}
-\DoxyCodeLine{517             currentExecution = \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
-\DoxyCodeLine{518 }
-\DoxyCodeLine{519             counter += time; \textcolor{comment}{// acumular o tempo de utilização de cada execução de operação}}
-\DoxyCodeLine{520             time = 0; \textcolor{comment}{// resetar tempo de utilização para a próxima iteração}}
-\DoxyCodeLine{521         \}}
-\DoxyCodeLine{522 }
-\DoxyCodeLine{523         currentOperation = currentOperation-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{524     \}}
-\DoxyCodeLine{525 }
-\DoxyCodeLine{526     \textcolor{keywordflow}{return} counter;}
-\DoxyCodeLine{527 \}}
+\DoxyCodeLine{00678\ \{}
+\DoxyCodeLine{00679\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ ==\ NULL\ ||\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ ==\ NULL)\ \textcolor{comment}{//\ se\ as\ listas\ estiverem\ vazias}}
+\DoxyCodeLine{00680\ \ \ \ \ \{}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00682\ \ \ \ \ \}}
+\DoxyCodeLine{00683\ }
+\DoxyCodeLine{00684\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00685\ }
+\DoxyCodeLine{00686\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ currentOperation\ =\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
+\DoxyCodeLine{00687\ }
+\DoxyCodeLine{00688\ \ \ \ \ \textcolor{keywordflow}{while}\ (currentOperation\ !=\ NULL)\ \textcolor{comment}{//\ percorrer\ lista\ de\ operaÃ§Ãµes}}
+\DoxyCodeLine{00689\ \ \ \ \ \{}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (currentOperation-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID)\ \textcolor{comment}{//\ se\ encontrar\ o\ job\ relativo\ Ã \ operaÃ§Ã£o}}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00692\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ currentExecution\ =\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
+\DoxyCodeLine{00693\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ maxExecution\ =\ NULL;}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00695\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (currentExecution\ !=\ NULL)\ \textcolor{comment}{//\ percorrer\ lista\ de\ execuÃ§Ãµes\ de\ operaÃ§Ãµes}}
+\DoxyCodeLine{00696\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00697\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ currentOperation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})\ \textcolor{comment}{//\ se\ encontrar\ a\ execuÃ§Ã£o\ de\ operaÃ§Ã£o\ relativa\ Ã \ operaÃ§Ã£o}}
+\DoxyCodeLine{00698\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00699\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ guardar\ execuÃ§Ã£o\ de\ operaÃ§Ã£o\ com\ maior\ tempo\ de\ utilizaÃ§Ã£o}}
+\DoxyCodeLine{00700\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (maxExecution\ ==\ NULL\ ||\ currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}\ >\ maxExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}})}
+\DoxyCodeLine{00701\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00702\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maxExecution\ =\ currentExecution;}
+\DoxyCodeLine{00703\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00704\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00705\ }
+\DoxyCodeLine{00706\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ currentExecution\ =\ currentExecution-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00708\ }
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (maxExecution\ !=\ NULL)\ \textcolor{comment}{//\ ignorar\ operaÃ§Ãµes\ que\ nenhuma\ mÃ¡quina\ consegue\ executar}}
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ counter\ +=\ maxExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};\ \textcolor{comment}{//\ acumular\ o\ tempo\ de\ utilizaÃ§Ã£o\ de\ cada\ execuÃ§Ã£o\ de\ operaÃ§Ã£o}}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *maxExecutions\ =\ \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(*maxExecutions,\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(maxExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ maxExecution-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ maxExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}));}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00716\ \ \ \ \ \ \ \ \ currentOperation\ =\ currentOperation-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00717\ \ \ \ \ \}}
+\DoxyCodeLine{00718\ }
+\DoxyCodeLine{00719\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00720\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_ae41e1ffc9f3b9524442901a6a6598615}\label{operations_8c_ae41e1ffc9f3b9524442901a6a6598615}} 
+\Hypertarget{operations_8c_ae41e1ffc9f3b9524442901a6a6598615}\label{operations_8c_ae41e1ffc9f3b9524442901a6a6598615} 
 \index{operations.c@{operations.c}!getMinTime\_ToCompleteJob@{getMinTime\_ToCompleteJob}}
 \index{getMinTime\_ToCompleteJob@{getMinTime\_ToCompleteJob}!operations.c@{operations.c}}
 \doxysubsubsection{\texorpdfstring{getMinTime\_ToCompleteJob()}{getMinTime\_ToCompleteJob()}}
-{\footnotesize\ttfamily int get\+Min\+Time\+\_\+\+To\+Complete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$}]{executions,  }\item[{int}]{job\+ID,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$$\ast$}]{min\+Executions }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int get\+Min\+Time\+\_\+\+To\+Complete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions,  }\item[{int}]{job\+ID,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{min\+Executions }\end{DoxyParamCaption})}
 
 
 
-Obter o mínimo de tempo necessário para completo um trabalho e as respetivas execuções. 
+Obter o mÃ­nimo de tempo necessÃ¡rio para completar um trabalho e as respetivas execuÃ§Ãµes. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em operations} & Lista de operações \\
+{\em operations} & Lista de operaÃ§Ãµes \\
 \hline
-{\em executions} & Lista de execuções \\
+{\em executions} & Lista de execuÃ§Ãµes de operaÃ§Ãµes \\
 \hline
 {\em job\+ID} & Identificador do trabalho \\
 \hline
-{\em min\+Executions} & Apontador para a lista de execuções a ser devolvida, relativamente ao tempo mínimo \\
+{\em min\+Executions} & Apontador para a lista de execuÃ§Ãµes de operaÃ§Ãµes a ser devolvida, relativamente ao tempo mÃ­nimo \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
@@ -396,240 +453,280 @@ Quantidade de tempo
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{423 \{}
-\DoxyCodeLine{424     \textcolor{keywordflow}{if} (\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} == NULL || \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}} == NULL) \textcolor{comment}{// se as listas estiverem vazias}}
-\DoxyCodeLine{425     \{}
-\DoxyCodeLine{426         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{427     \}}
-\DoxyCodeLine{428 }
-\DoxyCodeLine{429     \textcolor{keywordtype}{int} time = 999;}
-\DoxyCodeLine{430     \textcolor{keywordtype}{int} counter = 0;}
-\DoxyCodeLine{431 }
-\DoxyCodeLine{432     \mbox{\hyperlink{struct_operation}{Operation}}* currentOperation = \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
-\DoxyCodeLine{433     \mbox{\hyperlink{struct_execution}{Execution}}* currentExecution = \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
-\DoxyCodeLine{434     \mbox{\hyperlink{struct_execution}{Execution}}* minExecution = NULL;}
-\DoxyCodeLine{435 }
-\DoxyCodeLine{436     \textcolor{keywordflow}{while} (currentOperation != NULL) \textcolor{comment}{// percorrer lista de operações}}
-\DoxyCodeLine{437     \{}
-\DoxyCodeLine{438         \textcolor{keywordflow}{if} (currentOperation-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} == jobID) \textcolor{comment}{// se encontrar o job relativo à operação}}
-\DoxyCodeLine{439         \{}
-\DoxyCodeLine{440             \textcolor{keywordflow}{while} (currentExecution != NULL) \textcolor{comment}{// percorrer lista de execução de operações}}
-\DoxyCodeLine{441             \{}
-\DoxyCodeLine{442                 \textcolor{keywordflow}{if} (currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}} == currentOperation-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}) \textcolor{comment}{// se encontrar a execução de operação relativa à operação}}
-\DoxyCodeLine{443                 \{}
-\DoxyCodeLine{444                     \textcolor{comment}{// guardar execução de operação com menor tempo de utilização}}
-\DoxyCodeLine{445                     \textcolor{keywordflow}{if} (currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}} < time)}
-\DoxyCodeLine{446                     \{}
-\DoxyCodeLine{447                         time = currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
-\DoxyCodeLine{448                         minExecution = \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, currentExecution-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}});}
-\DoxyCodeLine{449                     \}}
-\DoxyCodeLine{450                 \}}
-\DoxyCodeLine{451 }
-\DoxyCodeLine{452                 currentExecution = currentExecution-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{453             \}}
-\DoxyCodeLine{454 }
-\DoxyCodeLine{455             *minExecutions = \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(*minExecutions, minExecution);}
-\DoxyCodeLine{456 }
-\DoxyCodeLine{457             \textcolor{comment}{// repor lista percorrida (currentExecution), para que se for necessário voltar a percorrer o while da execução de operações de novo}}
-\DoxyCodeLine{458             currentExecution = NULL;}
-\DoxyCodeLine{459             currentExecution = \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
-\DoxyCodeLine{460 }
-\DoxyCodeLine{461             counter += time; \textcolor{comment}{// acumular o tempo de utilização de cada execução de operação}}
-\DoxyCodeLine{462             time = 999; \textcolor{comment}{// resetar tempo para a próxima iteração}}
-\DoxyCodeLine{463         \}}
-\DoxyCodeLine{464 }
-\DoxyCodeLine{465         currentOperation = currentOperation-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{466     \}}
-\DoxyCodeLine{467 }
-\DoxyCodeLine{468     \textcolor{keywordflow}{return} counter;}
-\DoxyCodeLine{469 \}}
+\DoxyCodeLine{00624\ \{}
+\DoxyCodeLine{00625\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ ==\ NULL\ ||\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ ==\ NULL)\ \textcolor{comment}{//\ se\ as\ listas\ estiverem\ vazias}}
+\DoxyCodeLine{00626\ \ \ \ \ \{}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00628\ \ \ \ \ \}}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00630\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00631\ }
+\DoxyCodeLine{00632\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ currentOperation\ =\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00634\ \ \ \ \ \textcolor{keywordflow}{while}\ (currentOperation\ !=\ NULL)\ \textcolor{comment}{//\ percorrer\ lista\ de\ operaÃ§Ãµes}}
+\DoxyCodeLine{00635\ \ \ \ \ \{}
+\DoxyCodeLine{00636\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (currentOperation-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID)\ \textcolor{comment}{//\ se\ encontrar\ o\ job\ relativo\ Ã \ operaÃ§Ã£o}}
+\DoxyCodeLine{00637\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00638\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ currentExecution\ =\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ minExecution\ =\ NULL;}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (currentExecution\ !=\ NULL)\ \textcolor{comment}{//\ percorrer\ lista\ de\ execuÃ§Ãµes\ de\ operaÃ§Ãµes}}
+\DoxyCodeLine{00642\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (currentExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ currentOperation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})\ \textcolor{comment}{//\ se\ encontrar\ a\ execuÃ§Ã£o\ de\ operaÃ§Ã£o\ relativa\ Ã \ operaÃ§Ã£o}}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ guardar\ execuÃ§Ã£o\ de\ operaÃ§Ã£o\ com\ menor\ tempo\ de\ utilizaÃ§Ã£o}}
+\DoxyCodeLine{00646\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (minExecution\ ==\ NULL\ ||\ currentExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}\ <\ minExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}})}
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00648\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ minExecution\ =\ currentExecution;}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00651\ }
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ currentExecution\ =\ currentExecution-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (minExecution\ !=\ NULL)\ \textcolor{comment}{//\ ignorar\ operaÃ§Ãµes\ que\ nenhuma\ mÃ¡quina\ consegue\ executar}}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ counter\ +=\ minExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};\ \textcolor{comment}{//\ acumular\ o\ tempo\ de\ utilizaÃ§Ã£o\ de\ cada\ execuÃ§Ã£o\ de\ operaÃ§Ã£o}}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *minExecutions\ =\ \mbox{\hyperlink{executions_8c_a9d0b32dd8d9b5bd0ceb43fdd5ef79edb}{insertExecution\_AtStart\_AtList}}(*minExecutions,\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(minExecution-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ minExecution-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ minExecution-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}));}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ currentOperation\ =\ currentOperation-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00663\ \ \ \ \ \}}
+\DoxyCodeLine{00664\ }
+\DoxyCodeLine{00665\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00666\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a824f152dae067c44c4a2c3ce6676cfa0}\label{operations_8c_a824f152dae067c44c4a2c3ce6676cfa0}} 
-\index{operations.c@{operations.c}!getOperation@{getOperation}}
-\index{getOperation@{getOperation}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{getOperation()}{getOperation()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ get\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_ae28c8635f8893bfaa2c1264ef91e5db2}\label{operations_8c_ae28c8635f8893bfaa2c1264ef91e5db2} 
+\index{operations.c@{operations.c}!getNextPosition\_OfJob@{getNextPosition\_OfJob}}
+\index{getNextPosition\_OfJob@{getNextPosition\_OfJob}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{getNextPosition\_OfJob()}{getNextPosition\_OfJob()}}
+{\footnotesize\ttfamily int get\+Next\+Position\+\_\+\+Of\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
 
 
 
-Obter uma operação da lista de operações. 
+Obter a posiÃ§Ã£o a dar a uma nova operaÃ§Ã£o, para ser a Ãºltima de um trabalho. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
-\hline
-{\em id} & Identificador da operação \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-Operação encontrada (ou NULL se não encontrou) 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{392 \{}
-\DoxyCodeLine{393     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{394     \{}
-\DoxyCodeLine{395         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{396     \}}
-\DoxyCodeLine{397 }
-\DoxyCodeLine{398     \mbox{\hyperlink{struct_operation}{Operation}}* current = head;}
-\DoxyCodeLine{399 }
-\DoxyCodeLine{400     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{401     \{}
-\DoxyCodeLine{402         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id})}
-\DoxyCodeLine{403         \{}
-\DoxyCodeLine{404             \mbox{\hyperlink{struct_operation}{Operation}}* operation = \mbox{\hyperlink{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}{newOperation}}(current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}, current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}, current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}); \textcolor{comment}{// criar cópia da operação}}
-\DoxyCodeLine{405             \textcolor{keywordflow}{return} operation;}
-\DoxyCodeLine{406         \}}
-\DoxyCodeLine{407         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{408     \}}
-\DoxyCodeLine{409 }
-\DoxyCodeLine{410     \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{411 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a738597c7756493ff091418a0a283ac25}\label{operations_8c_a738597c7756493ff091418a0a283ac25}} 
-\index{operations.c@{operations.c}!insertOperation\_AtStart@{insertOperation\_AtStart}}
-\index{insertOperation\_AtStart@{insertOperation\_AtStart}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{insertOperation\_AtStart()}{insertOperation\_AtStart()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ insert\+Operation\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head,  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{new }\end{DoxyParamCaption})}
-
-
-
-Inserir nova operação no início da lista de operações. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
-\hline
-{\em new} & Nova operação \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-Lista de operações atualizada 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{82 \{}
-\DoxyCodeLine{83     \textcolor{keywordflow}{if} (\mbox{\hyperlink{operations_8c_a885845bc6bd1e81fb26161ba1a82979d}{searchOperation}}(head, new-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}})) \textcolor{comment}{// não permitir inserir uma nova com o mesmo ID}}
-\DoxyCodeLine{84     \{}
-\DoxyCodeLine{85         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{86     \}}
-\DoxyCodeLine{87 }
-\DoxyCodeLine{88     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{89     \{}
-\DoxyCodeLine{90         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{91     \}}
-\DoxyCodeLine{92     \textcolor{keywordflow}{else} \textcolor{comment}{// se existir algum elemento na lista}}
-\DoxyCodeLine{93     \{}
-\DoxyCodeLine{94         \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}} = head;}
-\DoxyCodeLine{95         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{96     \}}
-\DoxyCodeLine{97 }
-\DoxyCodeLine{98     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{99 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_aa207662e983cab853fbd1cd3d3415d4e}\label{operations_8c_aa207662e983cab853fbd1cd3d3415d4e}} 
-\index{operations.c@{operations.c}!loadOperations@{loadOperations}}
-\index{loadOperations@{loadOperations}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{loadOperations()}{loadOperations()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ load\+Operations (\begin{DoxyParamCaption}\item[{char $\ast$}]{file\+Name }\end{DoxyParamCaption})}
-
-
-
-Carrega dados das operações de um ficheiro CSV para uma lista em memória. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em file\+Name} & Nome do ficheiro \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-A lista de operações do ficheiro CSV 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{21 \{}
-\DoxyCodeLine{22     \textcolor{keywordtype}{char} line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
-\DoxyCodeLine{23     \textcolor{keywordtype}{int} a = 0, b = 0, c = 0;}
-\DoxyCodeLine{24 }
-\DoxyCodeLine{25     \mbox{\hyperlink{struct_operation}{Operation}}* operation = NULL;}
-\DoxyCodeLine{26     \mbox{\hyperlink{struct_operation}{Operation}}* \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = NULL;}
-\DoxyCodeLine{27 }
-\DoxyCodeLine{28     FILE* file = fopen(fileName, \textcolor{stringliteral}{"{}r"{}});}
-\DoxyCodeLine{29     \textcolor{keywordflow}{if} (file == NULL)}
-\DoxyCodeLine{30     \{}
-\DoxyCodeLine{31         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{32     \}}
-\DoxyCodeLine{33 }
-\DoxyCodeLine{34     \textcolor{keywordflow}{while} (!feof(file))}
-\DoxyCodeLine{35     \{}
-\DoxyCodeLine{36         \textcolor{keywordflow}{if} (fgets(line, \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}, file) != NULL)}
-\DoxyCodeLine{37         \{}
-\DoxyCodeLine{38             \textcolor{comment}{// exemplo: 1;1;1}}
-\DoxyCodeLine{39             sscanf(line, \textcolor{stringliteral}{"{}\%d;\%d;\%d"{}}, \&a, \&b, \&c);}
-\DoxyCodeLine{40             operation = \mbox{\hyperlink{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}{newOperation}}(a, b, c);}
-\DoxyCodeLine{41             \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, operation);}
-\DoxyCodeLine{42         \}}
-\DoxyCodeLine{43     \}}
-\DoxyCodeLine{44 }
-\DoxyCodeLine{45     fclose(file);}
-\DoxyCodeLine{46 }
-\DoxyCodeLine{47     \textcolor{keywordflow}{return} \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
-\DoxyCodeLine{48 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}\label{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}} 
-\index{operations.c@{operations.c}!newOperation@{newOperation}}
-\index{newOperation@{newOperation}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{newOperation()}{newOperation()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ new\+Operation (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{int}]{job\+ID,  }\item[{int}]{position }\end{DoxyParamCaption})}
-
-
-
-Criar nova operação. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em id} & Identificador da operação \\
+{\em head} & Lista de operaÃ§Ãµes \\
 \hline
 {\em job\+ID} & Identificador do trabalho \\
 \hline
-{\em position} & Posição da operação relativamente ao trabalho \\
-\hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Nova operação 
+PosiÃ§Ã£o seguinte Ã  da Ãºltima operaÃ§Ã£o do trabalho 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{59 \{}
-\DoxyCodeLine{60     \mbox{\hyperlink{struct_operation}{Operation}}* \textcolor{keyword}{new} = (\mbox{\hyperlink{struct_operation}{Operation}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_operation}{Operation}}));}
-\DoxyCodeLine{61     \textcolor{keywordflow}{if} (\textcolor{keyword}{new} == NULL) \textcolor{comment}{// se não houver memória para alocar}}
-\DoxyCodeLine{62     \{}
-\DoxyCodeLine{63         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{64     \}}
-\DoxyCodeLine{65 }
-\DoxyCodeLine{66     \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = id;}
-\DoxyCodeLine{67     \textcolor{keyword}{new}-\/>jobID = jobID;}
-\DoxyCodeLine{68     \textcolor{keyword}{new}-\/>position = position;}
-\DoxyCodeLine{69     \textcolor{keyword}{new}-\/>next = NULL;}
-\DoxyCodeLine{70 }
-\DoxyCodeLine{71     \textcolor{keywordflow}{return} \textcolor{keyword}{new};}
-\DoxyCodeLine{72 \}}
+\DoxyCodeLine{00768\ \{}
+\DoxyCodeLine{00769\ \ \ \ \ \textcolor{keywordtype}{int}\ lastPosition\ =\ 0;}
+\DoxyCodeLine{00770\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00771\ }
+\DoxyCodeLine{00772\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00773\ \ \ \ \ \{}
+\DoxyCodeLine{00774\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}\ >\ lastPosition)}
+\DoxyCodeLine{00775\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00776\ \ \ \ \ \ \ \ \ \ \ \ \ lastPosition\ =\ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00777\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00778\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00779\ \ \ \ \ \}}
+\DoxyCodeLine{00780\ }
+\DoxyCodeLine{00781\ \ \ \ \ \textcolor{keywordflow}{return}\ lastPosition\ +\ 1;}
+\DoxyCodeLine{00782\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a0d7a168cfe9d62f2deb7f01f19966c7b}\label{operations_8c_a0d7a168cfe9d62f2deb7f01f19966c7b}} 
-\index{operations.c@{operations.c}!readOperations@{readOperations}}
-\index{readOperations@{readOperations}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{readOperations()}{readOperations()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} $\ast$ read\+Operations (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_a596f42bf953668c72e2b852a4a5a40a4}\label{operations_8c_a596f42bf953668c72e2b852a4a5a40a4} 
+\index{operations.c@{operations.c}!getOperation@{getOperation}}
+\index{getOperation@{getOperation}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{getOperation()}{getOperation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} get\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Ler lista de operações de ficheiro binário. 
+Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+{\em operation\+ID} & Identificador da operaÃ§Ã£o \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+OperaÃ§Ã£o encontrada (ou NULL se nÃ£o encontrou) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00565\ \{}
+\DoxyCodeLine{00566\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00567\ \ \ \ \ \{}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00569\ \ \ \ \ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00574\ \ \ \ \ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID)}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ current;}
+\DoxyCodeLine{00578\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00580\ \ \ \ \ \}}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00583\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a34f6584f519ab078c71bf221d7aee13f}\label{operations_8c_a34f6584f519ab078c71bf221d7aee13f} 
+\index{operations.c@{operations.c}!getOperation\_ByJob@{getOperation\_ByJob}}
+\index{getOperation\_ByJob@{getOperation\_ByJob}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{getOperation\_ByJob()}{getOperation\_ByJob()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} get\+Operation\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{operation\+ID,  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
+
+
+
+Obter uma operaÃ§Ã£o da lista de operaÃ§Ãµes pelo identificador do trabalho. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+{\em operation\+ID} & Identificador da operaÃ§Ã£o \\
+\hline
+{\em job\+ID} & Identificador do trabalho \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+OperaÃ§Ã£o encontrada (ou NULL se nÃ£o encontrou) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00594\ \{}
+\DoxyCodeLine{00595\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00596\ \ \ \ \ \{}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00598\ \ \ \ \ \}}
+\DoxyCodeLine{00599\ }
+\DoxyCodeLine{00600\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00603\ \ \ \ \ \{}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID\ \&\&\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID)}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ current;}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00609\ \ \ \ \ \}}
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00611\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00612\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a738597c7756493ff091418a0a283ac25}\label{operations_8c_a738597c7756493ff091418a0a283ac25} 
+\index{operations.c@{operations.c}!insertOperation\_AtStart@{insertOperation\_AtStart}}
+\index{insertOperation\_AtStart@{insertOperation\_AtStart}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{insertOperation\_AtStart()}{insertOperation\_AtStart()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} insert\+Operation\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{new }\end{DoxyParamCaption})}
+
+
+
+Inserir nova operaÃ§Ã£o no inÃ­cio da lista de operaÃ§Ãµes. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+{\em new} & Nova operaÃ§Ã£o \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A lista de operaÃ§Ãµes atualizada 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00056\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0}{searchOperation}}(head,\ new-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}))\ \textcolor{comment}{//\ nÃ£o\ permitir\ inserir\ uma\ nova\ com\ o\ mesmo\ ID}}
+\DoxyCodeLine{00058\ \ \ \ \ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00060\ \ \ \ \ \}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00063\ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//\ se\ existir\ algum\ elemento\ na\ lista}}
+\DoxyCodeLine{00067\ \ \ \ \ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}\ =\ head;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00070\ \ \ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00073\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_ad6bab7302b857085e790a22896eb33c1}\label{operations_8c_ad6bab7302b857085e790a22896eb33c1} 
+\index{operations.c@{operations.c}!newOperation@{newOperation}}
+\index{newOperation@{newOperation}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{newOperation()}{newOperation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} new\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{job\+ID,  }\item[{int}]{position,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Criar nova operaÃ§Ã£o. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+{\em job\+ID} & Identificador do trabalho \\
+\hline
+{\em position} & Ordem da operaÃ§Ã£o a ser executada \\
+\hline
+{\em name} & Nome da operaÃ§Ã£o \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Nova operaÃ§Ã£o 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ usar\ o\ identificador\ livre\ mais\ baixo,\ porque\ contar\ os\ elementos\ repetia\ identificadores\ depois\ de\ uma\ remoÃ§Ã£o}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ nextId\ =\ 1;}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0}{searchOperation}}(head,\ nextId))}
+\DoxyCodeLine{00028\ \ \ \ \ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ nextId++;}
+\DoxyCodeLine{00030\ \ \ \ \ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ \textcolor{keyword}{new}\ =\ (\mbox{\hyperlink{struct_operation}{Operation}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_operation}{Operation}}));}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{new}\ ==\ NULL)\ \textcolor{comment}{//\ se\ nÃ£o\ houver\ memÃ³ria\ para\ alocar}}
+\DoxyCodeLine{00034\ \ \ \ \ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00036\ \ \ \ \ \}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ =\ nextId;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{new}-\/>jobID\ =\ jobID;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{new}-\/>position\ =\ position;}
+\DoxyCodeLine{00041\ \ \ \ \ strncpy(new-\/>name,\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{new}-\/>name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{new}-\/>next\ =\ NULL;\ \textcolor{comment}{//\ o\ prÃ³ximo\ elemento\ Ã©\ associado\ na\ funÃ§Ã£o\ insert}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00046\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a3d1569eecbd0a20ef7a80e8cf08f7e4c}\label{operations_8c_a3d1569eecbd0a20ef7a80e8cf08f7e4c} 
+\index{operations.c@{operations.c}!readOperations\_Binary@{readOperations\_Binary}}
+\index{readOperations\_Binary@{readOperations\_Binary}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{readOperations\_Binary()}{readOperations\_Binary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} read\+Operations\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Ler lista de operaÃ§Ãµes de ficheiro binÃ¡rio. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
@@ -637,237 +734,490 @@ Ler lista de operações de ficheiro binário.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de operações 
+A lista de operaÃ§Ãµes 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{281 \{}
-\DoxyCodeLine{282     FILE* file = NULL;}
-\DoxyCodeLine{283 }
-\DoxyCodeLine{284     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}rb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{285     \{}
-\DoxyCodeLine{286         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{287     \}}
-\DoxyCodeLine{288 }
-\DoxyCodeLine{289     \mbox{\hyperlink{struct_operation}{Operation}}* head = NULL;}
-\DoxyCodeLine{290     \mbox{\hyperlink{struct_operation}{Operation}}* current = NULL;}
-\DoxyCodeLine{291     \mbox{\hyperlink{struct_file_operation}{FileOperation}} currentInFile; \textcolor{comment}{// é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro}}
-\DoxyCodeLine{292 }
-\DoxyCodeLine{293     \textcolor{keywordflow}{while} (fread(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_operation}{FileOperation}}), 1, file)) \textcolor{comment}{// lê todos os registos do ficheiro e guarda na lista}}
-\DoxyCodeLine{294     \{}
-\DoxyCodeLine{295         current = \mbox{\hyperlink{operations_8c_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}{newOperation}}(currentInFile.\mbox{\hyperlink{struct_file_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}, currentInFile.\mbox{\hyperlink{struct_file_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}, currentInFile.\mbox{\hyperlink{struct_file_operation_a401e942526aac47cef94f478182486e7}{position}});}
-\DoxyCodeLine{296         head = \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(head, current);}
-\DoxyCodeLine{297     \}}
-\DoxyCodeLine{298 }
-\DoxyCodeLine{299     fclose(file);}
-\DoxyCodeLine{300 }
-\DoxyCodeLine{301     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{302 \}}
+\DoxyCodeLine{00328\ \{}
+\DoxyCodeLine{00329\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}rb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00331\ \ \ \ \ \{}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00333\ \ \ \ \ \}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ head\ =\ NULL;}
+\DoxyCodeLine{00336\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ NULL;}
+\DoxyCodeLine{00337\ \ \ \ \ \mbox{\hyperlink{struct_file_operation}{FileOperation}}\ currentInFile;\ \textcolor{comment}{//\ Ã©\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ nÃ£o\ Ã©\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordflow}{while}\ (fread(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_operation}{FileOperation}}),\ 1,\ file))\ \textcolor{comment}{//\ lÃª\ todos\ os\ registos\ do\ ficheiro\ e\ guarda\ na\ lista}}
+\DoxyCodeLine{00340\ \ \ \ \ \{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ current\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(head,\ currentInFile.\mbox{\hyperlink{struct_file_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}},\ currentInFile.\mbox{\hyperlink{struct_file_operation_a401e942526aac47cef94f478182486e7}{position}},\ currentInFile.\mbox{\hyperlink{struct_file_operation_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ =\ currentInFile.\mbox{\hyperlink{struct_file_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};\ \textcolor{comment}{//\ manter\ o\ identificador\ que\ estava\ guardado}}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ head\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(head,\ current);}
+\DoxyCodeLine{00349\ \ \ \ \ \}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00354\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a885845bc6bd1e81fb26161ba1a82979d}\label{operations_8c_a885845bc6bd1e81fb26161ba1a82979d}} 
-\index{operations.c@{operations.c}!searchOperation@{searchOperation}}
-\index{searchOperation@{searchOperation}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{searchOperation()}{searchOperation()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} search\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_a3baa42be341cf130470e1f02031b0a4b}\label{operations_8c_a3baa42be341cf130470e1f02031b0a4b} 
+\index{operations.c@{operations.c}!readOperations\_Example@{readOperations\_Example}}
+\index{readOperations\_Example@{readOperations\_Example}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{readOperations\_Example()}{readOperations\_Example()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} read\+Operations\+\_\+\+Example (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
 
 
-Procurar por uma operação na lista de operações. 
+Ler lista de operaÃ§Ãµes a partir do cÃ³digo. 
+
+\begin{DoxyReturn}{Retorna}
+A lista de operaÃ§Ãµes 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00256\ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ NULL;}
+\DoxyCodeLine{00258\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ operation\ =\ NULL;}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 1\ (armÃ¡rio)}}
+\DoxyCodeLine{00261\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 1,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00262\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00263\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 1,\ 2,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00264\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00265\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 1,\ 3,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00266\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00267\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 1,\ 4,\ \textcolor{stringliteral}{"{}Montar"{}});}
+\DoxyCodeLine{00268\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 2\ (banco)}}
+\DoxyCodeLine{00271\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 2,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00272\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00273\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 2,\ 2,\ \textcolor{stringliteral}{"{}Montar"{}});}
+\DoxyCodeLine{00274\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00275\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 2,\ 3,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00276\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00277\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 2,\ 4,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00278\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 3\ (estante)}}
+\DoxyCodeLine{00281\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 3,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00283\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 3,\ 2,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00285\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 3,\ 3,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00286\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00287\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 3,\ 4,\ \textcolor{stringliteral}{"{}Montar"{}});}
+\DoxyCodeLine{00288\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 4\ (cadeira)}}
+\DoxyCodeLine{00291\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 4,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00292\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00293\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 4,\ 2,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00294\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00295\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 4,\ 3,\ \textcolor{stringliteral}{"{}Montar"{}});}
+\DoxyCodeLine{00296\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00297\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 4,\ 4,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00298\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 5\ (mesa)}}
+\DoxyCodeLine{00301\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 5,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00302\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00303\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 5,\ 2,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00304\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00305\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 5,\ 3,\ \textcolor{stringliteral}{"{}Montar"{}});}
+\DoxyCodeLine{00306\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00307\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 5,\ 4,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00308\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{comment}{//\ operaÃ§Ãµes\ do\ trabalho\ 6\ (porta)}}
+\DoxyCodeLine{00311\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 6,\ 1,\ \textcolor{stringliteral}{"{}Cortar"{}});}
+\DoxyCodeLine{00312\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00313\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 6,\ 2,\ \textcolor{stringliteral}{"{}Lixar"{}});}
+\DoxyCodeLine{00314\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00315\ \ \ \ \ operation\ =\ \mbox{\hyperlink{operations_8c_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ 6,\ 3,\ \textcolor{stringliteral}{"{}Pintar"{}});}
+\DoxyCodeLine{00316\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{operations_8c_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};\ \textcolor{comment}{//\ 23\ operaÃ§Ãµes}}
+\DoxyCodeLine{00319\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_aefc4d28cc8556d9e6bf27b63ba486241}\label{operations_8c_aefc4d28cc8556d9e6bf27b63ba486241} 
+\index{operations.c@{operations.c}!readOperations\_Text@{readOperations\_Text}}
+\index{readOperations\_Text@{readOperations\_Text}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{readOperations\_Text()}{readOperations\_Text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} read\+Operations\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Carrega dados dos operaÃ§Ãµes de um ficheiro .csv para uma lista em memÃ³ria. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
-\hline
-{\em id} & Identificador da operação \\
+{\em file\+Name} & Nome do ficheiro \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+A lista de operaÃ§Ãµes 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{336 \{}
-\DoxyCodeLine{337     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{338     \{}
-\DoxyCodeLine{339         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{340     \}}
-\DoxyCodeLine{341 }
-\DoxyCodeLine{342     \mbox{\hyperlink{struct_operation}{Operation}}* current = head;}
-\DoxyCodeLine{343 }
-\DoxyCodeLine{344     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{345     \{}
-\DoxyCodeLine{346         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id})}
-\DoxyCodeLine{347         \{}
-\DoxyCodeLine{348             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{349         \}}
-\DoxyCodeLine{350         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{351     \}}
-\DoxyCodeLine{352 }
-\DoxyCodeLine{353     \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{354 \}}
+\DoxyCodeLine{00363\ \{}
+\DoxyCodeLine{00364\ \ \ \ \ FILE*\ file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{keywordflow}{if}\ (file\ ==\ NULL)}
+\DoxyCodeLine{00366\ \ \ \ \ \{}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00368\ \ \ \ \ \}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{keywordtype}{char}\ line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{keywordtype}{int}\ operationID\ =\ 0;}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordtype}{int}\ jobID\ =\ 0;}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordtype}{int}\ position\ =\ 0;}
+\DoxyCodeLine{00374\ \ \ \ \ \textcolor{keywordtype}{char}\ name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ operation\ =\ NULL;}
+\DoxyCodeLine{00377\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ NULL;}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \ \ \ \ \textcolor{keywordflow}{while}\ (fgets(line,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ file)\ !=\ NULL)}
+\DoxyCodeLine{00380\ \ \ \ \ \{}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sscanf(line,\ \textcolor{stringliteral}{"{}\%d;\%d;\%d;\%99[\string^\(\backslash\)r\(\backslash\)n]"{}},\ \&operationID,\ \&jobID,\ \&position,\ name)\ ==\ 4)\ \textcolor{comment}{//\ ignora\ o\ cabeÃ§alho\ do\ .csv}}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ operation\ =\ (\mbox{\hyperlink{struct_operation}{Operation}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_operation}{Operation}}));}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (operation\ ==\ NULL)}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ operation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ =\ operationID;}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \ \ \ \ operation-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ =\ jobID;}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \ \ \ \ operation-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}\ =\ position;}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(operation-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}},\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ operation-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \ \ \ \ operation-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}}\ =\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ operation;}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00399\ \ \ \ \ \}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}};}
+\DoxyCodeLine{00404\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_ab49dd927385119f3193df3b0ab8bea3c}\label{operations_8c_ab49dd927385119f3193df3b0ab8bea3c}} 
-\index{operations.c@{operations.c}!searchOperation\_ByJob@{searchOperation\_ByJob}}
-\index{searchOperation\_ByJob@{searchOperation\_ByJob}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{searchOperation\_ByJob()}{searchOperation\_ByJob()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} search\+Operation\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head,  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0}\label{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0} 
+\index{operations.c@{operations.c}!searchOperation@{searchOperation}}
+\index{searchOperation@{searchOperation}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{searchOperation()}{searchOperation()}}
+{\footnotesize\ttfamily bool search\+Operation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Procurar por uma operação através do identificador do trabalho, na lista de operações. 
+Procurar por uma operaÃ§Ã£o na lista de operaÃ§Ãµes. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de operações \\
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+{\em operation\+ID} & Identificador da operaÃ§Ã£o \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00508\ \{}
+\DoxyCodeLine{00509\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00510\ \ \ \ \ \{}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00512\ \ \ \ \ \}}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00514\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00517\ \ \ \ \ \{}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID)}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00524\ \ \ \ \ \}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00527\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_ab49dd927385119f3193df3b0ab8bea3c}\label{operations_8c_ab49dd927385119f3193df3b0ab8bea3c} 
+\index{operations.c@{operations.c}!searchOperation\_ByJob@{searchOperation\_ByJob}}
+\index{searchOperation\_ByJob@{searchOperation\_ByJob}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{searchOperation\_ByJob()}{searchOperation\_ByJob()}}
+{\footnotesize\ttfamily bool search\+Operation\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{job\+ID }\end{DoxyParamCaption})}
+
+
+
+Procurar por uma operaÃ§Ã£o atravÃ©s do identificador do trabalho, na lista de operaÃ§Ãµes. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Lista de operaÃ§Ãµes \\
 \hline
 {\em job\+ID} & Identificador do trabalho \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{364 \{}
-\DoxyCodeLine{365     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{366     \{}
-\DoxyCodeLine{367         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{368     \}}
-\DoxyCodeLine{369 }
-\DoxyCodeLine{370     \mbox{\hyperlink{struct_operation}{Operation}}* current = head;}
-\DoxyCodeLine{371 }
-\DoxyCodeLine{372     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{373     \{}
-\DoxyCodeLine{374         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} == jobID)}
-\DoxyCodeLine{375         \{}
-\DoxyCodeLine{376             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{377         \}}
-\DoxyCodeLine{378         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{379     \}}
-\DoxyCodeLine{380 }
-\DoxyCodeLine{381     \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{382 \}}
+\DoxyCodeLine{00537\ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00539\ \ \ \ \ \{}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00541\ \ \ \ \ \}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00546\ \ \ \ \ \{}
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ jobID)}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00550\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00552\ \ \ \ \ \}}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00555\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a972c19e4f8dc3006cf300b9e8bd0e172}\label{operations_8c_a972c19e4f8dc3006cf300b9e8bd0e172}} 
-\index{operations.c@{operations.c}!updatePosition@{updatePosition}}
-\index{updatePosition@{updatePosition}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{updatePosition()}{updatePosition()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} update\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$$\ast$}]{head,  }\item[{int}]{x\+Operation\+ID,  }\item[{int}]{y\+Operation\+ID }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_ae5d6c97f8c604d3f7ff66a51b0864cc2}\label{operations_8c_ae5d6c97f8c604d3f7ff66a51b0864cc2} 
+\index{operations.c@{operations.c}!updateOperation\_Name@{updateOperation\_Name}}
+\index{updateOperation\_Name@{updateOperation\_Name}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{updateOperation\_Name()}{updateOperation\_Name()}}
+{\footnotesize\ttfamily bool update\+Operation\+\_\+\+Name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{operation\+ID,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{new\+Name }\end{DoxyParamCaption})}
 
 
 
-Atualizar a posição de uma operação X pela posição de uma operação Y, e vice-\/versa. 
+Atualizar o nome de uma operaÃ§Ã£o existente. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Apontador para a lista de execuções \\
+{\em head} & Apontador para a lista de operaÃ§Ãµes \\
 \hline
-{\em x\+Operation\+ID} & Identificador de uma operação qualquer X \\
+{\em operation\+ID} & Identificador da operaÃ§Ã£o a ser atualizada \\
 \hline
-{\em y\+Operation\+ID} & Identificador de uma operação qualquer Y \\
+{\em new\+Name} & Novo nome para a operaÃ§Ã£o \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{110 \{}
-\DoxyCodeLine{111     \textcolor{keywordflow}{if} (*head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{112     \{}
-\DoxyCodeLine{113         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{114     \}}
-\DoxyCodeLine{115 }
-\DoxyCodeLine{116     \textcolor{keywordflow}{if} (xOperationID == yOperationID) \textcolor{comment}{// se forem iguais}}
-\DoxyCodeLine{117     \{}
-\DoxyCodeLine{118         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{119     \}}
-\DoxyCodeLine{120 }
-\DoxyCodeLine{121     \mbox{\hyperlink{struct_operation}{Operation}}* xOperation = NULL;}
-\DoxyCodeLine{122     \mbox{\hyperlink{struct_operation}{Operation}}* yOperation = NULL;}
-\DoxyCodeLine{123 }
-\DoxyCodeLine{124     xOperation = \mbox{\hyperlink{operations_8c_a824f152dae067c44c4a2c3ce6676cfa0}{getOperation}}(*head, xOperationID);}
-\DoxyCodeLine{125     yOperation = \mbox{\hyperlink{operations_8c_a824f152dae067c44c4a2c3ce6676cfa0}{getOperation}}(*head, yOperationID);}
-\DoxyCodeLine{126 }
-\DoxyCodeLine{127     \textcolor{keywordflow}{if} (xOperation == NULL || yOperation == NULL) \textcolor{comment}{// se as operações não foram encontradas}}
-\DoxyCodeLine{128     \{}
-\DoxyCodeLine{129         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{130     \}}
-\DoxyCodeLine{131 }
-\DoxyCodeLine{132     \mbox{\hyperlink{struct_operation}{Operation}}* current = *head;}
-\DoxyCodeLine{133 }
-\DoxyCodeLine{134     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{135     \{}
-\DoxyCodeLine{136         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == xOperation-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}) \textcolor{comment}{// trocar a posição da operação X pela posição da operação Y}}
-\DoxyCodeLine{137         \{}
-\DoxyCodeLine{138             current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}} = yOperation-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
-\DoxyCodeLine{139         \}}
-\DoxyCodeLine{140         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == yOperation-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}) \textcolor{comment}{// trocar a posição da operação Y pela posição da operação X}}
-\DoxyCodeLine{141         \{}
-\DoxyCodeLine{142             current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}} = xOperation-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
-\DoxyCodeLine{143         \}}
-\DoxyCodeLine{144 }
-\DoxyCodeLine{145         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{146     \}}
-\DoxyCodeLine{147 }
-\DoxyCodeLine{148     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{149 \}}
+\DoxyCodeLine{00084\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00086\ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{operations_8c_ae0cd0bb115cef3fff6ed762ec76b66c0}{searchOperation}}(*head,\ operationID))\ \textcolor{comment}{//\ se\ a\ operaÃ§Ã£o\ nÃ£o\ existir}}
+\DoxyCodeLine{00091\ \ \ \ \ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ *head;}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00098\ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ operationID)}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(current-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}},\ newName,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00106\ \ \ \ \ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00109\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{operations_8c_a535c92168a17ff038c2007300a75d708}\label{operations_8c_a535c92168a17ff038c2007300a75d708}} 
-\index{operations.c@{operations.c}!writeOperations@{writeOperations}}
-\index{writeOperations@{writeOperations}!operations.c@{operations.c}}
-\doxysubsubsection{\texorpdfstring{writeOperations()}{writeOperations()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} write\+Operations (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{head }\end{DoxyParamCaption})}
+\Hypertarget{operations_8c_a029efd25cbcbc8e69b4ba040a9d25556}\label{operations_8c_a029efd25cbcbc8e69b4ba040a9d25556} 
+\index{operations.c@{operations.c}!updateOperation\_Position@{updateOperation\_Position}}
+\index{updateOperation\_Position@{updateOperation\_Position}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{updateOperation\_Position()}{updateOperation\_Position()}}
+{\footnotesize\ttfamily bool update\+Operation\+\_\+\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{job\+ID,  }\item[{int}]{x\+Operation\+ID,  }\item[{int}]{y\+Operation\+ID }\end{DoxyParamCaption})}
 
 
 
-Armazenar lista de operações em ficheiro binário. 
+Atualizar a posiÃ§Ã£o de uma operaÃ§Ã£o X pela posiÃ§Ã£o de uma operaÃ§Ã£o Y e, vice-\/versa. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Apontador para a lista de operaÃ§Ãµes \\
+\hline
+{\em job\+ID} & Identificador do trabalho \\
+\hline
+{\em x\+Operation\+ID} & Identificador de uma operaÃ§Ã£o qualquer X \\
+\hline
+{\em y\+Operation\+ID} & Identificador de uma operaÃ§Ã£o qualquer Y \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00121\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00123\ \ \ \ \ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00125\ \ \ \ \ \}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordflow}{if}\ (xOperationID\ ==\ yOperationID)\ \textcolor{comment}{//\ se\ forem\ iguais}}
+\DoxyCodeLine{00128\ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00130\ \ \ \ \ \}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ xOperation\ =\ NULL;}
+\DoxyCodeLine{00133\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ yOperation\ =\ NULL;}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ xOperation\ =\ \mbox{\hyperlink{operations_8c_a34f6584f519ab078c71bf221d7aee13f}{getOperation\_ByJob}}(*head,\ xOperationID,\ jobID);}
+\DoxyCodeLine{00136\ \ \ \ \ yOperation\ =\ \mbox{\hyperlink{operations_8c_a34f6584f519ab078c71bf221d7aee13f}{getOperation\_ByJob}}(*head,\ yOperationID,\ jobID);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ (xOperation\ ==\ NULL\ ||\ yOperation\ ==\ NULL)\ \textcolor{comment}{//\ se\ as\ operaÃ§Ãµes\ nÃ£o\ foram\ encontradas}}
+\DoxyCodeLine{00139\ \ \ \ \ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00141\ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ *head;}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{int}\ xTempPosition\ =\ xOperation-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{int}\ yTempPosition\ =\ yOperation-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00148\ \ \ \ \ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ xOperation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})\ \textcolor{comment}{//\ trocar\ a\ posiÃ§Ã£o\ da\ operaÃ§Ã£o\ X\ pela\ posiÃ§Ã£o\ da\ operaÃ§Ã£o\ Y}}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}\ =\ yTempPosition;}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ ==\ yOperation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})\ \textcolor{comment}{//\ trocar\ a\ posiÃ§Ã£o\ da\ operaÃ§Ã£o\ Y\ pela\ posiÃ§Ã£o\ da\ operaÃ§Ã£o\ X}}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}\ =\ xTempPosition;}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00159\ \ \ \ \ \}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00162\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a65bcea0f1e0d038dbbb3f5eca8619f9d}\label{operations_8c_a65bcea0f1e0d038dbbb3f5eca8619f9d} 
+\index{operations.c@{operations.c}!writeOperations\_Binary@{writeOperations\_Binary}}
+\index{writeOperations\_Binary@{writeOperations\_Binary}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{writeOperations\_Binary()}{writeOperations\_Binary()}}
+{\footnotesize\ttfamily bool write\+Operations\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de operaÃ§Ãµes em ficheiro binÃ¡rio. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
 {\em file\+Name} & Nome do ficheiro para armazenar a lista \\
 \hline
-{\em head} & Lista de operações \\
+{\em head} & Lista de operaÃ§Ãµes \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{243 \{}
-\DoxyCodeLine{244     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{245     \{}
-\DoxyCodeLine{246         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{247     \}}
-\DoxyCodeLine{248 }
-\DoxyCodeLine{249     FILE* file = NULL;}
-\DoxyCodeLine{250 }
-\DoxyCodeLine{251     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}wb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{252     \{}
-\DoxyCodeLine{253         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{254     \}}
-\DoxyCodeLine{255 }
-\DoxyCodeLine{256     \mbox{\hyperlink{struct_operation}{Operation}}* current = head;}
-\DoxyCodeLine{257     \mbox{\hyperlink{struct_file_operation}{FileOperation}} currentInFile; \textcolor{comment}{// é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro}}
-\DoxyCodeLine{258 }
-\DoxyCodeLine{259     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{260     \{}
-\DoxyCodeLine{261         currentInFile.\mbox{\hyperlink{struct_file_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = current-\/>\mbox{\hyperlink{struct_operation_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
-\DoxyCodeLine{262         currentInFile.\mbox{\hyperlink{struct_file_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} = current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}};}
-\DoxyCodeLine{263         currentInFile.\mbox{\hyperlink{struct_file_operation_a401e942526aac47cef94f478182486e7}{position}} = current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
-\DoxyCodeLine{264         fwrite(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_operation}{FileOperation}}), 1, file); \textcolor{comment}{// guarda cada registo da lista no ficheiro}}
-\DoxyCodeLine{265 }
-\DoxyCodeLine{266         current = current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
-\DoxyCodeLine{267     \}}
-\DoxyCodeLine{268 }
-\DoxyCodeLine{269     fclose(file);}
-\DoxyCodeLine{270 }
-\DoxyCodeLine{271     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{272 \}}
+\DoxyCodeLine{00414\ \{}
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00416\ \ \ \ \ \{}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00418\ \ \ \ \ \}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00421\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}wb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00422\ \ \ \ \ \{}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00424\ \ \ \ \ \}}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00427\ \ \ \ \ \mbox{\hyperlink{struct_file_operation}{FileOperation}}\ currentInFile;\ \textcolor{comment}{//\ Ã©\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ nÃ£o\ Ã©\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00430\ \ \ \ \ \{}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ =\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ =\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}};}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_operation_a401e942526aac47cef94f478182486e7}{position}}\ =\ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ strncpy(currentInFile.\mbox{\hyperlink{struct_file_operation_abf5b047e1f527e88ab5997329d1b557b}{name}},\ current-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}},\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}});}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ fwrite(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_operation}{FileOperation}}),\ 1,\ file);\ \textcolor{comment}{//\ guarda\ cada\ registo\ da\ lista\ no\ ficheiro}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00439\ \ \ \ \ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00444\ \}}
+
+\end{DoxyCode}
+\Hypertarget{operations_8c_a2406c791c763134d5ffdb757554ecdf6}\label{operations_8c_a2406c791c763134d5ffdb757554ecdf6} 
+\index{operations.c@{operations.c}!writeOperations\_Text@{writeOperations\_Text}}
+\index{writeOperations\_Text@{writeOperations\_Text}!operations.c@{operations.c}}
+\doxysubsubsection{\texorpdfstring{writeOperations\_Text()}{writeOperations\_Text()}}
+{\footnotesize\ttfamily bool write\+Operations\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de operaÃ§Ãµes em ficheiro de texto. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em file\+Name} & Nome do ficheiro para armazenar a lista \\
+\hline
+{\em head} & Lista de operaÃ§Ãµes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00454\ \{}
+\DoxyCodeLine{00455\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}w"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00457\ \ \ \ \ \{}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00459\ \ \ \ \ \}}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ current\ =\ head;}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}ID\ da\ OperaÃ§Ã£o;ID\ da\ Tarefa;Ordem\ de\ ExecuÃ§Ã£o;Nome\(\backslash\)n"{}});\ \textcolor{comment}{//\ escreve\ o\ cabeÃ§alho\ do\ .csv}}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00466\ \ \ \ \ \{}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}\%d;\%d;\%d;\%s\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_operation_ad71a8c2a978cd38c498b77c5b914983b}{jobID}},\ current-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}},\ current-\/>\mbox{\hyperlink{struct_operation_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_operation_a9db59830dec0306ea782bae1df0736d1}{next}};}
+\DoxyCodeLine{00469\ \ \ \ \ \}}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00474\ \}}
 
 \end{DoxyCode}

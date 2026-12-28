@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['bool_0',['bool',['../data-types_8h.html#ac42e06a86a5419b9bb1eeee85c78c4e9',1,'data-types.h']]]
+  ['cell_0',['Cell',['../data-types_8h.html#a60bf09598e66928bf67a21a22bc17814',1,'data-types.h']]]
 ];

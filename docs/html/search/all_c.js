@@ -1,9 +1,11 @@
 var searchData=
 [
-  ['operation_0',['Operation',['../struct_operation.html',1,'Operation'],['../data-types_8h.html#a482954e58a1aa24c2a67b81bb6d92d9c',1,'Operation():&#160;data-types.h']]],
-  ['operationid_1',['operationID',['../struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5',1,'Execution::operationID()'],['../struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5',1,'WorkPlan::operationID()'],['../struct_cell.html#a0be948f2b8f4cdb1a8527811a08ecfd5',1,'Cell::operationID()'],['../struct_file_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5',1,'FileExecution::operationID()'],['../struct_file_cell.html#a0be948f2b8f4cdb1a8527811a08ecfd5',1,'FileCell::operationID()']]],
-  ['operations_2',['operations',['../data-types_8h.html#a141d2a58898a5ea72097da30116580ee',1,'data-types.h']]],
-  ['operations_2ec_3',['operations.c',['../operations_8c.html',1,'']]],
-  ['operations_5ffilename_5fbinary_4',['OPERATIONS_FILENAME_BINARY',['../data-types_8h.html#a3c6c24386c8e549126bc8ec7ba4ff952',1,'data-types.h']]],
-  ['operations_5ffilename_5ftext_5',['OPERATIONS_FILENAME_TEXT',['../data-types_8h.html#ae8a4c9c1d13c9e3db4d2238ef43be113',1,'data-types.h']]]
+  ['plan_0',['plan',['../data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f',1,'plan:&#160;web.c'],['../web_8c.html#a7ad917416d63c60b78e7c5996a98803f',1,'plan:&#160;web.c']]],
+  ['plan_2ec_1',['plan.c',['../plan_8c.html',1,'']]],
+  ['plan_5ffilename_5ftext_2',['PLAN_FILENAME_TEXT',['../data-types_8h.html#a545550cbf83abfc8fba0c2e55b547cf0',1,'data-types.h']]],
+  ['position_3',['position',['../struct_operation.html#a401e942526aac47cef94f478182486e7',1,'Operation::position'],['../struct_work_plan.html#a401e942526aac47cef94f478182486e7',1,'WorkPlan::position'],['../struct_file_operation.html#a401e942526aac47cef94f478182486e7',1,'FileOperation::position']]],
+  ['proposal_5fby_5fjob_4',['PROPOSAL_BY_JOB',['../data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc',1,'data-types.h']]],
+  ['proposal_5fby_5fremaining_5ftime_5',['PROPOSAL_BY_REMAINING_TIME',['../data-types_8h.html#af6ca834bb35def084bcfc427210df916',1,'data-types.h']]],
+  ['proposal_5fby_5fturn_6',['PROPOSAL_BY_TURN',['../data-types_8h.html#a2e9022e33cd86162a85065d928ffc0b0',1,'data-types.h']]],
+  ['proposal_5fimproved_7',['PROPOSAL_IMPROVED',['../data-types_8h.html#a1f61711f4e2f7c992c9bd5778e3d02dd',1,'data-types.h']]]
 ];

@@ -1,60 +1,106 @@
-\hypertarget{jobs_8c}{}\doxysection{ReferÃªncia ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/jobs.c}
-\label{jobs_8c}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/jobs.c@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/jobs.c}}
+\doxysection{ReferÃªncia ao ficheiro fjsp/jobs.c}
+\hypertarget{jobs_8c}{}\label{jobs_8c}\index{fjsp/jobs.c@{fjsp/jobs.c}}
 
 
-Ficheiro com todas as funções relativas aos trabalhos.  
+Ficheiro com todas as funÃ§Ãµes relativas aos trabalhos.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-{\ttfamily \#include \char`\"{}data-\/types.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}lists.\+h\char`\"{}}\newline
-\doxysubsection*{FunÃ§Ãµes}
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+\doxysubsubsection*{FunÃ§Ãµes}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{struct_job}{Job}} $\ast$ \mbox{\hyperlink{jobs_8c_a3767c4c6655e4d9db698c65cc1efc2cf}{load\+Jobs}} (char $\ast$file\+Name)
-\begin{DoxyCompactList}\small\item\em Carrega dados dos trabalhos de um ficheiro CSV para uma lista em memória. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_job}{Job}} $\ast$ \mbox{\hyperlink{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}{new\+Job}} (int id)
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{new\+Job}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head, const char \texorpdfstring{$\ast$}{*}name)
 \begin{DoxyCompactList}\small\item\em Criar novo trabalho. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_job}{Job}} $\ast$ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insert\+Job\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$head, \mbox{\hyperlink{struct_job}{Job}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir novo trabalho no início da lista de trabalhos. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{jobs_8c_a2c34d85e5a249e35be61dd94b5be3e87}{delete\+Job}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$$\ast$head, int id)
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insert\+Job\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}new)
+\begin{DoxyCompactList}\small\item\em Inserir novo trabalho no inÃ­cio da lista de trabalhos. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_a709b46a17a7daaee9f0eaacc7b970902}{update\+Job}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int id, const char \texorpdfstring{$\ast$}{*}new\+Name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de um trabalho existente. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_a8d4225cfa9cf5f57e0b73bdfd456e7d6}{delete\+Job}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]}, int id)
 \begin{DoxyCompactList}\small\item\em Remover um trabalho da lista de trabalhos. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{jobs_8c_a74854c567a784660b6259abbd47d821e}{write\+Jobs}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_job}{Job}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Armazenar lista de trabalhos em ficheiro binário. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_job}{Job}} $\ast$ \mbox{\hyperlink{jobs_8c_a1c30247bf14e8f64a9dad8cf280f7f2a}{read\+Jobs}} (char file\+Name\mbox{[}$\,$\mbox{]})
-\begin{DoxyCompactList}\small\item\em Ler lista de trabalhos de ficheiro binário. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{display\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$head)
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{jobs_8c_a0e0fba3667df2957bf6ba19a498f9e8a}{read\+Jobs\+\_\+\+Example}} ()
+\begin{DoxyCompactList}\small\item\em Ler lista de trabalhos a partir do cÃ³digo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{jobs_8c_ac47d76a61d6fad0727994b9ef83494e2}{read\+Jobs\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Ler lista de trabalhos de ficheiro binÃ¡rio. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{jobs_8c_a53a463597ff13ffa2fafc62334af70d7}{read\+Jobs\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Carrega dados dos trabalhos de um ficheiro .csv para uma lista em memÃ³ria. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_a49da2d60359e9d7c514f43ec809d13a7}{write\+Jobs\+\_\+\+Binary}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de trabalhos em ficheiro binÃ¡rio. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_a9bbb4457591ddd3db7c7c9a4b67524d0}{write\+Jobs\+\_\+\+Text}} (char file\+Name\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Armazenar lista de trabalhos em ficheiro de texto. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{display\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head)
 \begin{DoxyCompactList}\small\item\em Mostrar a lista de trabalhos na consola. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{search\+Job}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$head, int id)
+bool \mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{search\+Job}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head, int id)
 \begin{DoxyCompactList}\small\item\em Procurar por um trabalho na lista de trabalhos. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b}{count\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Obter a quantidade de trabalhos totais. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{jobs_8c_a72cbadab093ab1d12140ac0f70196359}{free\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$$\ast$head)
-\begin{DoxyCompactList}\small\item\em Libertar a lista de trabalhos da memória. \end{DoxyCompactList}\end{DoxyCompactItemize}
+int \mbox{\hyperlink{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b}{count\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Contar o nÃºmero de trabalhos existentes na lista de trabalhos. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{clean\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Limpar a lista de trabalhos da memÃ³ria. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{DescriÃ§Ã£o detalhada}
-Ficheiro com todas as funções relativas aos trabalhos. 
+Ficheiro com todas as funÃ§Ãµes relativas aos trabalhos. 
 
 \begin{DoxyAuthor}{Autor}
-Luís Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+LuÃ­s Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-25/03/2022 
+15/08/2024 
 \end{DoxyDate}
 
 
 \doxysubsection{DocumentaÃ§Ã£o das funÃ§Ãµes}
-\mbox{\Hypertarget{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b}\label{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b}} 
+\Hypertarget{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}\label{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4} 
+\index{jobs.c@{jobs.c}!cleanJobs@{cleanJobs}}
+\index{cleanJobs@{cleanJobs}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{cleanJobs()}{cleanJobs()}}
+{\footnotesize\ttfamily bool clean\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Limpar a lista de trabalhos da memÃ³ria. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Apontador para a lista de trabalhos \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00407\ \{}
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00409\ \ \ \ \ \{}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00411\ \ \ \ \ \}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current;}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{keywordflow}{while}\ (*head\ !=\ NULL)}
+\DoxyCodeLine{00416\ \ \ \ \ \{}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ current\ =\ *head;}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ *head\ =\ (*head)-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00420\ \ \ \ \ \}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00423\ \}}
+
+\end{DoxyCode}
+\Hypertarget{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b}\label{jobs_8c_a4e9b4f83d12b971cdcd6637db523331b} 
 \index{jobs.c@{jobs.c}!countJobs@{countJobs}}
 \index{countJobs@{countJobs}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{countJobs()}{countJobs()}}
-{\footnotesize\ttfamily int count\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{head }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int count\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
 
 
 
-Obter a quantidade de trabalhos totais. 
+Contar o nÃºmero de trabalhos existentes na lista de trabalhos. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
@@ -62,34 +108,34 @@ Obter a quantidade de trabalhos totais.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Número de trabalhos 
+Quantidade de trabalhos 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{263 \{}
-\DoxyCodeLine{264     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{265     \{}
-\DoxyCodeLine{266         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{267     \}}
-\DoxyCodeLine{268 }
-\DoxyCodeLine{269     \mbox{\hyperlink{struct_job}{Job}}* current = head;}
-\DoxyCodeLine{270     \textcolor{keywordtype}{int} counter = 0;}
-\DoxyCodeLine{271 }
-\DoxyCodeLine{272     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{273     \{}
-\DoxyCodeLine{274         counter++;}
-\DoxyCodeLine{275         current = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{276     \}}
-\DoxyCodeLine{277 }
-\DoxyCodeLine{278     \textcolor{keywordflow}{return} counter;}
-\DoxyCodeLine{279 \}}
+\DoxyCodeLine{00382\ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00384\ \ \ \ \ \{}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00386\ \ \ \ \ \}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ head;}
+\DoxyCodeLine{00389\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00392\ \ \ \ \ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ counter++;}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00395\ \ \ \ \ \}}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00398\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a2c34d85e5a249e35be61dd94b5be3e87}\label{jobs_8c_a2c34d85e5a249e35be61dd94b5be3e87}} 
+\Hypertarget{jobs_8c_a8d4225cfa9cf5f57e0b73bdfd456e7d6}\label{jobs_8c_a8d4225cfa9cf5f57e0b73bdfd456e7d6} 
 \index{jobs.c@{jobs.c}!deleteJob@{deleteJob}}
 \index{deleteJob@{deleteJob}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{deleteJob()}{deleteJob()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} delete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$$\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool delete\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{id }\end{DoxyParamCaption})}
 
 
 
@@ -103,48 +149,49 @@ Remover um trabalho da lista de trabalhos.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{105 \{}
-\DoxyCodeLine{106     \textcolor{keywordflow}{if} (*head == NULL)}
-\DoxyCodeLine{107     \{}
-\DoxyCodeLine{108         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{109     \}}
-\DoxyCodeLine{110 }
-\DoxyCodeLine{111     \mbox{\hyperlink{struct_job}{Job}}* current = *head;}
-\DoxyCodeLine{112     \mbox{\hyperlink{struct_job}{Job}}* previous = NULL;}
-\DoxyCodeLine{113 }
-\DoxyCodeLine{114     \textcolor{keywordflow}{if} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id}) \{ \textcolor{comment}{// se o elemento que será apagado é o primeiro da lista}}
-\DoxyCodeLine{115         *head = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{116         free(current);}
-\DoxyCodeLine{117         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{118     \}}
-\DoxyCodeLine{119 }
-\DoxyCodeLine{120     \textcolor{keywordflow}{while} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} != \textcolor{keywordtype}{id}) \textcolor{comment}{// procurar o elemento a ser apagado}}
-\DoxyCodeLine{121     \{}
-\DoxyCodeLine{122         previous = current;}
-\DoxyCodeLine{123         current = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{124     \}}
-\DoxyCodeLine{125 }
-\DoxyCodeLine{126     \textcolor{keywordflow}{if} (current == NULL) \textcolor{comment}{// se o elemento não foi encontrado}}
-\DoxyCodeLine{127     \{}
-\DoxyCodeLine{128         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{129     \}}
-\DoxyCodeLine{130 }
-\DoxyCodeLine{131     previous-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}} = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}}; \textcolor{comment}{// desassociar o elemento da lista}}
-\DoxyCodeLine{132     free(current);}
-\DoxyCodeLine{133 }
-\DoxyCodeLine{134     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{135 \}}
+\DoxyCodeLine{00115\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00117\ \ \ \ \ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00119\ \ \ \ \ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ *head;}
+\DoxyCodeLine{00122\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})\ \textcolor{comment}{//\ se\ o\ elemento\ que\ serÃ¡\ apagado\ Ã©\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00125\ \ \ \ \ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ *head\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ !=\ \textcolor{keywordtype}{id})\ \textcolor{comment}{//\ procurar\ o\ elemento\ a\ ser\ apagado}}
+\DoxyCodeLine{00132\ \ \ \ \ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)\ \textcolor{comment}{//\ se\ o\ elemento\ nÃ£o\ foi\ encontrado}}
+\DoxyCodeLine{00138\ \ \ \ \ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}}\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};\ \textcolor{comment}{//\ desassociar\ o\ elemento\ da\ lista}}
+\DoxyCodeLine{00143\ \ \ \ \ free(current);}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00146\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}\label{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}} 
+\Hypertarget{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}\label{jobs_8c_a91295985e34799e3cea579e2fe66d0a8} 
 \index{jobs.c@{jobs.c}!displayJobs@{displayJobs}}
 \index{displayJobs@{displayJobs}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{displayJobs()}{displayJobs()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} display\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{head }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool display\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
 
 
 
@@ -156,69 +203,37 @@ Mostrar a lista de trabalhos na consola.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{211 \{}
-\DoxyCodeLine{212     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{213     \{}
-\DoxyCodeLine{214         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{215     \}}
-\DoxyCodeLine{216 }
-\DoxyCodeLine{217     \mbox{\hyperlink{struct_job}{Job}}* current = head;}
-\DoxyCodeLine{218 }
-\DoxyCodeLine{219     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{220     \{}
-\DoxyCodeLine{221         printf(\textcolor{stringliteral}{"{}ID: \%d;\(\backslash\)n"{}}, current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}});}
-\DoxyCodeLine{222         current = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{223     \}}
-\DoxyCodeLine{224 }
-\DoxyCodeLine{225     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{226 \}}
+\DoxyCodeLine{00330\ \{}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00332\ \ \ \ \ \{}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00334\ \ \ \ \ \}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ head;}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00339\ \ \ \ \ \{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}ID:\ \%d,\ Nome:\ \%s;\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ current-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00342\ \ \ \ \ \}}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00345\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a72cbadab093ab1d12140ac0f70196359}\label{jobs_8c_a72cbadab093ab1d12140ac0f70196359}} 
-\index{jobs.c@{jobs.c}!freeJobs@{freeJobs}}
-\index{freeJobs@{freeJobs}!jobs.c@{jobs.c}}
-\doxysubsubsection{\texorpdfstring{freeJobs()}{freeJobs()}}
-{\footnotesize\ttfamily void free\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$$\ast$}]{head }\end{DoxyParamCaption})}
-
-
-
-Libertar a lista de trabalhos da memória. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em head} & Lista de trabalhos \\
-\hline
-\end{DoxyParams}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{287 \{}
-\DoxyCodeLine{288     \textcolor{keywordflow}{if} (head != NULL)}
-\DoxyCodeLine{289     \{}
-\DoxyCodeLine{290         \mbox{\hyperlink{struct_job}{Job}}* current;}
-\DoxyCodeLine{291 }
-\DoxyCodeLine{292         \textcolor{keywordflow}{while} (*head)}
-\DoxyCodeLine{293         \{}
-\DoxyCodeLine{294             current = *head;}
-\DoxyCodeLine{295             *head = (*head)-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{296             free(current);}
-\DoxyCodeLine{297         \}}
-\DoxyCodeLine{298     \}}
-\DoxyCodeLine{299 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}\label{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}} 
+\Hypertarget{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}\label{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c} 
 \index{jobs.c@{jobs.c}!insertJob\_AtStart@{insertJob\_AtStart}}
 \index{insertJob\_AtStart@{insertJob\_AtStart}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{insertJob\_AtStart()}{insertJob\_AtStart()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} $\ast$ insert\+Job\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{head,  }\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{new }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} insert\+Job\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{new }\end{DoxyParamCaption})}
 
 
 
-Inserir novo trabalho no início da lista de trabalhos. 
+Inserir novo trabalho no inÃ­cio da lista de trabalhos. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
@@ -228,85 +243,35 @@ Inserir novo trabalho no início da lista de trabalhos.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de trabalhos atualizada 
+A lista de trabalhos atualizada 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{78 \{}
-\DoxyCodeLine{79     \textcolor{keywordflow}{if} (\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(head, new-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}})) \textcolor{comment}{// não permitir inserir um novo com o mesmo ID}}
-\DoxyCodeLine{80     \{}
-\DoxyCodeLine{81         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{82     \}}
-\DoxyCodeLine{83 }
-\DoxyCodeLine{84     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{85     \{}
-\DoxyCodeLine{86         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{87     \}}
-\DoxyCodeLine{88     \textcolor{keywordflow}{else} \textcolor{comment}{// se existir algum elemento na lista}}
-\DoxyCodeLine{89     \{}
-\DoxyCodeLine{90         \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}} = head;}
-\DoxyCodeLine{91         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{92     \}}
-\DoxyCodeLine{93 }
-\DoxyCodeLine{94     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{95 \}}
+\DoxyCodeLine{00052\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(head,\ new-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}))\ \textcolor{comment}{//\ nÃ£o\ permitir\ inserir\ um\ novo\ com\ o\ mesmo\ ID}}
+\DoxyCodeLine{00054\ \ \ \ \ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00059\ \ \ \ \ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00061\ \ \ \ \ \}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//\ se\ existir\ algum\ elemento\ na\ lista}}
+\DoxyCodeLine{00063\ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}}\ =\ head;}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00066\ \ \ \ \ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00069\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a3767c4c6655e4d9db698c65cc1efc2cf}\label{jobs_8c_a3767c4c6655e4d9db698c65cc1efc2cf}} 
-\index{jobs.c@{jobs.c}!loadJobs@{loadJobs}}
-\index{loadJobs@{loadJobs}!jobs.c@{jobs.c}}
-\doxysubsubsection{\texorpdfstring{loadJobs()}{loadJobs()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} $\ast$ load\+Jobs (\begin{DoxyParamCaption}\item[{char $\ast$}]{file\+Name }\end{DoxyParamCaption})}
-
-
-
-Carrega dados dos trabalhos de um ficheiro CSV para uma lista em memória. 
-
-
-\begin{DoxyParams}{ParÃ¢metros}
-{\em file\+Name} & Nome do ficheiro \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Retorna}
-A lista de trabalhos do ficheiro CSV 
-\end{DoxyReturn}
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{21 \{}
-\DoxyCodeLine{22     \textcolor{keywordtype}{char} line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
-\DoxyCodeLine{23     \textcolor{keywordtype}{int} a = 0;}
-\DoxyCodeLine{24 }
-\DoxyCodeLine{25     \mbox{\hyperlink{struct_job}{Job}}* job = NULL;}
-\DoxyCodeLine{26     \mbox{\hyperlink{struct_job}{Job}}* \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = NULL;}
-\DoxyCodeLine{27 }
-\DoxyCodeLine{28     FILE* file = fopen(fileName, \textcolor{stringliteral}{"{}r"{}});}
-\DoxyCodeLine{29     \textcolor{keywordflow}{if} (file == NULL)}
-\DoxyCodeLine{30     \{}
-\DoxyCodeLine{31         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{32     \}}
-\DoxyCodeLine{33 }
-\DoxyCodeLine{34     \textcolor{keywordflow}{while} (!feof(file))}
-\DoxyCodeLine{35     \{}
-\DoxyCodeLine{36         \textcolor{keywordflow}{if} (fgets(line, \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}, file) != NULL)}
-\DoxyCodeLine{37         \{}
-\DoxyCodeLine{38             \textcolor{comment}{// exemplo: 1}}
-\DoxyCodeLine{39             sscanf(line, \textcolor{stringliteral}{"{}\%d"{}}, \&a);}
-\DoxyCodeLine{40             job = \mbox{\hyperlink{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}{newJob}}(a);}
-\DoxyCodeLine{41             \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, job);}
-\DoxyCodeLine{42         \}}
-\DoxyCodeLine{43     \}}
-\DoxyCodeLine{44 }
-\DoxyCodeLine{45     fclose(file);}
-\DoxyCodeLine{46 }
-\DoxyCodeLine{47     \textcolor{keywordflow}{return} \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}};}
-\DoxyCodeLine{48 \}}
-
-\end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}\label{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}} 
+\Hypertarget{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}\label{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e} 
 \index{jobs.c@{jobs.c}!newJob@{newJob}}
 \index{newJob@{newJob}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{newJob()}{newJob()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} $\ast$ new\+Job (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} new\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
 
 
 
@@ -314,7 +279,9 @@ Criar novo trabalho.
 
 
 \begin{DoxyParams}{ParÃ¢metros}
-{\em id} & Identificador do trabalho \\
+{\em head} & Lista de trabalhos \\
+\hline
+{\em name} & Nome do trabalho \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
@@ -322,29 +289,38 @@ Novo trabalho
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{57 \{}
-\DoxyCodeLine{58     \mbox{\hyperlink{struct_job}{Job}}* \textcolor{keyword}{new} = (\mbox{\hyperlink{struct_job}{Job}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_job}{Job}}));}
-\DoxyCodeLine{59     \textcolor{keywordflow}{if} (\textcolor{keyword}{new} == NULL) \textcolor{comment}{// se não houver memória para alocar}}
-\DoxyCodeLine{60     \{}
-\DoxyCodeLine{61         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{62     \}}
-\DoxyCodeLine{63 }
-\DoxyCodeLine{64     \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = id;}
-\DoxyCodeLine{65     \textcolor{keyword}{new}-\/>next = NULL;}
-\DoxyCodeLine{66 }
-\DoxyCodeLine{67     \textcolor{keywordflow}{return} \textcolor{keyword}{new};}
-\DoxyCodeLine{68 \}}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ usar\ o\ identificador\ livre\ mais\ baixo,\ porque\ contar\ os\ elementos\ repetia\ identificadores\ depois\ de\ uma\ remoÃ§Ã£o}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ nextId\ =\ 1;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(head,\ nextId))}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ nextId++;}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ \textcolor{keyword}{new}\ =\ (\mbox{\hyperlink{struct_job}{Job}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_job}{Job}}));}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{new}\ ==\ NULL)\ \textcolor{comment}{//\ se\ nÃ£o\ houver\ memÃ³ria\ para\ alocar}}
+\DoxyCodeLine{00032\ \ \ \ \ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00034\ \ \ \ \ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ nextId;}
+\DoxyCodeLine{00037\ \ \ \ \ strncpy(new-\/>name,\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{new}-\/>name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{new}-\/>next\ =\ NULL;\ \textcolor{comment}{//\ o\ prÃ³ximo\ elemento\ Ã©\ associado\ na\ funÃ§Ã£o\ insert}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00042\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a1c30247bf14e8f64a9dad8cf280f7f2a}\label{jobs_8c_a1c30247bf14e8f64a9dad8cf280f7f2a}} 
-\index{jobs.c@{jobs.c}!readJobs@{readJobs}}
-\index{readJobs@{readJobs}!jobs.c@{jobs.c}}
-\doxysubsubsection{\texorpdfstring{readJobs()}{readJobs()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} $\ast$ read\+Jobs (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+\Hypertarget{jobs_8c_ac47d76a61d6fad0727994b9ef83494e2}\label{jobs_8c_ac47d76a61d6fad0727994b9ef83494e2} 
+\index{jobs.c@{jobs.c}!readJobs\_Binary@{readJobs\_Binary}}
+\index{readJobs\_Binary@{readJobs\_Binary}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{readJobs\_Binary()}{readJobs\_Binary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} read\+Jobs\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
 
 
 
-Ler lista de trabalhos de ficheiro binário. 
+Ler lista de trabalhos de ficheiro binÃ¡rio. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
@@ -352,39 +328,140 @@ Ler lista de trabalhos de ficheiro binário.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de trabalhos 
+A lista de trabalhos 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{181 \{}
-\DoxyCodeLine{182     FILE* file = NULL;}
-\DoxyCodeLine{183 }
-\DoxyCodeLine{184     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}rb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{185     \{}
-\DoxyCodeLine{186         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{187     \}}
-\DoxyCodeLine{188 }
-\DoxyCodeLine{189     \mbox{\hyperlink{struct_job}{Job}}* head = NULL;}
-\DoxyCodeLine{190     \mbox{\hyperlink{struct_job}{Job}}* current = NULL;}
-\DoxyCodeLine{191     \mbox{\hyperlink{struct_file_job}{FileJob}} currentInFile; \textcolor{comment}{// é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro}}
-\DoxyCodeLine{192 }
-\DoxyCodeLine{193     \textcolor{keywordflow}{while} (fread(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_job}{FileJob}}), 1, file)) \textcolor{comment}{// lê todos os registos do ficheiro e guarda na lista}}
-\DoxyCodeLine{194     \{}
-\DoxyCodeLine{195         current = \mbox{\hyperlink{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}{newJob}}(currentInFile.\mbox{\hyperlink{struct_file_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}});}
-\DoxyCodeLine{196         head = \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(head, current);}
-\DoxyCodeLine{197     \}}
-\DoxyCodeLine{198 }
-\DoxyCodeLine{199     fclose(file);}
-\DoxyCodeLine{200 }
-\DoxyCodeLine{201     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{202 \}}
+\DoxyCodeLine{00181\ \{}
+\DoxyCodeLine{00182\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}rb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00184\ \ \ \ \ \{}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00186\ \ \ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ head\ =\ NULL;}
+\DoxyCodeLine{00189\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ NULL;}
+\DoxyCodeLine{00190\ \ \ \ \ \mbox{\hyperlink{struct_file_job}{FileJob}}\ currentInFile;\ \textcolor{comment}{//\ Ã©\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ nÃ£o\ Ã©\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordflow}{while}\ (fread(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_job}{FileJob}}),\ 1,\ file))\ \textcolor{comment}{//\ lÃª\ todos\ os\ registos\ do\ ficheiro\ e\ guarda\ na\ lista}}
+\DoxyCodeLine{00193\ \ \ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ current\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(head,\ currentInFile.\mbox{\hyperlink{struct_file_job_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current\ ==\ NULL)}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ currentInFile.\mbox{\hyperlink{struct_file_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};\ \textcolor{comment}{//\ manter\ o\ identificador\ que\ estava\ guardado}}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ head\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(head,\ current);}
+\DoxyCodeLine{00202\ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00207\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_acb39186105e381d629e2db05d66ddbaa}\label{jobs_8c_acb39186105e381d629e2db05d66ddbaa}} 
+\Hypertarget{jobs_8c_a0e0fba3667df2957bf6ba19a498f9e8a}\label{jobs_8c_a0e0fba3667df2957bf6ba19a498f9e8a} 
+\index{jobs.c@{jobs.c}!readJobs\_Example@{readJobs\_Example}}
+\index{readJobs\_Example@{readJobs\_Example}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{readJobs\_Example()}{readJobs\_Example()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} read\+Jobs\+\_\+\+Example (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Ler lista de trabalhos a partir do cÃ³digo. 
+
+\begin{DoxyReturn}{Retorna}
+A lista de trabalhos 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00154\ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ NULL;}
+\DoxyCodeLine{00156\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ job\ =\ NULL;}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}ArmÃ¡rio"{}});}
+\DoxyCodeLine{00159\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00160\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}Banco"{}});}
+\DoxyCodeLine{00161\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00162\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}Estante"{}});}
+\DoxyCodeLine{00163\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00164\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}Cadeira"{}});}
+\DoxyCodeLine{00165\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00166\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}Mesa"{}});}
+\DoxyCodeLine{00167\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00168\ \ \ \ \ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{stringliteral}{"{}Porta"{}});}
+\DoxyCodeLine{00169\ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}};}
+\DoxyCodeLine{00172\ \}}
+
+\end{DoxyCode}
+\Hypertarget{jobs_8c_a53a463597ff13ffa2fafc62334af70d7}\label{jobs_8c_a53a463597ff13ffa2fafc62334af70d7} 
+\index{jobs.c@{jobs.c}!readJobs\_Text@{readJobs\_Text}}
+\index{readJobs\_Text@{readJobs\_Text}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{readJobs\_Text()}{readJobs\_Text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} read\+Jobs\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Carrega dados dos trabalhos de um ficheiro .csv para uma lista em memÃ³ria. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em file\+Name} & Nome do ficheiro \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A lista de trabalhos do ficheiro .csv 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00216\ \{}
+\DoxyCodeLine{00217\ \ \ \ \ FILE*\ file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordflow}{if}\ (file\ ==\ NULL)}
+\DoxyCodeLine{00219\ \ \ \ \ \{}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00221\ \ \ \ \ \}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordtype}{char}\ line[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id}\ =\ 0;}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{char}\ name[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ job\ =\ NULL;}
+\DoxyCodeLine{00228\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ NULL;}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordflow}{while}\ (fgets(line,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ file)\ !=\ NULL)}
+\DoxyCodeLine{00231\ \ \ \ \ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sscanf(line,\ \textcolor{stringliteral}{"{}\%d;\%99[\string^\(\backslash\)r\(\backslash\)n]"{}},\ \&\textcolor{keywordtype}{id},\ name)\ ==\ 2)\ \textcolor{comment}{//\ ignora\ o\ cabeÃ§alho\ do\ .csv}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ job\ =\ (\mbox{\hyperlink{struct_job}{Job}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_job}{Job}}));}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (job\ ==\ NULL)}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ job-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ id;}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(job-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}},\ name,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ job-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ job-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}}\ =\ NULL;}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00248\ \ \ \ \ \}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}};}
+\DoxyCodeLine{00253\ \}}
+
+\end{DoxyCode}
+\Hypertarget{jobs_8c_acb39186105e381d629e2db05d66ddbaa}\label{jobs_8c_acb39186105e381d629e2db05d66ddbaa} 
 \index{jobs.c@{jobs.c}!searchJob@{searchJob}}
 \index{searchJob@{searchJob}!jobs.c@{jobs.c}}
 \doxysubsubsection{\texorpdfstring{searchJob()}{searchJob()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} search\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool search\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{id }\end{DoxyParamCaption})}
 
 
 
@@ -398,40 +475,92 @@ Procurar por um trabalho na lista de trabalhos.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{236 \{}
-\DoxyCodeLine{237     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{238     \{}
-\DoxyCodeLine{239         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{240     \}}
-\DoxyCodeLine{241 }
-\DoxyCodeLine{242     \mbox{\hyperlink{struct_job}{Job}}* current = head;}
-\DoxyCodeLine{243 }
-\DoxyCodeLine{244     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{245     \{}
-\DoxyCodeLine{246         \textcolor{keywordflow}{if} (current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} == \textcolor{keywordtype}{id})}
-\DoxyCodeLine{247         \{}
-\DoxyCodeLine{248             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{249         \}}
-\DoxyCodeLine{250         current = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{251     \}}
-\DoxyCodeLine{252 }
-\DoxyCodeLine{253     \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{254 \}}
+\DoxyCodeLine{00355\ \{}
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00357\ \ \ \ \ \{}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00359\ \ \ \ \ \}}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00361\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ head;}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00364\ \ \ \ \ \{}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00370\ \ \ \ \ \}}
+\DoxyCodeLine{00371\ }
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00373\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{jobs_8c_a74854c567a784660b6259abbd47d821e}\label{jobs_8c_a74854c567a784660b6259abbd47d821e}} 
-\index{jobs.c@{jobs.c}!writeJobs@{writeJobs}}
-\index{writeJobs@{writeJobs}!jobs.c@{jobs.c}}
-\doxysubsubsection{\texorpdfstring{writeJobs()}{writeJobs()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} write\+Jobs (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{head }\end{DoxyParamCaption})}
+\Hypertarget{jobs_8c_a709b46a17a7daaee9f0eaacc7b970902}\label{jobs_8c_a709b46a17a7daaee9f0eaacc7b970902} 
+\index{jobs.c@{jobs.c}!updateJob@{updateJob}}
+\index{updateJob@{updateJob}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{updateJob()}{updateJob()}}
+{\footnotesize\ttfamily bool update\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]},  }\item[{int}]{id,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{new\+Name }\end{DoxyParamCaption})}
 
 
 
-Armazenar lista de trabalhos em ficheiro binário. 
+Atualizar o nome de um trabalho existente. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em head} & Apontador para a lista de trabalhos \\
+\hline
+{\em id} & Identificador do trabalho a ser atualizado \\
+\hline
+{\em new\+Name} & Novo nome para o trabalho \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00080\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ *head\ ==\ NULL)}
+\DoxyCodeLine{00082\ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(*head,\ \textcolor{keywordtype}{id}))\ \textcolor{comment}{//\ se\ o\ trabalho\ nÃ£o\ existir}}
+\DoxyCodeLine{00087\ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00089\ \ \ \ \ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ *head;}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00094\ \ \ \ \ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ ==\ \textcolor{keywordtype}{id})}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(current-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}},\ newName,\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1);}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ current-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}}[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};\ \textcolor{comment}{//\ assegura\ que\ o\ nome\ termina\ com\ '\(\backslash\)0'}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00102\ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00105\ \}}
+
+\end{DoxyCode}
+\Hypertarget{jobs_8c_a49da2d60359e9d7c514f43ec809d13a7}\label{jobs_8c_a49da2d60359e9d7c514f43ec809d13a7} 
+\index{jobs.c@{jobs.c}!writeJobs\_Binary@{writeJobs\_Binary}}
+\index{writeJobs\_Binary@{writeJobs\_Binary}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{writeJobs\_Binary()}{writeJobs\_Binary()}}
+{\footnotesize\ttfamily bool write\+Jobs\+\_\+\+Binary (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de trabalhos em ficheiro binÃ¡rio. 
 
 
 \begin{DoxyParams}{ParÃ¢metros}
@@ -441,37 +570,83 @@ Armazenar lista de trabalhos em ficheiro binário.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da função (se funcionou ou não) 
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{145 \{}
-\DoxyCodeLine{146     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se lista está vazia}}
-\DoxyCodeLine{147     \{}
-\DoxyCodeLine{148         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{149     \}}
-\DoxyCodeLine{150 }
-\DoxyCodeLine{151     FILE* file = NULL;}
-\DoxyCodeLine{152 }
-\DoxyCodeLine{153     \textcolor{keywordflow}{if} ((file = fopen(fileName, \textcolor{stringliteral}{"{}wb"{}})) == NULL) \textcolor{comment}{// erro ao abrir o ficheiro}}
-\DoxyCodeLine{154     \{}
-\DoxyCodeLine{155         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{156     \}}
-\DoxyCodeLine{157 }
-\DoxyCodeLine{158     \mbox{\hyperlink{struct_job}{Job}}* current = head;}
-\DoxyCodeLine{159     \mbox{\hyperlink{struct_file_job}{FileJob}} currentInFile; \textcolor{comment}{// é a mesma estrutura mas sem o campo *next, uma vez que esse campo não é armazenado no ficheiro}}
-\DoxyCodeLine{160 }
-\DoxyCodeLine{161     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{162     \{}
-\DoxyCodeLine{163         currentInFile.\mbox{\hyperlink{struct_file_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}} = current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
-\DoxyCodeLine{164         fwrite(\&currentInFile, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_job}{FileJob}}), 1, file); \textcolor{comment}{// guarda cada registo da lista no ficheiro}}
-\DoxyCodeLine{165 }
-\DoxyCodeLine{166         current = current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{167     \}}
-\DoxyCodeLine{168 }
-\DoxyCodeLine{169     fclose(file);}
-\DoxyCodeLine{170 }
-\DoxyCodeLine{171     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{172 \}}
+\DoxyCodeLine{00263\ \{}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00265\ \ \ \ \ \{}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00267\ \ \ \ \ \}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}wb"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00271\ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00273\ \ \ \ \ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ head;}
+\DoxyCodeLine{00276\ \ \ \ \ \mbox{\hyperlink{struct_file_job}{FileJob}}\ currentInFile;\ \textcolor{comment}{//\ Ã©\ a\ mesma\ estrutura\ mas\ sem\ o\ campo\ *next,\ uma\ vez\ que\ esse\ campo\ nÃ£o\ Ã©\ armazenado\ no\ ficheiro}}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00279\ \ \ \ \ \{}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ currentInFile.\mbox{\hyperlink{struct_file_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}\ =\ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}};}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ strncpy(currentInFile.\mbox{\hyperlink{struct_file_job_abf5b047e1f527e88ab5997329d1b557b}{name}},\ current-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}},\ \mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}});}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ fwrite(\&currentInFile,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_file_job}{FileJob}}),\ 1,\ file);\ \textcolor{comment}{//\ guarda\ cada\ registo\ da\ lista\ no\ ficheiro}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00286\ \ \ \ \ \}}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00291\ \}}
+
+\end{DoxyCode}
+\Hypertarget{jobs_8c_a9bbb4457591ddd3db7c7c9a4b67524d0}\label{jobs_8c_a9bbb4457591ddd3db7c7c9a4b67524d0} 
+\index{jobs.c@{jobs.c}!writeJobs\_Text@{writeJobs\_Text}}
+\index{writeJobs\_Text@{writeJobs\_Text}!jobs.c@{jobs.c}}
+\doxysubsubsection{\texorpdfstring{writeJobs\_Text()}{writeJobs\_Text()}}
+{\footnotesize\ttfamily bool write\+Jobs\+\_\+\+Text (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Armazenar lista de trabalhos em ficheiro de texto. 
+
+
+\begin{DoxyParams}{ParÃ¢metros}
+{\em file\+Name} & Nome do ficheiro para armazenar a lista \\
+\hline
+{\em head} & Lista de trabalhos \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da funÃ§Ã£o (se funcionou ou nÃ£o) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00301\ \{}
+\DoxyCodeLine{00302\ \ \ \ \ FILE*\ file\ =\ NULL;}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordflow}{if}\ ((file\ =\ fopen(fileName,\ \textcolor{stringliteral}{"{}w"{}}))\ ==\ NULL)\ \textcolor{comment}{//\ erro\ ao\ abrir\ o\ ficheiro}}
+\DoxyCodeLine{00304\ \ \ \ \ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00306\ \ \ \ \ \}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ current\ =\ head;}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}ID;Nome\(\backslash\)n"{}});\ \textcolor{comment}{//\ escreve\ o\ cabeÃ§alho\ do\ .csv}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00313\ \ \ \ \ \{}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ fprintf(file,\ \textcolor{stringliteral}{"{}\%d;\%s\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ current-\/>\mbox{\hyperlink{struct_job_abf5b047e1f527e88ab5997329d1b557b}{name}});}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00316\ \ \ \ \ \}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ fclose(file);}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00321\ \}}
 
 \end{DoxyCode}

@@ -1,11 +1,11 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.3"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Flexible Job Shop Problem: Referência ao ficheiro C:/LUIS-PEREIRA/Repositorios/fjssp/fjssp/work-plans.c</title>
+<title>Flexible Job Shop Problem: Referência ao ficheiro fjsp/work-plans.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -30,10 +30,10 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Gerado por Doxygen 1.9.3 -->
+<!-- Gerado por Doxygen 1.9.8 -->
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-var searchBox = new SearchBox("searchBox", "search",'Localizar','.html');
+var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
 <script type="text/javascript" src="menudata.js"></script>
@@ -56,14 +56,21 @@ $(function() {
 
 <!-- iframe showing the search results (closed by default) -->
 <div id="MSearchResultsWindow">
-<iframe src="javascript:void(0)" frameborder="0" 
-        name="MSearchResults" id="MSearchResults">
-</iframe>
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
 </div>
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_45c3d416b95fca600a286ee78c23e56e.html">fjssp</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_dc4c55777c4f38be85ade1bcd184e8c5.html">fjsp</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -73,50 +80,165 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Ficheiro com todas as fun��es relativas aos trabalhos para produ��o.  
+<p>Ficheiro com todas as funções relativas aos trabalhos para produção.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="data-types_8h_source.html">data-types.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="lists_8h_source.html">lists.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="utils_8h_source.html">utils.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
-<tr class="memitem:a9d91c27cd0a905114a14ab0f12d22c5a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a9d91c27cd0a905114a14ab0f12d22c5a">newWorkPlan</a> (int jobID, int operationID, int machineID, int runtime, int position)</td></tr>
-<tr class="memdesc:a9d91c27cd0a905114a14ab0f12d22c5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Criar novo plano de trabalho.  <a href="work-plans_8c.html#a9d91c27cd0a905114a14ab0f12d22c5a">Mais...</a><br /></td></tr>
-<tr class="separator:a9d91c27cd0a905114a14ab0f12d22c5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41ca9cc709483758909c825ec05be48a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_work_plan.html">WorkPlan</a> *new)</td></tr>
-<tr class="memdesc:a41ca9cc709483758909c825ec05be48a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserir no plano de trabalho no in�cio da lista de opera��es.  <a href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">Mais...</a><br /></td></tr>
+<tr class="memitem:a10ac3e2986068416bb9ea198477e5e62" id="r_a10ac3e2986068416bb9ea198477e5e62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a10ac3e2986068416bb9ea198477e5e62">newWorkPlan</a> (int jobID, int operationID, int machineID, int runtime, int remainingTime, int position)</td></tr>
+<tr class="memdesc:a10ac3e2986068416bb9ea198477e5e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Criar novo plano de trabalho.  <br /></td></tr>
+<tr class="separator:a10ac3e2986068416bb9ea198477e5e62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41ca9cc709483758909c825ec05be48a" id="r_a41ca9cc709483758909c825ec05be48a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_work_plan.html">WorkPlan</a> *new)</td></tr>
+<tr class="memdesc:a41ca9cc709483758909c825ec05be48a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserir no plano de trabalho no início da lista de operações.  <br /></td></tr>
 <tr class="separator:a41ca9cc709483758909c825ec05be48a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adbe79b8a4b64aa05edb2545c1ba33674"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#adbe79b8a4b64aa05edb2545c1ba33674">insertWorkPlan_ByJob_AtList</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_work_plan.html">WorkPlan</a> *new)</td></tr>
-<tr class="memdesc:adbe79b8a4b64aa05edb2545c1ba33674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista de planos de trabalhos.  <a href="work-plans_8c.html#adbe79b8a4b64aa05edb2545c1ba33674">Mais...</a><br /></td></tr>
-<tr class="separator:adbe79b8a4b64aa05edb2545c1ba33674"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05442746cf729c59ad9396084b796594"><td class="memItemLeft" align="right" valign="top"><a class="el" href="data-types_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a05442746cf729c59ad9396084b796594">displayWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head)</td></tr>
-<tr class="memdesc:a05442746cf729c59ad9396084b796594"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostrar a lista de planos de trabalhos na consola.  <a href="work-plans_8c.html#a05442746cf729c59ad9396084b796594">Mais...</a><br /></td></tr>
+<tr class="memitem:ad50a6eda8aef0b0bfd6f47aa08512ce2" id="r_ad50a6eda8aef0b0bfd6f47aa08512ce2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#ad50a6eda8aef0b0bfd6f47aa08512ce2">isWorkPlan_Before</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *x, <a class="el" href="struct_work_plan.html">WorkPlan</a> *y, int proposal)</td></tr>
+<tr class="memdesc:ad50a6eda8aef0b0bfd6f47aa08512ce2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamento. Em todas as propostas, as operações do mesmo trabalho mantêm a ordem.  <br /></td></tr>
+<tr class="separator:ad50a6eda8aef0b0bfd6f47aa08512ce2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abeb88fb70b3de4892d286a57bd401073" id="r_abeb88fb70b3de4892d286a57bd401073"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#abeb88fb70b3de4892d286a57bd401073">insertWorkPlan_ByProposal_AtList</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_work_plan.html">WorkPlan</a> *new, int proposal)</td></tr>
+<tr class="memdesc:abeb88fb70b3de4892d286a57bd401073"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento.  <br /></td></tr>
+<tr class="separator:abeb88fb70b3de4892d286a57bd401073"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05442746cf729c59ad9396084b796594" id="r_a05442746cf729c59ad9396084b796594"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a05442746cf729c59ad9396084b796594">displayWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head)</td></tr>
+<tr class="memdesc:a05442746cf729c59ad9396084b796594"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostrar a lista de planos de trabalhos na consola.  <br /></td></tr>
 <tr class="separator:a05442746cf729c59ad9396084b796594"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac04ab13b740af9d6610c37e07a62a4a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#ac04ab13b740af9d6610c37e07a62a4a2">sortWorkPlans_ByJob</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head)</td></tr>
-<tr class="memdesc:ac04ab13b740af9d6610c37e07a62a4a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordenar planos de trabalhos por ordem crescente da posi��o das opera��es num job.  <a href="work-plans_8c.html#ac04ab13b740af9d6610c37e07a62a4a2">Mais...</a><br /></td></tr>
-<tr class="separator:ac04ab13b740af9d6610c37e07a62a4a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2e6befb227913b848f0109b2ed92f4eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a2e6befb227913b848f0109b2ed92f4eb">getAllWorkPlans</a> (<a class="el" href="struct_job.html">Job</a> *<a class="el" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="el" href="struct_operation.html">Operation</a> *<a class="el" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="el" href="struct_execution.html">Execution</a> *<a class="el" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>)</td></tr>
-<tr class="memdesc:a2e6befb227913b848f0109b2ed92f4eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter todos os planos de trabalhos para um realizar um plano de produ��o.  <a href="work-plans_8c.html#a2e6befb227913b848f0109b2ed92f4eb">Mais...</a><br /></td></tr>
+<tr class="memitem:a7920e4ca1cabe9f015968799ba549fe7" id="r_a7920e4ca1cabe9f015968799ba549fe7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a7920e4ca1cabe9f015968799ba549fe7">sortWorkPlans_ByProposal</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, int proposal)</td></tr>
+<tr class="memdesc:a7920e4ca1cabe9f015968799ba549fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordenar planos de trabalhos, pela ordem de uma proposta de escalonamento.  <br /></td></tr>
+<tr class="separator:a7920e4ca1cabe9f015968799ba549fe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e6befb227913b848f0109b2ed92f4eb" id="r_a2e6befb227913b848f0109b2ed92f4eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a2e6befb227913b848f0109b2ed92f4eb">getAllWorkPlans</a> (<a class="el" href="struct_job.html">Job</a> *<a class="el" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="el" href="struct_operation.html">Operation</a> *<a class="el" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="el" href="struct_execution.html">Execution</a> *<a class="el" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>)</td></tr>
+<tr class="memdesc:a2e6befb227913b848f0109b2ed92f4eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter todos os planos de trabalhos para realizar um plano de produção.  <br /></td></tr>
 <tr class="separator:a2e6befb227913b848f0109b2ed92f4eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a825edfecbd8e0d59e20057411e24b1ae"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a825edfecbd8e0d59e20057411e24b1ae">getFullTimeOfPlan</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head)</td></tr>
-<tr class="memdesc:a825edfecbd8e0d59e20057411e24b1ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter o tempo total do plano.  <a href="work-plans_8c.html#a825edfecbd8e0d59e20057411e24b1ae">Mais...</a><br /></td></tr>
-<tr class="separator:a825edfecbd8e0d59e20057411e24b1ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00dbca13f168a29deb10d5f95e3a5ab1" id="r_a00dbca13f168a29deb10d5f95e3a5ab1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a00dbca13f168a29deb10d5f95e3a5ab1">updateJobPositions_AtWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, const int jobsOrder[], int numberOfJobs)</td></tr>
+<tr class="memdesc:a00dbca13f168a29deb10d5f95e3a5ab1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualizar a posição dos trabalhos na PROPOSAL_BY_JOB, segundo uma ordem escolhida.  <br /></td></tr>
+<tr class="separator:a00dbca13f168a29deb10d5f95e3a5ab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabfe78f23c11b042265d1d50fb0b74bd" id="r_aabfe78f23c11b042265d1d50fb0b74bd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#aabfe78f23c11b042265d1d50fb0b74bd">getMinTime_ToCompleteAllJobs</a> (<a class="el" href="struct_job.html">Job</a> *<a class="el" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="el" href="struct_operation.html">Operation</a> *<a class="el" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="el" href="struct_execution.html">Execution</a> *<a class="el" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, int numberOfMachines)</td></tr>
+<tr class="memdesc:aabfe78f23c11b042265d1d50fb0b74bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter o mínimo teórico de tempo para completar todos os trabalhos. Nenhum plano consegue demorar menos do que o trabalho mais longo, nem menos do que todo o trabalho dividido igualmente pelas máquinas.  <br /></td></tr>
+<tr class="separator:aabfe78f23c11b042265d1d50fb0b74bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90f97d4ccddab753a481a8f7c58c7a6a" id="r_a90f97d4ccddab753a481a8f7c58c7a6a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a90f97d4ccddab753a481a8f7c58c7a6a">countWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head)</td></tr>
+<tr class="memdesc:a90f97d4ccddab753a481a8f7c58c7a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contar o número de planos de trabalhos existentes na lista.  <br /></td></tr>
+<tr class="separator:a90f97d4ccddab753a481a8f7c58c7a6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f5be92fb1ff277a7c0207747dd312c6" id="r_a8f5be92fb1ff277a7c0207747dd312c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, int index)</td></tr>
+<tr class="memdesc:a8f5be92fb1ff277a7c0207747dd312c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter um plano de trabalho pelo índice na lista.  <br /></td></tr>
+<tr class="separator:a8f5be92fb1ff277a7c0207747dd312c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabd52a48cf5e4f0969509cc9c5960292" id="r_aabd52a48cf5e4f0969509cc9c5960292"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#aabd52a48cf5e4f0969509cc9c5960292">swapWorkPlan_WithNext</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, int index)</td></tr>
+<tr class="memdesc:aabd52a48cf5e4f0969509cc9c5960292"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trocar um plano de trabalho com o que está a seguir na lista.  <br /></td></tr>
+<tr class="separator:aabd52a48cf5e4f0969509cc9c5960292"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a08e2f4e76f6c8fe6a5c231350054b" id="r_a93a08e2f4e76f6c8fe6a5c231350054b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a93a08e2f4e76f6c8fe6a5c231350054b">moveWorkPlan</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, int from, int to)</td></tr>
+<tr class="memdesc:a93a08e2f4e76f6c8fe6a5c231350054b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo trabalho, porque a ordem das operações de um trabalho não pode mudar.  <br /></td></tr>
+<tr class="separator:a93a08e2f4e76f6c8fe6a5c231350054b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3337a150031c121d8e6702eff77c64e6" id="r_a3337a150031c121d8e6702eff77c64e6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a3337a150031c121d8e6702eff77c64e6">getInitialTime_OfWorkPlan</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_work_plan.html">WorkPlan</a> *workPlan, int machineID)</td></tr>
+<tr class="memdesc:a3337a150031c121d8e6702eff77c64e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho. A máquina tem de estar livre e a operação anterior do mesmo trabalho tem de ter acabado.  <br /></td></tr>
+<tr class="separator:a3337a150031c121d8e6702eff77c64e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9deb357c4792b19a8f2e320f6804beb6" id="r_a9deb357c4792b19a8f2e320f6804beb6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a9deb357c4792b19a8f2e320f6804beb6">scheduleWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_execution.html">Execution</a> *<a class="el" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, bool onlyFastest)</td></tr>
+<tr class="memdesc:a9deb357c4792b19a8f2e320f6804beb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista.  <br /></td></tr>
+<tr class="separator:a9deb357c4792b19a8f2e320f6804beb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c0f839746dc8c21c3064419eafb3f99" id="r_a9c0f839746dc8c21c3064419eafb3f99"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a9c0f839746dc8c21c3064419eafb3f99">improveWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head, <a class="el" href="struct_execution.html">Execution</a> *<a class="el" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, int attempts)</td></tr>
+<tr class="memdesc:a9c0f839746dc8c21c3064419eafb3f99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Melhorar a ordem dos planos de trabalhos. Muda uma operação de sítio de cada vez e só desfaz a mudança se o tempo total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores.  <br /></td></tr>
+<tr class="separator:a9c0f839746dc8c21c3064419eafb3f99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9839d46610ae1e238889e44582d337a0" id="r_a9839d46610ae1e238889e44582d337a0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="work-plans_8c.html#a9839d46610ae1e238889e44582d337a0">cleanWorkPlans</a> (<a class="el" href="struct_work_plan.html">WorkPlan</a> *head[])</td></tr>
+<tr class="memdesc:a9839d46610ae1e238889e44582d337a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limpar a lista de planos de trabalhos da memória.  <br /></td></tr>
+<tr class="separator:a9839d46610ae1e238889e44582d337a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p >Ficheiro com todas as fun��es relativas aos trabalhos para produ��o. </p>
-<dl class="section author"><dt>Autor</dt><dd>Lu�s Pereira @email <a href="#" onclick="location.href='mai'+'lto:'+'a18'+'44'+'6@a'+'lu'+'nos'+'.i'+'pca'+'.p'+'t'; return false;">a1844<span class="obfuscator">.nosp@m.</span>6@al<span class="obfuscator">.nosp@m.</span>unos.<span class="obfuscator">.nosp@m.</span>ipca<span class="obfuscator">.nosp@m.</span>.pt</a> </dd></dl>
-<dl class="section date"><dt>Data</dt><dd>1/6/2022 </dd></dl>
+<div class="textblock"><p>Ficheiro com todas as funções relativas aos trabalhos para produção. </p>
+<dl class="section author"><dt>Autor</dt><dd>Luís Pereira </dd></dl>
+<dl class="section date"><dt>Data</dt><dd>15/08/2024 </dd></dl>
 </div><h2 class="groupheader">Documentação das funções</h2>
-<a id="a05442746cf729c59ad9396084b796594" name="a05442746cf729c59ad9396084b796594"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05442746cf729c59ad9396084b796594">&#9670;&nbsp;</a></span>displayWorkPlans()</h2>
+<a id="a9839d46610ae1e238889e44582d337a0" name="a9839d46610ae1e238889e44582d337a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9839d46610ae1e238889e44582d337a0">&#9670;&#160;</a></span>cleanWorkPlans()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="data-types_8h.html#af6a258d8f3ee5206d682d799316314b1">bool</a> displayWorkPlans </td>
+          <td class="memname">bool cleanWorkPlans </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>[]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Limpar a lista de planos de trabalhos da memória. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Apontador para a lista de planos de trabalhos </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da função (se funcionou ou não) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  532</span>{</div>
+<div class="line"><span class="lineno">  533</span>    <span class="keywordflow">if</span> (head == NULL)</div>
+<div class="line"><span class="lineno">  534</span>    {</div>
+<div class="line"><span class="lineno">  535</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  536</span>    }</div>
+<div class="line"><span class="lineno">  537</span> </div>
+<div class="line"><span class="lineno">  538</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current;</div>
+<div class="line"><span class="lineno">  539</span> </div>
+<div class="line"><span class="lineno">  540</span>    <span class="keywordflow">while</span> (*head != NULL)</div>
+<div class="line"><span class="lineno">  541</span>    {</div>
+<div class="line"><span class="lineno">  542</span>        current = *head;</div>
+<div class="line"><span class="lineno">  543</span>        *head = (*head)-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  544</span>        free(current);</div>
+<div class="line"><span class="lineno">  545</span>    }</div>
+<div class="line"><span class="lineno">  546</span> </div>
+<div class="line"><span class="lineno">  547</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  548</span>}</div>
+<div class="ttc" id="astruct_work_plan_html"><div class="ttname"><a href="struct_work_plan.html">WorkPlan</a></div><div class="ttdoc">Estrutura de dados para guardar as operações e os restantes dados necessários que serão utilizados nu...</div><div class="ttdef"><b>Definição</b> data-types.h:123</div></div>
+<div class="ttc" id="astruct_work_plan_html_a49cffc406616a06f988e9fd2251d57d3"><div class="ttname"><a href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">WorkPlan::next</a></div><div class="ttdeci">struct WorkPlan * next</div><div class="ttdef"><b>Definição</b> data-types.h:133</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a90f97d4ccddab753a481a8f7c58c7a6a" name="a90f97d4ccddab753a481a8f7c58c7a6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90f97d4ccddab753a481a8f7c58c7a6a">&#9670;&#160;</a></span>countWorkPlans()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int countWorkPlans </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Contar o número de planos de trabalhos existentes na lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de planos de trabalhos </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  306</span>{</div>
+<div class="line"><span class="lineno">  307</span>    <span class="keywordtype">int</span> counter = 0;</div>
+<div class="line"><span class="lineno">  308</span> </div>
+<div class="line"><span class="lineno">  309</span>    <span class="keywordflow">while</span> (head != NULL)</div>
+<div class="line"><span class="lineno">  310</span>    {</div>
+<div class="line"><span class="lineno">  311</span>        counter++;</div>
+<div class="line"><span class="lineno">  312</span>        head = head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  313</span>    }</div>
+<div class="line"><span class="lineno">  314</span> </div>
+<div class="line"><span class="lineno">  315</span>    <span class="keywordflow">return</span> counter;</div>
+<div class="line"><span class="lineno">  316</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a05442746cf729c59ad9396084b796594" name="a05442746cf729c59ad9396084b796594"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05442746cf729c59ad9396084b796594">&#9670;&#160;</a></span>displayWorkPlans()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool displayWorkPlans </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
           <td class="paramname"><em>head</em></td><td>)</td>
@@ -132,35 +254,33 @@ Funções</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da fun��o (se funcionou ou n�o) </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  112</span>{</div>
-<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">if</span> (head == NULL) <span class="comment">// se a lista estiver vazia</span></div>
-<div class="line"><span class="lineno">  114</span>    {</div>
-<div class="line"><span class="lineno">  115</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  116</span>    }</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">while</span> (current != NULL)</div>
-<div class="line"><span class="lineno">  121</span>    {</div>
-<div class="line"><span class="lineno">  122</span>        printf(<span class="stringliteral">&quot;ID Trabalho: %d, ID Opera��o: %d, ID M�quina: %d, Tempo de Execu��o: %d, Posi��o: %d;\n&quot;</span>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a>);</div>
-<div class="line"><span class="lineno">  123</span>        current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
-<div class="line"><span class="lineno">  124</span>    }</div>
-<div class="line"><span class="lineno">  125</span> </div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  127</span>}</div>
-<div class="ttc" id="astruct_work_plan_html"><div class="ttname"><a href="struct_work_plan.html">WorkPlan</a></div><div class="ttdoc">Estrutura de dados para guardar as opera��es e os restantes dados necess�rios que ser�o utilizados num plan...</div><div class="ttdef"><b>Definition:</b> data-types.h:125</div></div>
-<div class="ttc" id="astruct_work_plan_html_a0be948f2b8f4cdb1a8527811a08ecfd5"><div class="ttname"><a href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">WorkPlan::operationID</a></div><div class="ttdeci">int operationID</div><div class="ttdef"><b>Definition:</b> data-types.h:127</div></div>
-<div class="ttc" id="astruct_work_plan_html_a401e942526aac47cef94f478182486e7"><div class="ttname"><a href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">WorkPlan::position</a></div><div class="ttdeci">int position</div><div class="ttdef"><b>Definition:</b> data-types.h:130</div></div>
-<div class="ttc" id="astruct_work_plan_html_a49cffc406616a06f988e9fd2251d57d3"><div class="ttname"><a href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">WorkPlan::next</a></div><div class="ttdeci">struct WorkPlan * next</div><div class="ttdef"><b>Definition:</b> data-types.h:131</div></div>
-<div class="ttc" id="astruct_work_plan_html_a6885fec41faff728c1e6173cfb69e81f"><div class="ttname"><a href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">WorkPlan::runtime</a></div><div class="ttdeci">int runtime</div><div class="ttdef"><b>Definition:</b> data-types.h:129</div></div>
-<div class="ttc" id="astruct_work_plan_html_ad71a8c2a978cd38c498b77c5b914983b"><div class="ttname"><a href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">WorkPlan::jobID</a></div><div class="ttdeci">int jobID</div><div class="ttdef"><b>Definition:</b> data-types.h:126</div></div>
-<div class="ttc" id="astruct_work_plan_html_ae0b5e7043ba4f62c59a7a67c2c1c440c"><div class="ttname"><a href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">WorkPlan::machineID</a></div><div class="ttdeci">int machineID</div><div class="ttdef"><b>Definition:</b> data-types.h:128</div></div>
+<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da função (se funcionou ou não) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  143</span>{</div>
+<div class="line"><span class="lineno">  144</span>    <span class="keywordflow">if</span> (head == NULL)</div>
+<div class="line"><span class="lineno">  145</span>    {</div>
+<div class="line"><span class="lineno">  146</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  147</span>    }</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordflow">while</span> (current != NULL)</div>
+<div class="line"><span class="lineno">  152</span>    {</div>
+<div class="line"><span class="lineno">  153</span>        printf(<span class="stringliteral">&quot;ID da Tarefa: %d, ID da Operação: %d, ID da Máquina: %d, Tempo de Execução: %d, Tempo em Falta no Trabalho: %d;\n&quot;</span>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a>);</div>
+<div class="line"><span class="lineno">  154</span>        current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  155</span>    }</div>
+<div class="line"><span class="lineno">  156</span> </div>
+<div class="line"><span class="lineno">  157</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  158</span>}</div>
+<div class="ttc" id="astruct_work_plan_html_a0be948f2b8f4cdb1a8527811a08ecfd5"><div class="ttname"><a href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">WorkPlan::operationID</a></div><div class="ttdeci">int operationID</div><div class="ttdef"><b>Definição</b> data-types.h:125</div></div>
+<div class="ttc" id="astruct_work_plan_html_a6885fec41faff728c1e6173cfb69e81f"><div class="ttname"><a href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">WorkPlan::runtime</a></div><div class="ttdeci">int runtime</div><div class="ttdef"><b>Definição</b> data-types.h:127</div></div>
+<div class="ttc" id="astruct_work_plan_html_a9f5c964a3a98ec2c9ad98b9be5974423"><div class="ttname"><a href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">WorkPlan::remainingTime</a></div><div class="ttdeci">int remainingTime</div><div class="ttdef"><b>Definição</b> data-types.h:128</div></div>
+<div class="ttc" id="astruct_work_plan_html_ad71a8c2a978cd38c498b77c5b914983b"><div class="ttname"><a href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">WorkPlan::jobID</a></div><div class="ttdeci">int jobID</div><div class="ttdef"><b>Definição</b> data-types.h:124</div></div>
+<div class="ttc" id="astruct_work_plan_html_ae0b5e7043ba4f62c59a7a67c2c1c440c"><div class="ttname"><a href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">WorkPlan::machineID</a></div><div class="ttdeci">int machineID</div><div class="ttdef"><b>Definição</b> data-types.h:126</div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a id="a2e6befb227913b848f0109b2ed92f4eb" name="a2e6befb227913b848f0109b2ed92f4eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e6befb227913b848f0109b2ed92f4eb">&#9670;&nbsp;</a></span>getAllWorkPlans()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e6befb227913b848f0109b2ed92f4eb">&#9670;&#160;</a></span>getAllWorkPlans()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,106 +311,339 @@ Funções</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Obter todos os planos de trabalhos para um realizar um plano de produ��o. </p>
+<p>Obter todos os planos de trabalhos para realizar um plano de produção. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">jobs</td><td>Lista de trabalhos </td></tr>
+    <tr><td class="paramname">operations</td><td>Lista de operações </td></tr>
+    <tr><td class="paramname">executions</td><td>Lista de execuções de operações </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da fun��o (se funcionou ou n�o) </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  163</span>{</div>
-<div class="line"><span class="lineno">  164</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* workPlans = NULL, * workPlan = NULL;</div>
-<div class="line"><span class="lineno">  165</span>    <a class="code hl_struct" href="struct_execution.html">Execution</a>* minExecutions = NULL;</div>
-<div class="line"><span class="lineno">  166</span>    <span class="keywordtype">int</span> minTime = 0;</div>
-<div class="line"><span class="lineno">  167</span> </div>
-<div class="line"><span class="lineno">  168</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>)</div>
-<div class="line"><span class="lineno">  169</span>    {</div>
-<div class="line"><span class="lineno">  170</span>        <span class="comment">// obter o tempo m�nimo para completar um job e as respetivas opera��es</span></div>
-<div class="line"><span class="lineno">  171</span>        minTime = <a class="code hl_function" href="lists_8h.html#ae41e1ffc9f3b9524442901a6a6598615">getMinTime_ToCompleteJob</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">id</a>, &amp;minExecutions);</div>
-<div class="line"><span class="lineno">  172</span> </div>
-<div class="line"><span class="lineno">  173</span>        <span class="keywordflow">while</span> (minExecutions)</div>
-<div class="line"><span class="lineno">  174</span>        {</div>
-<div class="line"><span class="lineno">  175</span>            <a class="code hl_struct" href="struct_operation.html">Operation</a>* currOper = <a class="code hl_function" href="lists_8h.html#a824f152dae067c44c4a2c3ce6676cfa0">getOperation</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, minExecutions-&gt;<a class="code hl_variable" href="struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>);</div>
-<div class="line"><span class="lineno">  176</span> </div>
-<div class="line"><span class="lineno">  177</span>            workPlan = <a class="code hl_function" href="work-plans_8c.html#a9d91c27cd0a905114a14ab0f12d22c5a">newWorkPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">id</a>, minExecutions-&gt;<a class="code hl_variable" href="struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, minExecutions-&gt;<a class="code hl_variable" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>, minExecutions-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>, currOper-&gt;<a class="code hl_variable" href="struct_operation.html#a401e942526aac47cef94f478182486e7">position</a>, <span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">  178</span>            workPlans = <a class="code hl_function" href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a>(workPlans, workPlan);</div>
-<div class="line"><span class="lineno">  179</span> </div>
-<div class="line"><span class="lineno">  180</span>            minExecutions = minExecutions-&gt;<a class="code hl_variable" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a>;</div>
-<div class="line"><span class="lineno">  181</span>        }</div>
-<div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>        <a class="code hl_function" href="executions_8c.html#afaa5a8328ff70ca63ea1a3bd5a8a3f59">freeExecutions_List</a>(&amp;minExecutions);</div>
-<div class="line"><span class="lineno">  184</span>        <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> = <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a23043319aa98624f196cafc0ba57a0b1">next</a>;</div>
-<div class="line"><span class="lineno">  185</span>    }</div>
-<div class="line"><span class="lineno">  186</span> </div>
-<div class="line"><span class="lineno">  187</span>    <span class="keywordflow">return</span> workPlans;</div>
-<div class="line"><span class="lineno">  188</span>}</div>
+<dl class="section return"><dt>Retorna</dt><dd>A lista de planos de trabalhos (sem as operações que nenhuma máquina consegue executar) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  192</span>{</div>
+<div class="line"><span class="lineno">  193</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* workPlans = NULL;</div>
+<div class="line"><span class="lineno">  194</span> </div>
+<div class="line"><span class="lineno">  195</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>)</div>
+<div class="line"><span class="lineno">  196</span>    {</div>
+<div class="line"><span class="lineno">  197</span>        <span class="comment">// obter o tempo mínimo para completar um job e as respetivas operações</span></div>
+<div class="line"><span class="lineno">  198</span>        <a class="code hl_struct" href="struct_execution.html">Execution</a>* minExecutions = NULL;</div>
+<div class="line"><span class="lineno">  199</span>        <a class="code hl_function" href="lists_8h.html#ae41e1ffc9f3b9524442901a6a6598615">getMinTime_ToCompleteJob</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">id</a>, &amp;minExecutions);</div>
+<div class="line"><span class="lineno">  200</span> </div>
+<div class="line"><span class="lineno">  201</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="struct_execution.html">Execution</a>* current = minExecutions; current != NULL; current = current-&gt;<a class="code hl_variable" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a>)</div>
+<div class="line"><span class="lineno">  202</span>        {</div>
+<div class="line"><span class="lineno">  203</span>            <span class="keywordtype">int</span> position = <a class="code hl_function" href="lists_8h.html#a596f42bf953668c72e2b852a4a5a40a4">getOperation</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, current-&gt;<a class="code hl_variable" href="struct_operation.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>)-&gt;<a class="code hl_variable" href="struct_operation.html#a401e942526aac47cef94f478182486e7">position</a>;</div>
+<div class="line"><span class="lineno">  204</span>            <span class="keywordtype">int</span> remainingTime = 0;</div>
+<div class="line"><span class="lineno">  205</span> </div>
+<div class="line"><span class="lineno">  206</span>            <span class="comment">// somar o tempo desta operação e das que vêm a seguir no mesmo trabalho</span></div>
+<div class="line"><span class="lineno">  207</span>            <span class="keywordflow">for</span> (<a class="code hl_struct" href="struct_execution.html">Execution</a>* other = minExecutions; other != NULL; other = other-&gt;<a class="code hl_variable" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a>)</div>
+<div class="line"><span class="lineno">  208</span>            {</div>
+<div class="line"><span class="lineno">  209</span>                <span class="keywordtype">int</span> otherPosition = <a class="code hl_function" href="lists_8h.html#a596f42bf953668c72e2b852a4a5a40a4">getOperation</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, other-&gt;<a class="code hl_variable" href="struct_operation.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>)-&gt;<a class="code hl_variable" href="struct_operation.html#a401e942526aac47cef94f478182486e7">position</a>;</div>
+<div class="line"><span class="lineno">  210</span> </div>
+<div class="line"><span class="lineno">  211</span>                <span class="keywordflow">if</span> (otherPosition &gt; position || (otherPosition == position &amp;&amp; other-&gt;operationID &gt;= current-&gt;operationID))</div>
+<div class="line"><span class="lineno">  212</span>                {</div>
+<div class="line"><span class="lineno">  213</span>                    remainingTime += other-&gt;runtime;</div>
+<div class="line"><span class="lineno">  214</span>                }</div>
+<div class="line"><span class="lineno">  215</span>            }</div>
+<div class="line"><span class="lineno">  216</span> </div>
+<div class="line"><span class="lineno">  217</span>            <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* workPlan = <a class="code hl_function" href="work-plans_8c.html#a10ac3e2986068416bb9ea198477e5e62">newWorkPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">id</a>, current-&gt;operationID, current-&gt;machineID, current-&gt;runtime, remainingTime, position);</div>
+<div class="line"><span class="lineno">  218</span>            workPlans = <a class="code hl_function" href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a>(workPlans, workPlan);</div>
+<div class="line"><span class="lineno">  219</span>        }</div>
+<div class="line"><span class="lineno">  220</span> </div>
+<div class="line"><span class="lineno">  221</span>        <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;minExecutions);</div>
+<div class="line"><span class="lineno">  222</span>        <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> = <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a23043319aa98624f196cafc0ba57a0b1">next</a>;</div>
+<div class="line"><span class="lineno">  223</span>    }</div>
+<div class="line"><span class="lineno">  224</span> </div>
+<div class="line"><span class="lineno">  225</span>    <span class="keywordflow">return</span> workPlans;</div>
+<div class="line"><span class="lineno">  226</span>}</div>
 <div class="ttc" id="adata-types_8h_html_a06f928c4814f71d1aa98651c8b7d98f9"><div class="ttname"><a href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a></div><div class="ttdeci">Execution * executions</div></div>
-<div class="ttc" id="adata-types_8h_html_a141d2a58898a5ea72097da30116580ee"><div class="ttname"><a href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a></div><div class="ttdeci">Operation * operations</div></div>
-<div class="ttc" id="adata-types_8h_html_a5aba9fa4b62a768af157854c4db1e7ff"><div class="ttname"><a href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a></div><div class="ttdeci">Job * jobs</div></div>
-<div class="ttc" id="aexecutions_8c_html_afaa5a8328ff70ca63ea1a3bd5a8a3f59"><div class="ttname"><a href="executions_8c.html#afaa5a8328ff70ca63ea1a3bd5a8a3f59">freeExecutions_List</a></div><div class="ttdeci">void freeExecutions_List(Execution **head)</div><div class="ttdoc">Libertar a lista de execu��es da mem�ria.</div><div class="ttdef"><b>Definition:</b> executions.c:435</div></div>
-<div class="ttc" id="alists_8h_html_a824f152dae067c44c4a2c3ce6676cfa0"><div class="ttname"><a href="lists_8h.html#a824f152dae067c44c4a2c3ce6676cfa0">getOperation</a></div><div class="ttdeci">Operation * getOperation(Operation *head, int id)</div><div class="ttdoc">Obter uma opera��o da lista de opera��es.</div><div class="ttdef"><b>Definition:</b> operations.c:391</div></div>
-<div class="ttc" id="alists_8h_html_ae41e1ffc9f3b9524442901a6a6598615"><div class="ttname"><a href="lists_8h.html#ae41e1ffc9f3b9524442901a6a6598615">getMinTime_ToCompleteJob</a></div><div class="ttdeci">int getMinTime_ToCompleteJob(Operation *operations, Execution *executions, int jobID, Execution **minExecutions)</div><div class="ttdoc">Obter o m�nimo de tempo necess�rio para completo um trabalho e as respetivas execu��es.</div><div class="ttdef"><b>Definition:</b> operations.c:422</div></div>
-<div class="ttc" id="astruct_execution_html"><div class="ttname"><a href="struct_execution.html">Execution</a></div><div class="ttdoc">Estrutura de dados para representar a lista das execu��es das opera��es em m�quinas (em mem�ria)</div><div class="ttdef"><b>Definition:</b> data-types.h:98</div></div>
-<div class="ttc" id="astruct_execution_html_a0be948f2b8f4cdb1a8527811a08ecfd5"><div class="ttname"><a href="struct_execution.html#a0be948f2b8f4cdb1a8527811a08ecfd5">Execution::operationID</a></div><div class="ttdeci">int operationID</div><div class="ttdef"><b>Definition:</b> data-types.h:99</div></div>
-<div class="ttc" id="astruct_execution_html_a5118f41fd71744302713d58c7ce39bd4"><div class="ttname"><a href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">Execution::next</a></div><div class="ttdeci">struct Execution * next</div><div class="ttdef"><b>Definition:</b> data-types.h:102</div></div>
-<div class="ttc" id="astruct_execution_html_a6885fec41faff728c1e6173cfb69e81f"><div class="ttname"><a href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">Execution::runtime</a></div><div class="ttdeci">int runtime</div><div class="ttdef"><b>Definition:</b> data-types.h:101</div></div>
-<div class="ttc" id="astruct_execution_html_ae0b5e7043ba4f62c59a7a67c2c1c440c"><div class="ttname"><a href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">Execution::machineID</a></div><div class="ttdeci">int machineID</div><div class="ttdef"><b>Definition:</b> data-types.h:100</div></div>
-<div class="ttc" id="astruct_job_html_a23043319aa98624f196cafc0ba57a0b1"><div class="ttname"><a href="struct_job.html#a23043319aa98624f196cafc0ba57a0b1">Job::next</a></div><div class="ttdeci">struct Job * next</div><div class="ttdef"><b>Definition:</b> data-types.h:59</div></div>
-<div class="ttc" id="astruct_job_html_a7441ef0865bcb3db9b8064dd7375c1ea"><div class="ttname"><a href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">Job::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definition:</b> data-types.h:58</div></div>
-<div class="ttc" id="astruct_operation_html"><div class="ttname"><a href="struct_operation.html">Operation</a></div><div class="ttdoc">Estrutura de dados para representar a lista de opera��es (em mem�ria)</div><div class="ttdef"><b>Definition:</b> data-types.h:83</div></div>
-<div class="ttc" id="astruct_operation_html_a401e942526aac47cef94f478182486e7"><div class="ttname"><a href="struct_operation.html#a401e942526aac47cef94f478182486e7">Operation::position</a></div><div class="ttdeci">int position</div><div class="ttdef"><b>Definition:</b> data-types.h:86</div></div>
-<div class="ttc" id="awork-plans_8c_html_a41ca9cc709483758909c825ec05be48a"><div class="ttname"><a href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a></div><div class="ttdeci">WorkPlan * insertWorkPlan_AtStart(WorkPlan *head, WorkPlan *new)</div><div class="ttdoc">Inserir no plano de trabalho no in�cio da lista de opera��es.</div><div class="ttdef"><b>Definition:</b> work-plans.c:49</div></div>
-<div class="ttc" id="awork-plans_8c_html_a9d91c27cd0a905114a14ab0f12d22c5a"><div class="ttname"><a href="work-plans_8c.html#a9d91c27cd0a905114a14ab0f12d22c5a">newWorkPlan</a></div><div class="ttdeci">WorkPlan * newWorkPlan(int jobID, int operationID, int machineID, int runtime, int position)</div><div class="ttdoc">Criar novo plano de trabalho.</div><div class="ttdef"><b>Definition:</b> work-plans.c:24</div></div>
+<div class="ttc" id="adata-types_8h_html_a141d2a58898a5ea72097da30116580ee"><div class="ttname"><a href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a></div><div class="ttdeci">Operation * operations</div><div class="ttdef"><b>Definição</b> web.c:20</div></div>
+<div class="ttc" id="adata-types_8h_html_a5aba9fa4b62a768af157854c4db1e7ff"><div class="ttname"><a href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a></div><div class="ttdeci">Job * jobs</div><div class="ttdef"><b>Definição</b> web.c:18</div></div>
+<div class="ttc" id="aexecutions_8c_html_ac06d72b282989d623c4740cd13c74342"><div class="ttname"><a href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a></div><div class="ttdeci">bool cleanExecutions_List(Execution *head[])</div><div class="ttdoc">Limpar a lista de execuções de operações da memória.</div><div class="ttdef"><b>Definição</b> executions.c:682</div></div>
+<div class="ttc" id="alists_8h_html_a596f42bf953668c72e2b852a4a5a40a4"><div class="ttname"><a href="lists_8h.html#a596f42bf953668c72e2b852a4a5a40a4">getOperation</a></div><div class="ttdeci">Operation * getOperation(Operation *head, int operationID)</div><div class="ttdoc">Obter uma operação da lista de operações.</div><div class="ttdef"><b>Definição</b> operations.c:564</div></div>
+<div class="ttc" id="alists_8h_html_ae41e1ffc9f3b9524442901a6a6598615"><div class="ttname"><a href="lists_8h.html#ae41e1ffc9f3b9524442901a6a6598615">getMinTime_ToCompleteJob</a></div><div class="ttdeci">int getMinTime_ToCompleteJob(Operation *operations, Execution *executions, int jobID, Execution **minExecutions)</div><div class="ttdoc">Obter o mínimo de tempo necessário para completar um trabalho e as respetivas execuções.</div><div class="ttdef"><b>Definição</b> operations.c:623</div></div>
+<div class="ttc" id="astruct_execution_html"><div class="ttname"><a href="struct_execution.html">Execution</a></div><div class="ttdoc">Estrutura de dados para representar a lista de execuções de operações em máquinas (em memória)</div><div class="ttdef"><b>Definição</b> data-types.h:96</div></div>
+<div class="ttc" id="astruct_execution_html_a5118f41fd71744302713d58c7ce39bd4"><div class="ttname"><a href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">Execution::next</a></div><div class="ttdeci">struct Execution * next</div><div class="ttdef"><b>Definição</b> data-types.h:100</div></div>
+<div class="ttc" id="astruct_job_html_a23043319aa98624f196cafc0ba57a0b1"><div class="ttname"><a href="struct_job.html#a23043319aa98624f196cafc0ba57a0b1">Job::next</a></div><div class="ttdeci">struct Job * next</div><div class="ttdef"><b>Definição</b> data-types.h:55</div></div>
+<div class="ttc" id="astruct_job_html_a7441ef0865bcb3db9b8064dd7375c1ea"><div class="ttname"><a href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">Job::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definição</b> data-types.h:53</div></div>
+<div class="ttc" id="astruct_operation_html_a0be948f2b8f4cdb1a8527811a08ecfd5"><div class="ttname"><a href="struct_operation.html#a0be948f2b8f4cdb1a8527811a08ecfd5">Operation::operationID</a></div><div class="ttdeci">int operationID</div><div class="ttdef"><b>Definição</b> data-types.h:81</div></div>
+<div class="ttc" id="astruct_operation_html_a401e942526aac47cef94f478182486e7"><div class="ttname"><a href="struct_operation.html#a401e942526aac47cef94f478182486e7">Operation::position</a></div><div class="ttdeci">int position</div><div class="ttdef"><b>Definição</b> data-types.h:83</div></div>
+<div class="ttc" id="awork-plans_8c_html_a10ac3e2986068416bb9ea198477e5e62"><div class="ttname"><a href="work-plans_8c.html#a10ac3e2986068416bb9ea198477e5e62">newWorkPlan</a></div><div class="ttdeci">WorkPlan * newWorkPlan(int jobID, int operationID, int machineID, int runtime, int remainingTime, int position)</div><div class="ttdoc">Criar novo plano de trabalho.</div><div class="ttdef"><b>Definição</b> work-plans.c:25</div></div>
+<div class="ttc" id="awork-plans_8c_html_a41ca9cc709483758909c825ec05be48a"><div class="ttname"><a href="work-plans_8c.html#a41ca9cc709483758909c825ec05be48a">insertWorkPlan_AtStart</a></div><div class="ttdeci">WorkPlan * insertWorkPlan_AtStart(WorkPlan *head, WorkPlan *new)</div><div class="ttdoc">Inserir no plano de trabalho no início da lista de operações.</div><div class="ttdef"><b>Definição</b> work-plans.c:54</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a825edfecbd8e0d59e20057411e24b1ae" name="a825edfecbd8e0d59e20057411e24b1ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a825edfecbd8e0d59e20057411e24b1ae">&#9670;&nbsp;</a></span>getFullTimeOfPlan()</h2>
+<a id="a3337a150031c121d8e6702eff77c64e6" name="a3337a150031c121d8e6702eff77c64e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3337a150031c121d8e6702eff77c64e6">&#9670;&#160;</a></span>getInitialTime_OfWorkPlan()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int getFullTimeOfPlan </td>
+          <td class="memname">int getInitialTime_OfWorkPlan </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
-          <td class="paramname"><em>head</em></td><td>)</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>workPlan</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>machineID</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Obter o tempo total do plano. </p>
+<p>Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho. A máquina tem de estar livre e a operação anterior do mesmo trabalho tem de ter acabado. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">workPlan</td><td>Plano de trabalho que está na lista (só contam os que estão antes dele) </td></tr>
+    <tr><td class="paramname">machineID</td><td>Identificador da máquina </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da fun��o (se funcionou ou n�o) </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  197</span>{</div>
-<div class="line"><span class="lineno">  198</span>    <span class="keywordflow">if</span> (head == NULL)</div>
-<div class="line"><span class="lineno">  199</span>    {</div>
-<div class="line"><span class="lineno">  200</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  201</span>    }</div>
-<div class="line"><span class="lineno">  202</span> </div>
-<div class="line"><span class="lineno">  203</span>    <span class="keywordtype">int</span> fullTime = 0;</div>
-<div class="line"><span class="lineno">  204</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
-<div class="line"><span class="lineno">  205</span> </div>
-<div class="line"><span class="lineno">  206</span>    <span class="keywordflow">while</span> (current)</div>
-<div class="line"><span class="lineno">  207</span>    {</div>
-<div class="line"><span class="lineno">  208</span>        fullTime += current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>;</div>
-<div class="line"><span class="lineno">  209</span>        current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
-<div class="line"><span class="lineno">  210</span>    }</div>
-<div class="line"><span class="lineno">  211</span> </div>
-<div class="line"><span class="lineno">  212</span>    <span class="keywordflow">return</span> fullTime;</div>
-<div class="line"><span class="lineno">  213</span>}</div>
+<dl class="section return"><dt>Retorna</dt><dd>Tempo inicial </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  401</span>{</div>
+<div class="line"><span class="lineno">  402</span>    <span class="keywordtype">int</span> initialTime = 0;</div>
+<div class="line"><span class="lineno">  403</span> </div>
+<div class="line"><span class="lineno">  404</span>    <span class="keywordflow">while</span> (head != NULL &amp;&amp; head != workPlan)</div>
+<div class="line"><span class="lineno">  405</span>    {</div>
+<div class="line"><span class="lineno">  406</span>        <span class="keywordflow">if</span> ((head-&gt;<a class="code hl_variable" href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a> == machineID || head-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a> == workPlan-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>) &amp;&amp; head-&gt;<a class="code hl_variable" href="struct_work_plan.html#adefa6058e65d910b89b24511022d93d6">finalTime</a> &gt; initialTime)</div>
+<div class="line"><span class="lineno">  407</span>        {</div>
+<div class="line"><span class="lineno">  408</span>            initialTime = head-&gt;<a class="code hl_variable" href="struct_work_plan.html#adefa6058e65d910b89b24511022d93d6">finalTime</a>;</div>
+<div class="line"><span class="lineno">  409</span>        }</div>
+<div class="line"><span class="lineno">  410</span> </div>
+<div class="line"><span class="lineno">  411</span>        head = head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  412</span>    }</div>
+<div class="line"><span class="lineno">  413</span> </div>
+<div class="line"><span class="lineno">  414</span>    <span class="keywordflow">return</span> initialTime;</div>
+<div class="line"><span class="lineno">  415</span>}</div>
+<div class="ttc" id="astruct_work_plan_html_adefa6058e65d910b89b24511022d93d6"><div class="ttname"><a href="struct_work_plan.html#adefa6058e65d910b89b24511022d93d6">WorkPlan::finalTime</a></div><div class="ttdeci">int finalTime</div><div class="ttdef"><b>Definição</b> data-types.h:132</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aabfe78f23c11b042265d1d50fb0b74bd" name="aabfe78f23c11b042265d1d50fb0b74bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabfe78f23c11b042265d1d50fb0b74bd">&#9670;&#160;</a></span>getMinTime_ToCompleteAllJobs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getMinTime_ToCompleteAllJobs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_job.html">Job</a> *&#160;</td>
+          <td class="paramname"><em>jobs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_operation.html">Operation</a> *&#160;</td>
+          <td class="paramname"><em>operations</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_execution.html">Execution</a> *&#160;</td>
+          <td class="paramname"><em>executions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>numberOfMachines</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obter o mínimo teórico de tempo para completar todos os trabalhos. Nenhum plano consegue demorar menos do que o trabalho mais longo, nem menos do que todo o trabalho dividido igualmente pelas máquinas. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">jobs</td><td>Lista de trabalhos </td></tr>
+    <tr><td class="paramname">operations</td><td>Lista de operações </td></tr>
+    <tr><td class="paramname">executions</td><td>Lista de execuções de operações </td></tr>
+    <tr><td class="paramname">numberOfMachines</td><td>Quantidade de máquinas </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de tempo </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  270</span>{</div>
+<div class="line"><span class="lineno">  271</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> == NULL || <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a> == NULL || <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a> == NULL || numberOfMachines &lt; 1)</div>
+<div class="line"><span class="lineno">  272</span>    {</div>
+<div class="line"><span class="lineno">  273</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  274</span>    }</div>
+<div class="line"><span class="lineno">  275</span> </div>
+<div class="line"><span class="lineno">  276</span>    <span class="keywordtype">int</span> longestJob = 0;</div>
+<div class="line"><span class="lineno">  277</span>    <span class="keywordtype">int</span> sum = 0;</div>
+<div class="line"><span class="lineno">  278</span> </div>
+<div class="line"><span class="lineno">  279</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>)</div>
+<div class="line"><span class="lineno">  280</span>    {</div>
+<div class="line"><span class="lineno">  281</span>        <a class="code hl_struct" href="struct_execution.html">Execution</a>* minExecutions = NULL;</div>
+<div class="line"><span class="lineno">  282</span>        <span class="keywordtype">int</span> time = <a class="code hl_function" href="lists_8h.html#ae41e1ffc9f3b9524442901a6a6598615">getMinTime_ToCompleteJob</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a7441ef0865bcb3db9b8064dd7375c1ea">id</a>, &amp;minExecutions);</div>
+<div class="line"><span class="lineno">  283</span>        <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;minExecutions);</div>
+<div class="line"><span class="lineno">  284</span> </div>
+<div class="line"><span class="lineno">  285</span>        <span class="keywordflow">if</span> (time &gt; longestJob)</div>
+<div class="line"><span class="lineno">  286</span>        {</div>
+<div class="line"><span class="lineno">  287</span>            longestJob = time;</div>
+<div class="line"><span class="lineno">  288</span>        }</div>
+<div class="line"><span class="lineno">  289</span> </div>
+<div class="line"><span class="lineno">  290</span>        sum += time;</div>
+<div class="line"><span class="lineno">  291</span>        <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> = <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>-&gt;<a class="code hl_variable" href="struct_job.html#a23043319aa98624f196cafc0ba57a0b1">next</a>;</div>
+<div class="line"><span class="lineno">  292</span>    }</div>
+<div class="line"><span class="lineno">  293</span> </div>
+<div class="line"><span class="lineno">  294</span>    <span class="keywordtype">int</span> sharedTime = (sum + numberOfMachines - 1) / numberOfMachines; <span class="comment">// divisão arredondada para cima</span></div>
+<div class="line"><span class="lineno">  295</span> </div>
+<div class="line"><span class="lineno">  296</span>    <span class="keywordflow">return</span> longestJob &gt; sharedTime ? longestJob : sharedTime;</div>
+<div class="line"><span class="lineno">  297</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a8f5be92fb1ff277a7c0207747dd312c6" name="a8f5be92fb1ff277a7c0207747dd312c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f5be92fb1ff277a7c0207747dd312c6">&#9670;&#160;</a></span>getWorkPlan_AtIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_work_plan.html">WorkPlan</a> * getWorkPlan_AtIndex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obter um plano de trabalho pelo índice na lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">index</td><td>Índice na lista (a começar em 0) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Plano de trabalho encontrado (ou NULL se não encontrou) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  326</span>{</div>
+<div class="line"><span class="lineno">  327</span>    <span class="keywordflow">while</span> (head != NULL &amp;&amp; index &gt; 0)</div>
+<div class="line"><span class="lineno">  328</span>    {</div>
+<div class="line"><span class="lineno">  329</span>        head = head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  330</span>        index--;</div>
+<div class="line"><span class="lineno">  331</span>    }</div>
+<div class="line"><span class="lineno">  332</span> </div>
+<div class="line"><span class="lineno">  333</span>    <span class="keywordflow">return</span> head;</div>
+<div class="line"><span class="lineno">  334</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a9c0f839746dc8c21c3064419eafb3f99" name="a9c0f839746dc8c21c3064419eafb3f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c0f839746dc8c21c3064419eafb3f99">&#9670;&#160;</a></span>improveWorkPlans()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int improveWorkPlans </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_execution.html">Execution</a> *&#160;</td>
+          <td class="paramname"><em>executions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>attempts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Melhorar a ordem dos planos de trabalhos. Muda uma operação de sítio de cada vez e só desfaz a mudança se o tempo total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos, ordenada pelo tempo que falta </td></tr>
+    <tr><td class="paramname">executions</td><td>Lista de execuções de operações </td></tr>
+    <tr><td class="paramname">attempts</td><td>Quantidade máxima de tentativas </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Tempo total </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  492</span>{</div>
+<div class="line"><span class="lineno">  493</span>    <span class="keywordtype">int</span> bestTime = <a class="code hl_function" href="work-plans_8c.html#a9deb357c4792b19a8f2e320f6804beb6">scheduleWorkPlans</a>(head, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  494</span>    <span class="keywordtype">int</span> numberOfWorkPlans = <a class="code hl_function" href="work-plans_8c.html#a90f97d4ccddab753a481a8f7c58c7a6a">countWorkPlans</a>(head);</div>
+<div class="line"><span class="lineno">  495</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> seed = 1;</div>
+<div class="line"><span class="lineno">  496</span> </div>
+<div class="line"><span class="lineno">  497</span>    <span class="comment">// nenhum plano demora menos do que o trabalho mais longo, que é o primeiro da lista</span></div>
+<div class="line"><span class="lineno">  498</span>    <span class="keywordtype">int</span> longestJob = head == NULL ? 0 : head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a>;</div>
+<div class="line"><span class="lineno">  499</span> </div>
+<div class="line"><span class="lineno">  500</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; attempts &amp;&amp; bestTime &gt; longestJob; i++)</div>
+<div class="line"><span class="lineno">  501</span>    {</div>
+<div class="line"><span class="lineno">  502</span>        <span class="keywordtype">int</span> from = <a class="code hl_function" href="utils_8c.html#a2456f7be31c21da5174d603e092787ff">getRandomNumber</a>(&amp;seed, numberOfWorkPlans);</div>
+<div class="line"><span class="lineno">  503</span>        <span class="keywordtype">int</span> to = <a class="code hl_function" href="work-plans_8c.html#a93a08e2f4e76f6c8fe6a5c231350054b">moveWorkPlan</a>(head, from, <a class="code hl_function" href="utils_8c.html#a2456f7be31c21da5174d603e092787ff">getRandomNumber</a>(&amp;seed, numberOfWorkPlans));</div>
+<div class="line"><span class="lineno">  504</span> </div>
+<div class="line"><span class="lineno">  505</span>        <span class="keywordflow">if</span> (to == from)</div>
+<div class="line"><span class="lineno">  506</span>        {</div>
+<div class="line"><span class="lineno">  507</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  508</span>        }</div>
+<div class="line"><span class="lineno">  509</span> </div>
+<div class="line"><span class="lineno">  510</span>        <span class="keywordtype">int</span> time = <a class="code hl_function" href="work-plans_8c.html#a9deb357c4792b19a8f2e320f6804beb6">scheduleWorkPlans</a>(head, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  511</span> </div>
+<div class="line"><span class="lineno">  512</span>        <span class="keywordflow">if</span> (time &lt;= bestTime)</div>
+<div class="line"><span class="lineno">  513</span>        {</div>
+<div class="line"><span class="lineno">  514</span>            bestTime = time;</div>
+<div class="line"><span class="lineno">  515</span>        }</div>
+<div class="line"><span class="lineno">  516</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  517</span>        {</div>
+<div class="line"><span class="lineno">  518</span>            <a class="code hl_function" href="work-plans_8c.html#a93a08e2f4e76f6c8fe6a5c231350054b">moveWorkPlan</a>(head, to, from); <span class="comment">// volta a pôr a operação onde estava</span></div>
+<div class="line"><span class="lineno">  519</span>        }</div>
+<div class="line"><span class="lineno">  520</span>    }</div>
+<div class="line"><span class="lineno">  521</span> </div>
+<div class="line"><span class="lineno">  522</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="work-plans_8c.html#a9deb357c4792b19a8f2e320f6804beb6">scheduleWorkPlans</a>(head, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  523</span>}</div>
+<div class="ttc" id="autils_8c_html_a2456f7be31c21da5174d603e092787ff"><div class="ttname"><a href="utils_8c.html#a2456f7be31c21da5174d603e092787ff">getRandomNumber</a></div><div class="ttdeci">int getRandomNumber(unsigned int *seed, int limit)</div><div class="ttdoc">Obter o próximo número de uma sequência que parece aleatória, mas é sempre igual para a mesma semente...</div><div class="ttdef"><b>Definição</b> utils.c:66</div></div>
+<div class="ttc" id="awork-plans_8c_html_a90f97d4ccddab753a481a8f7c58c7a6a"><div class="ttname"><a href="work-plans_8c.html#a90f97d4ccddab753a481a8f7c58c7a6a">countWorkPlans</a></div><div class="ttdeci">int countWorkPlans(WorkPlan *head)</div><div class="ttdoc">Contar o número de planos de trabalhos existentes na lista.</div><div class="ttdef"><b>Definição</b> work-plans.c:305</div></div>
+<div class="ttc" id="awork-plans_8c_html_a93a08e2f4e76f6c8fe6a5c231350054b"><div class="ttname"><a href="work-plans_8c.html#a93a08e2f4e76f6c8fe6a5c231350054b">moveWorkPlan</a></div><div class="ttdeci">int moveWorkPlan(WorkPlan *head, int from, int to)</div><div class="ttdoc">Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo...</div><div class="ttdef"><b>Definição</b> work-plans.c:374</div></div>
+<div class="ttc" id="awork-plans_8c_html_a9deb357c4792b19a8f2e320f6804beb6"><div class="ttname"><a href="work-plans_8c.html#a9deb357c4792b19a8f2e320f6804beb6">scheduleWorkPlans</a></div><div class="ttdeci">int scheduleWorkPlans(WorkPlan *head, Execution *executions, bool onlyFastest)</div><div class="ttdoc">Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista.</div><div class="ttdef"><b>Definição</b> work-plans.c:425</div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a id="a41ca9cc709483758909c825ec05be48a" name="a41ca9cc709483758909c825ec05be48a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41ca9cc709483758909c825ec05be48a">&#9670;&nbsp;</a></span>insertWorkPlan_AtStart()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a41ca9cc709483758909c825ec05be48a">&#9670;&#160;</a></span>insertWorkPlan_AtStart()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -315,7 +668,7 @@ Funções</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserir no plano de trabalho no in�cio da lista de opera��es. </p>
+<p>Inserir no plano de trabalho no início da lista de operações. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
@@ -323,31 +676,31 @@ Funções</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Lista de planos de trabalhos </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   50</span>{</div>
-<div class="line"><span class="lineno">   51</span>    <span class="keywordflow">if</span> (head == NULL) <span class="comment">// se a lista estiver vazia</span></div>
-<div class="line"><span class="lineno">   52</span>    {</div>
-<div class="line"><span class="lineno">   53</span>        head = <span class="keyword">new</span>;</div>
-<div class="line"><span class="lineno">   54</span>    }</div>
-<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">else</span> <span class="comment">// se existir algum elemento na lista</span></div>
-<div class="line"><span class="lineno">   56</span>    {</div>
-<div class="line"><span class="lineno">   57</span>        <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = head;</div>
+<dl class="section return"><dt>Retorna</dt><dd>A lista de planos de trabalhos </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">   55</span>{</div>
+<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">if</span> (head == NULL)</div>
+<div class="line"><span class="lineno">   57</span>    {</div>
 <div class="line"><span class="lineno">   58</span>        head = <span class="keyword">new</span>;</div>
 <div class="line"><span class="lineno">   59</span>    }</div>
-<div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">return</span> head;</div>
-<div class="line"><span class="lineno">   62</span>}</div>
+<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">else</span> <span class="comment">// se existir algum elemento na lista</span></div>
+<div class="line"><span class="lineno">   61</span>    {</div>
+<div class="line"><span class="lineno">   62</span>        <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = head;</div>
+<div class="line"><span class="lineno">   63</span>        head = <span class="keyword">new</span>;</div>
+<div class="line"><span class="lineno">   64</span>    }</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">return</span> head;</div>
+<div class="line"><span class="lineno">   67</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="adbe79b8a4b64aa05edb2545c1ba33674" name="adbe79b8a4b64aa05edb2545c1ba33674"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbe79b8a4b64aa05edb2545c1ba33674">&#9670;&nbsp;</a></span>insertWorkPlan_ByJob_AtList()</h2>
+<a id="abeb88fb70b3de4892d286a57bd401073" name="abeb88fb70b3de4892d286a57bd401073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeb88fb70b3de4892d286a57bd401073">&#9670;&#160;</a></span>insertWorkPlan_ByProposal_AtList()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_work_plan.html">WorkPlan</a> * insertWorkPlan_ByJob_AtList </td>
+          <td class="memname"><a class="el" href="struct_work_plan.html">WorkPlan</a> * insertWorkPlan_ByProposal_AtList </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
           <td class="paramname"><em>head</em>, </td>
@@ -356,7 +709,13 @@ Funções</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
-          <td class="paramname"><em>new</em>&#160;</td>
+          <td class="paramname"><em>new</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>proposal</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -366,52 +725,179 @@ Funções</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista de planos de trabalhos. </p>
+<p>Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
     <tr><td class="paramname">new</td><td>Novo plano de trabalho </td></tr>
+    <tr><td class="paramname">proposal</td><td>Proposta de escalonamento </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Lista de planos de trabalhos atualizada </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   72</span>{</div>
-<div class="line"><span class="lineno">   73</span>    <span class="keywordflow">if</span> (head == NULL) <span class="comment">// se a lista estiver vazia</span></div>
-<div class="line"><span class="lineno">   74</span>    {</div>
-<div class="line"><span class="lineno">   75</span>        head = <span class="keyword">new</span>; <span class="comment">// inserir no in�cio</span></div>
-<div class="line"><span class="lineno">   76</span>    }</div>
-<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   78</span>    {</div>
-<div class="line"><span class="lineno">   79</span>        <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
-<div class="line"><span class="lineno">   80</span>        <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* previous = NULL;</div>
-<div class="line"><span class="lineno">   81</span> </div>
-<div class="line"><span class="lineno">   82</span>        <span class="comment">// enquanto que o atual tem a posi��o da opera��o menor que o novo</span></div>
-<div class="line"><span class="lineno">   83</span>        <span class="keywordflow">while</span> (current != NULL &amp;&amp; current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a> &lt; new-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a>)</div>
-<div class="line"><span class="lineno">   84</span>        {</div>
-<div class="line"><span class="lineno">   85</span>            previous = current;</div>
-<div class="line"><span class="lineno">   86</span>            current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span>        }</div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>        <span class="keywordflow">if</span> (previous == NULL)</div>
-<div class="line"><span class="lineno">   91</span>        {</div>
-<div class="line"><span class="lineno">   92</span>            <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = head;</div>
-<div class="line"><span class="lineno">   93</span>            head = <span class="keyword">new</span>; <span class="comment">// inserir no meio</span></div>
-<div class="line"><span class="lineno">   94</span>        }</div>
-<div class="line"><span class="lineno">   95</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   96</span>        {</div>
-<div class="line"><span class="lineno">   97</span>            previous-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = <span class="keyword">new</span>;</div>
-<div class="line"><span class="lineno">   98</span>            <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = current; <span class="comment">// inserir no fim</span></div>
-<div class="line"><span class="lineno">   99</span>        }</div>
-<div class="line"><span class="lineno">  100</span>    }</div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span>    <span class="keywordflow">return</span> head;</div>
-<div class="line"><span class="lineno">  103</span>}</div>
+<dl class="section return"><dt>Retorna</dt><dd>A lista de planos de trabalhos atualizada </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  114</span>{</div>
+<div class="line"><span class="lineno">  115</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
+<div class="line"><span class="lineno">  116</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* previous = NULL;</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">while</span> (current != NULL &amp;&amp; <a class="code hl_function" href="work-plans_8c.html#ad50a6eda8aef0b0bfd6f47aa08512ce2">isWorkPlan_Before</a>(current, <span class="keyword">new</span>, proposal))</div>
+<div class="line"><span class="lineno">  119</span>    {</div>
+<div class="line"><span class="lineno">  120</span>        previous = current;</div>
+<div class="line"><span class="lineno">  121</span>        current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  122</span>    }</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>    <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = current;</div>
+<div class="line"><span class="lineno">  125</span> </div>
+<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">if</span> (previous == NULL)</div>
+<div class="line"><span class="lineno">  127</span>    {</div>
+<div class="line"><span class="lineno">  128</span>        <span class="keywordflow">return</span> <span class="keyword">new</span>; <span class="comment">// inserir no início</span></div>
+<div class="line"><span class="lineno">  129</span>    }</div>
+<div class="line"><span class="lineno">  130</span> </div>
+<div class="line"><span class="lineno">  131</span>    previous-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = <span class="keyword">new</span>; <span class="comment">// inserir no meio ou no fim</span></div>
+<div class="line"><span class="lineno">  132</span> </div>
+<div class="line"><span class="lineno">  133</span>    <span class="keywordflow">return</span> head;</div>
+<div class="line"><span class="lineno">  134</span>}</div>
+<div class="ttc" id="awork-plans_8c_html_ad50a6eda8aef0b0bfd6f47aa08512ce2"><div class="ttname"><a href="work-plans_8c.html#ad50a6eda8aef0b0bfd6f47aa08512ce2">isWorkPlan_Before</a></div><div class="ttdeci">bool isWorkPlan_Before(WorkPlan *x, WorkPlan *y, int proposal)</div><div class="ttdoc">Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamen...</div><div class="ttdef"><b>Definição</b> work-plans.c:78</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a9d91c27cd0a905114a14ab0f12d22c5a" name="a9d91c27cd0a905114a14ab0f12d22c5a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9d91c27cd0a905114a14ab0f12d22c5a">&#9670;&nbsp;</a></span>newWorkPlan()</h2>
+<a id="ad50a6eda8aef0b0bfd6f47aa08512ce2" name="ad50a6eda8aef0b0bfd6f47aa08512ce2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50a6eda8aef0b0bfd6f47aa08512ce2">&#9670;&#160;</a></span>isWorkPlan_Before()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isWorkPlan_Before </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>proposal</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamento. Em todas as propostas, as operações do mesmo trabalho mantêm a ordem. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Plano de trabalho qualquer X </td></tr>
+    <tr><td class="paramname">y</td><td>Plano de trabalho qualquer Y </td></tr>
+    <tr><td class="paramname">proposal</td><td>Proposta de escalonamento </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da função (se X fica antes de Y ou não) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">   79</span>{</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">if</span> (proposal == <a class="code hl_define" href="data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc">PROPOSAL_BY_JOB</a> &amp;&amp; x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">jobPosition</a> != y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">jobPosition</a>)</div>
+<div class="line"><span class="lineno">   81</span>    {</div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">return</span> x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">jobPosition</a> &lt; y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">jobPosition</a>;</div>
+<div class="line"><span class="lineno">   83</span>    }</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">if</span> (proposal == <a class="code hl_define" href="data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc">PROPOSAL_BY_JOB</a> || proposal == <a class="code hl_define" href="data-types_8h.html#a2e9022e33cd86162a85065d928ffc0b0">PROPOSAL_BY_TURN</a>)</div>
+<div class="line"><span class="lineno">   86</span>    {</div>
+<div class="line"><span class="lineno">   87</span>        <span class="keywordflow">if</span> (x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a> != y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a>)</div>
+<div class="line"><span class="lineno">   88</span>        {</div>
+<div class="line"><span class="lineno">   89</span>            <span class="keywordflow">return</span> x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a> &lt; y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a>;</div>
+<div class="line"><span class="lineno">   90</span>        }</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>        <span class="keywordflow">if</span> (x-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a> != y-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>)</div>
+<div class="line"><span class="lineno">   93</span>        {</div>
+<div class="line"><span class="lineno">   94</span>            <span class="keywordflow">return</span> x-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a> &lt; y-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>;</div>
+<div class="line"><span class="lineno">   95</span>        }</div>
+<div class="line"><span class="lineno">   96</span>    }</div>
+<div class="line"><span class="lineno">   97</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a> != y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a>)</div>
+<div class="line"><span class="lineno">   98</span>    {</div>
+<div class="line"><span class="lineno">   99</span>        <span class="keywordflow">return</span> x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a> &gt; y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a9f5c964a3a98ec2c9ad98b9be5974423">remainingTime</a>;</div>
+<div class="line"><span class="lineno">  100</span>    }</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>    <span class="keywordflow">return</span> x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a> &lt; y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>;</div>
+<div class="line"><span class="lineno">  103</span>}</div>
+<div class="ttc" id="adata-types_8h_html_a2e9022e33cd86162a85065d928ffc0b0"><div class="ttname"><a href="data-types_8h.html#a2e9022e33cd86162a85065d928ffc0b0">PROPOSAL_BY_TURN</a></div><div class="ttdeci">#define PROPOSAL_BY_TURN</div><div class="ttdef"><b>Definição</b> data-types.h:25</div></div>
+<div class="ttc" id="adata-types_8h_html_aa8caa81dc2c21175deb4ab2e5e0622dc"><div class="ttname"><a href="data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc">PROPOSAL_BY_JOB</a></div><div class="ttdeci">#define PROPOSAL_BY_JOB</div><div class="ttdef"><b>Definição</b> data-types.h:24</div></div>
+<div class="ttc" id="astruct_work_plan_html_a1f5b6cfda26ee17c69229d25a85cbda9"><div class="ttname"><a href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">WorkPlan::jobPosition</a></div><div class="ttdeci">int jobPosition</div><div class="ttdef"><b>Definição</b> data-types.h:130</div></div>
+<div class="ttc" id="astruct_work_plan_html_a401e942526aac47cef94f478182486e7"><div class="ttname"><a href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">WorkPlan::position</a></div><div class="ttdeci">int position</div><div class="ttdef"><b>Definição</b> data-types.h:129</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a93a08e2f4e76f6c8fe6a5c231350054b" name="a93a08e2f4e76f6c8fe6a5c231350054b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a08e2f4e76f6c8fe6a5c231350054b">&#9670;&#160;</a></span>moveWorkPlan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int moveWorkPlan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo trabalho, porque a ordem das operações de um trabalho não pode mudar. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">from</td><td>Índice atual (a começar em 0) </td></tr>
+    <tr><td class="paramname">to</td><td>Índice pretendido (a começar em 0) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Índice onde ficou </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  375</span>{</div>
+<div class="line"><span class="lineno">  376</span>    <span class="keywordflow">while</span> (from &lt; to &amp;&amp; <a class="code hl_function" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a>(head, from)-&gt;jobID != <a class="code hl_function" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a>(head, from + 1)-&gt;jobID)</div>
+<div class="line"><span class="lineno">  377</span>    {</div>
+<div class="line"><span class="lineno">  378</span>        <a class="code hl_function" href="work-plans_8c.html#aabd52a48cf5e4f0969509cc9c5960292">swapWorkPlan_WithNext</a>(head, from);</div>
+<div class="line"><span class="lineno">  379</span>        from++;</div>
+<div class="line"><span class="lineno">  380</span>    }</div>
+<div class="line"><span class="lineno">  381</span> </div>
+<div class="line"><span class="lineno">  382</span>    <span class="keywordflow">while</span> (from &gt; to &amp;&amp; <a class="code hl_function" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a>(head, from)-&gt;jobID != <a class="code hl_function" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a>(head, from - 1)-&gt;jobID)</div>
+<div class="line"><span class="lineno">  383</span>    {</div>
+<div class="line"><span class="lineno">  384</span>        from--;</div>
+<div class="line"><span class="lineno">  385</span>        <a class="code hl_function" href="work-plans_8c.html#aabd52a48cf5e4f0969509cc9c5960292">swapWorkPlan_WithNext</a>(head, from);</div>
+<div class="line"><span class="lineno">  386</span>    }</div>
+<div class="line"><span class="lineno">  387</span> </div>
+<div class="line"><span class="lineno">  388</span>    <span class="keywordflow">return</span> from;</div>
+<div class="line"><span class="lineno">  389</span>}</div>
+<div class="ttc" id="awork-plans_8c_html_a8f5be92fb1ff277a7c0207747dd312c6"><div class="ttname"><a href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a></div><div class="ttdeci">WorkPlan * getWorkPlan_AtIndex(WorkPlan *head, int index)</div><div class="ttdoc">Obter um plano de trabalho pelo índice na lista.</div><div class="ttdef"><b>Definição</b> work-plans.c:325</div></div>
+<div class="ttc" id="awork-plans_8c_html_aabd52a48cf5e4f0969509cc9c5960292"><div class="ttname"><a href="work-plans_8c.html#aabd52a48cf5e4f0969509cc9c5960292">swapWorkPlan_WithNext</a></div><div class="ttdeci">bool swapWorkPlan_WithNext(WorkPlan *head, int index)</div><div class="ttdoc">Trocar um plano de trabalho com o que está a seguir na lista.</div><div class="ttdef"><b>Definição</b> work-plans.c:343</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a10ac3e2986068416bb9ea198477e5e62" name="a10ac3e2986068416bb9ea198477e5e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ac3e2986068416bb9ea198477e5e62">&#9670;&#160;</a></span>newWorkPlan()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -444,6 +930,12 @@ Funções</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>remainingTime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>position</em>&#160;</td>
         </tr>
         <tr>
@@ -458,84 +950,322 @@ Funções</h2></td></tr>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">jobID</td><td>Identificador do job </td></tr>
-    <tr><td class="paramname">operationID</td><td>Identificador da opera��o </td></tr>
-    <tr><td class="paramname">machineID</td><td>Identificador da m�quina </td></tr>
-    <tr><td class="paramname">runtime</td><td>Tempo de execu��o da opera��o </td></tr>
-    <tr><td class="paramname">position</td><td>Posi��o da opera��o a ser executada relativamente ao trabalho </td></tr>
+    <tr><td class="paramname">operationID</td><td>Identificador da operação </td></tr>
+    <tr><td class="paramname">machineID</td><td>Identificador da máquina </td></tr>
+    <tr><td class="paramname">runtime</td><td>Tempo de execução da operação </td></tr>
+    <tr><td class="paramname">remainingTime</td><td>Tempo que falta para acabar o trabalho, a contar com esta operação </td></tr>
+    <tr><td class="paramname">position</td><td>Posição da operação dentro do trabalho </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Nova plano de trabalho </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   25</span>{</div>
-<div class="line"><span class="lineno">   26</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* <span class="keyword">new</span> = (<a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>*)malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>));</div>
-<div class="line"><span class="lineno">   27</span>    <span class="keywordflow">if</span> (<span class="keyword">new</span> == NULL) <span class="comment">// se n�o houver mem�ria para alocar</span></div>
-<div class="line"><span class="lineno">   28</span>    {</div>
-<div class="line"><span class="lineno">   29</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   30</span>    }</div>
-<div class="line"><span class="lineno">   31</span> </div>
-<div class="line"><span class="lineno">   32</span>    <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a> = jobID;</div>
-<div class="line"><span class="lineno">   33</span>    <span class="keyword">new</span>-&gt;machineID = machineID;</div>
-<div class="line"><span class="lineno">   34</span>    <span class="keyword">new</span>-&gt;operationID = operationID;</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keyword">new</span>-&gt;runtime = runtime;</div>
-<div class="line"><span class="lineno">   36</span>    <span class="keyword">new</span>-&gt;position = position;</div>
-<div class="line"><span class="lineno">   37</span>    <span class="keyword">new</span>-&gt;next = NULL;</div>
-<div class="line"><span class="lineno">   38</span> </div>
-<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">return</span> <span class="keyword">new</span>;</div>
-<div class="line"><span class="lineno">   40</span>}</div>
+<dl class="section return"><dt>Retorna</dt><dd>Novo plano de trabalho </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">   26</span>{</div>
+<div class="line"><span class="lineno">   27</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* <span class="keyword">new</span> = (<a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>*)malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>));</div>
+<div class="line"><span class="lineno">   28</span>    <span class="keywordflow">if</span> (<span class="keyword">new</span> == NULL) <span class="comment">// se não houver memória para alocar</span></div>
+<div class="line"><span class="lineno">   29</span>    {</div>
+<div class="line"><span class="lineno">   30</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   31</span>    }</div>
+<div class="line"><span class="lineno">   32</span> </div>
+<div class="line"><span class="lineno">   33</span>    <span class="keyword">new</span>-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a> = jobID;</div>
+<div class="line"><span class="lineno">   34</span>    <span class="keyword">new</span>-&gt;machineID = machineID;</div>
+<div class="line"><span class="lineno">   35</span>    <span class="keyword">new</span>-&gt;operationID = operationID;</div>
+<div class="line"><span class="lineno">   36</span>    <span class="keyword">new</span>-&gt;runtime = runtime;</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keyword">new</span>-&gt;remainingTime = remainingTime;</div>
+<div class="line"><span class="lineno">   38</span>    <span class="keyword">new</span>-&gt;position = position;</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keyword">new</span>-&gt;jobPosition = jobID; <span class="comment">// por omissão, os trabalhos ficam pela ordem dos identificadores</span></div>
+<div class="line"><span class="lineno">   40</span>    <span class="keyword">new</span>-&gt;initialTime = 0; <span class="comment">// os tempos no plano são definidos na função schedule</span></div>
+<div class="line"><span class="lineno">   41</span>    <span class="keyword">new</span>-&gt;finalTime = 0;</div>
+<div class="line"><span class="lineno">   42</span>    <span class="keyword">new</span>-&gt;next = NULL; <span class="comment">// o próximo elemento é associado na função insert</span></div>
+<div class="line"><span class="lineno">   43</span> </div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">return</span> <span class="keyword">new</span>;</div>
+<div class="line"><span class="lineno">   45</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ac04ab13b740af9d6610c37e07a62a4a2" name="ac04ab13b740af9d6610c37e07a62a4a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac04ab13b740af9d6610c37e07a62a4a2">&#9670;&nbsp;</a></span>sortWorkPlans_ByJob()</h2>
+<a id="a9deb357c4792b19a8f2e320f6804beb6" name="a9deb357c4792b19a8f2e320f6804beb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9deb357c4792b19a8f2e320f6804beb6">&#9670;&#160;</a></span>scheduleWorkPlans()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_work_plan.html">WorkPlan</a> * sortWorkPlans_ByJob </td>
+          <td class="memname">int scheduleWorkPlans </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
-          <td class="paramname"><em>head</em></td><td>)</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="struct_execution.html">Execution</a> *&#160;</td>
+          <td class="paramname"><em>executions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>onlyFastest</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ordenar planos de trabalhos por ordem crescente da posi��o das opera��es num job. </p>
+<p>Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">executions</td><td>Lista de execuções de operações </td></tr>
+    <tr><td class="paramname">onlyFastest</td><td>Se usa sempre a máquina mais rápida, mesmo ocupada, em vez da que acaba a operação mais cedo </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da fun��o (se funcionou ou n�o) </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  136</span>{</div>
-<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">if</span> (head == NULL) <span class="comment">// se a lista estiver vazia</span></div>
-<div class="line"><span class="lineno">  138</span>    {</div>
-<div class="line"><span class="lineno">  139</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  140</span>    }</div>
-<div class="line"><span class="lineno">  141</span> </div>
-<div class="line"><span class="lineno">  142</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
-<div class="line"><span class="lineno">  143</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* sorted = NULL;</div>
-<div class="line"><span class="lineno">  144</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* <span class="keyword">new</span> = NULL;</div>
-<div class="line"><span class="lineno">  145</span> </div>
-<div class="line"><span class="lineno">  146</span>    <span class="keywordflow">while</span> (current != NULL)</div>
-<div class="line"><span class="lineno">  147</span>    {</div>
-<div class="line"><span class="lineno">  148</span>        <span class="keyword">new</span> = <a class="code hl_function" href="work-plans_8c.html#a9d91c27cd0a905114a14ab0f12d22c5a">newWorkPlan</a>(current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>, current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a401e942526aac47cef94f478182486e7">position</a>);</div>
-<div class="line"><span class="lineno">  149</span>        sorted = <a class="code hl_function" href="work-plans_8c.html#adbe79b8a4b64aa05edb2545c1ba33674">insertWorkPlan_ByJob_AtList</a>(sorted, <span class="keyword">new</span>);</div>
-<div class="line"><span class="lineno">  150</span>        current = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
-<div class="line"><span class="lineno">  151</span>    }</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordflow">return</span> sorted;</div>
-<div class="line"><span class="lineno">  154</span>}</div>
-<div class="ttc" id="awork-plans_8c_html_adbe79b8a4b64aa05edb2545c1ba33674"><div class="ttname"><a href="work-plans_8c.html#adbe79b8a4b64aa05edb2545c1ba33674">insertWorkPlan_ByJob_AtList</a></div><div class="ttdeci">WorkPlan * insertWorkPlan_ByJob_AtList(WorkPlan *head, WorkPlan *new)</div><div class="ttdoc">Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista de planos de trabalhos.</div><div class="ttdef"><b>Definition:</b> work-plans.c:71</div></div>
+<dl class="section return"><dt>Retorna</dt><dd>Tempo total, desde o início até acabar a última operação </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  426</span>{</div>
+<div class="line"><span class="lineno">  427</span>    <span class="keywordtype">int</span> fullTime = 0;</div>
+<div class="line"><span class="lineno">  428</span> </div>
+<div class="line"><span class="lineno">  429</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* workPlan = head; workPlan != NULL; workPlan = workPlan-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>)</div>
+<div class="line"><span class="lineno">  430</span>    {</div>
+<div class="line"><span class="lineno">  431</span>        <a class="code hl_struct" href="struct_execution.html">Execution</a>* best = NULL;</div>
+<div class="line"><span class="lineno">  432</span>        <span class="keywordtype">int</span> bestInitialTime = 0;</div>
+<div class="line"><span class="lineno">  433</span> </div>
+<div class="line"><span class="lineno">  434</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="struct_execution.html">Execution</a>* current = <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>; current != NULL; current = current-&gt;<a class="code hl_variable" href="struct_execution.html#a5118f41fd71744302713d58c7ce39bd4">next</a>)</div>
+<div class="line"><span class="lineno">  435</span>        {</div>
+<div class="line"><span class="lineno">  436</span>            <span class="keywordflow">if</span> (current-&gt;operationID != workPlan-&gt;operationID)</div>
+<div class="line"><span class="lineno">  437</span>            {</div>
+<div class="line"><span class="lineno">  438</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  439</span>            }</div>
+<div class="line"><span class="lineno">  440</span> </div>
+<div class="line"><span class="lineno">  441</span>            <span class="keywordtype">int</span> initialTime = <a class="code hl_function" href="work-plans_8c.html#a3337a150031c121d8e6702eff77c64e6">getInitialTime_OfWorkPlan</a>(head, workPlan, current-&gt;machineID);</div>
+<div class="line"><span class="lineno">  442</span>            <span class="keywordtype">int</span> difference = -1;</div>
+<div class="line"><span class="lineno">  443</span> </div>
+<div class="line"><span class="lineno">  444</span>            <span class="keywordflow">if</span> (best != NULL)</div>
+<div class="line"><span class="lineno">  445</span>            {</div>
+<div class="line"><span class="lineno">  446</span>                difference = current-&gt;runtime - best-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>;</div>
+<div class="line"><span class="lineno">  447</span> </div>
+<div class="line"><span class="lineno">  448</span>                <span class="keywordflow">if</span> (!onlyFastest)</div>
+<div class="line"><span class="lineno">  449</span>                {</div>
+<div class="line"><span class="lineno">  450</span>                    difference += initialTime - bestInitialTime;</div>
+<div class="line"><span class="lineno">  451</span>                }</div>
+<div class="line"><span class="lineno">  452</span>            }</div>
+<div class="line"><span class="lineno">  453</span> </div>
+<div class="line"><span class="lineno">  454</span>            <span class="comment">// em caso de empate, prefere a execução mais curta e depois a máquina com menor ID</span></div>
+<div class="line"><span class="lineno">  455</span>            <span class="keywordflow">if</span> (difference &lt; 0 || (difference == 0 &amp;&amp; (current-&gt;runtime &lt; best-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a></div>
+<div class="line"><span class="lineno">  456</span>                || (current-&gt;runtime == best-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a> &amp;&amp; current-&gt;machineID &lt; best-&gt;<a class="code hl_variable" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>))))</div>
+<div class="line"><span class="lineno">  457</span>            {</div>
+<div class="line"><span class="lineno">  458</span>                best = current;</div>
+<div class="line"><span class="lineno">  459</span>                bestInitialTime = initialTime;</div>
+<div class="line"><span class="lineno">  460</span>            }</div>
+<div class="line"><span class="lineno">  461</span>        }</div>
+<div class="line"><span class="lineno">  462</span> </div>
+<div class="line"><span class="lineno">  463</span>        <span class="keywordflow">if</span> (best == NULL) <span class="comment">// nenhuma máquina consegue executar a operação</span></div>
+<div class="line"><span class="lineno">  464</span>        {</div>
+<div class="line"><span class="lineno">  465</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  466</span>        }</div>
+<div class="line"><span class="lineno">  467</span> </div>
+<div class="line"><span class="lineno">  468</span>        workPlan-&gt;<a class="code hl_variable" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a> = best-&gt;<a class="code hl_variable" href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">machineID</a>;</div>
+<div class="line"><span class="lineno">  469</span>        workPlan-&gt;runtime = best-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>;</div>
+<div class="line"><span class="lineno">  470</span>        workPlan-&gt;initialTime = bestInitialTime;</div>
+<div class="line"><span class="lineno">  471</span>        workPlan-&gt;finalTime = bestInitialTime + best-&gt;<a class="code hl_variable" href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">runtime</a>;</div>
+<div class="line"><span class="lineno">  472</span> </div>
+<div class="line"><span class="lineno">  473</span>        <span class="keywordflow">if</span> (workPlan-&gt;finalTime &gt; fullTime)</div>
+<div class="line"><span class="lineno">  474</span>        {</div>
+<div class="line"><span class="lineno">  475</span>            fullTime = workPlan-&gt;finalTime;</div>
+<div class="line"><span class="lineno">  476</span>        }</div>
+<div class="line"><span class="lineno">  477</span>    }</div>
+<div class="line"><span class="lineno">  478</span> </div>
+<div class="line"><span class="lineno">  479</span>    <span class="keywordflow">return</span> fullTime;</div>
+<div class="line"><span class="lineno">  480</span>}</div>
+<div class="ttc" id="astruct_execution_html_a6885fec41faff728c1e6173cfb69e81f"><div class="ttname"><a href="struct_execution.html#a6885fec41faff728c1e6173cfb69e81f">Execution::runtime</a></div><div class="ttdeci">int runtime</div><div class="ttdef"><b>Definição</b> data-types.h:99</div></div>
+<div class="ttc" id="astruct_execution_html_ae0b5e7043ba4f62c59a7a67c2c1c440c"><div class="ttname"><a href="struct_execution.html#ae0b5e7043ba4f62c59a7a67c2c1c440c">Execution::machineID</a></div><div class="ttdeci">int machineID</div><div class="ttdef"><b>Definição</b> data-types.h:98</div></div>
+<div class="ttc" id="awork-plans_8c_html_a3337a150031c121d8e6702eff77c64e6"><div class="ttname"><a href="work-plans_8c.html#a3337a150031c121d8e6702eff77c64e6">getInitialTime_OfWorkPlan</a></div><div class="ttdeci">int getInitialTime_OfWorkPlan(WorkPlan *head, WorkPlan *workPlan, int machineID)</div><div class="ttdoc">Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho....</div><div class="ttdef"><b>Definição</b> work-plans.c:400</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a7920e4ca1cabe9f015968799ba549fe7" name="a7920e4ca1cabe9f015968799ba549fe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7920e4ca1cabe9f015968799ba549fe7">&#9670;&#160;</a></span>sortWorkPlans_ByProposal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_work_plan.html">WorkPlan</a> * sortWorkPlans_ByProposal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>proposal</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ordenar planos de trabalhos, pela ordem de uma proposta de escalonamento. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">proposal</td><td>Proposta de escalonamento </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>A lista de planos de trabalhos ordenada </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  168</span>{</div>
+<div class="line"><span class="lineno">  169</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* current = head;</div>
+<div class="line"><span class="lineno">  170</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* sorted = NULL;</div>
+<div class="line"><span class="lineno">  171</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* next = NULL;</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">while</span> (current != NULL)</div>
+<div class="line"><span class="lineno">  174</span>    {</div>
+<div class="line"><span class="lineno">  175</span>        next = current-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  176</span>        sorted = <a class="code hl_function" href="work-plans_8c.html#abeb88fb70b3de4892d286a57bd401073">insertWorkPlan_ByProposal_AtList</a>(sorted, current, proposal);</div>
+<div class="line"><span class="lineno">  177</span>        current = next;</div>
+<div class="line"><span class="lineno">  178</span>    }</div>
+<div class="line"><span class="lineno">  179</span> </div>
+<div class="line"><span class="lineno">  180</span>    <span class="keywordflow">return</span> sorted;</div>
+<div class="line"><span class="lineno">  181</span>}</div>
+<div class="ttc" id="awork-plans_8c_html_abeb88fb70b3de4892d286a57bd401073"><div class="ttname"><a href="work-plans_8c.html#abeb88fb70b3de4892d286a57bd401073">insertWorkPlan_ByProposal_AtList</a></div><div class="ttdeci">WorkPlan * insertWorkPlan_ByProposal_AtList(WorkPlan *head, WorkPlan *new, int proposal)</div><div class="ttdoc">Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento.</div><div class="ttdef"><b>Definição</b> work-plans.c:113</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aabd52a48cf5e4f0969509cc9c5960292" name="aabd52a48cf5e4f0969509cc9c5960292"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd52a48cf5e4f0969509cc9c5960292">&#9670;&#160;</a></span>swapWorkPlan_WithNext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool swapWorkPlan_WithNext </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Trocar um plano de trabalho com o que está a seguir na lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">index</td><td>Índice na lista (a começar em 0) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da função (se funcionou ou não) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  344</span>{</div>
+<div class="line"><span class="lineno">  345</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* x = <a class="code hl_function" href="work-plans_8c.html#a8f5be92fb1ff277a7c0207747dd312c6">getWorkPlan_AtIndex</a>(head, index);</div>
+<div class="line"><span class="lineno">  346</span> </div>
+<div class="line"><span class="lineno">  347</span>    <span class="keywordflow">if</span> (x == NULL || x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> == NULL)</div>
+<div class="line"><span class="lineno">  348</span>    {</div>
+<div class="line"><span class="lineno">  349</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  350</span>    }</div>
+<div class="line"><span class="lineno">  351</span> </div>
+<div class="line"><span class="lineno">  352</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* y = x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  353</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a>* afterY = y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  354</span>    <a class="code hl_struct" href="struct_work_plan.html">WorkPlan</a> temp = *x;</div>
+<div class="line"><span class="lineno">  355</span> </div>
+<div class="line"><span class="lineno">  356</span>    <span class="comment">// trocar os dados e manter as ligações da lista</span></div>
+<div class="line"><span class="lineno">  357</span>    *x = *y;</div>
+<div class="line"><span class="lineno">  358</span>    x-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = y;</div>
+<div class="line"><span class="lineno">  359</span>    *y = temp;</div>
+<div class="line"><span class="lineno">  360</span>    y-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a> = afterY;</div>
+<div class="line"><span class="lineno">  361</span> </div>
+<div class="line"><span class="lineno">  362</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  363</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a00dbca13f168a29deb10d5f95e3a5ab1" name="a00dbca13f168a29deb10d5f95e3a5ab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00dbca13f168a29deb10d5f95e3a5ab1">&#9670;&#160;</a></span>updateJobPositions_AtWorkPlans()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool updateJobPositions_AtWorkPlans </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_work_plan.html">WorkPlan</a> *&#160;</td>
+          <td class="paramname"><em>head</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&#160;</td>
+          <td class="paramname"><em>jobsOrder</em>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>numberOfJobs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualizar a posição dos trabalhos na PROPOSAL_BY_JOB, segundo uma ordem escolhida. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>Lista de planos de trabalhos </td></tr>
+    <tr><td class="paramname">jobsOrder</td><td>Identificadores dos trabalhos, do primeiro ao último (NULL para manter a ordem dos identificadores) </td></tr>
+    <tr><td class="paramname">numberOfJobs</td><td>Quantidade de identificadores </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Booleano para o resultado da função (se funcionou ou não) </dd></dl>
+<div class="fragment"><div class="line"><span class="lineno">  237</span>{</div>
+<div class="line"><span class="lineno">  238</span>    <span class="keywordflow">if</span> (head == NULL || jobsOrder == NULL)</div>
+<div class="line"><span class="lineno">  239</span>    {</div>
+<div class="line"><span class="lineno">  240</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  241</span>    }</div>
+<div class="line"><span class="lineno">  242</span> </div>
+<div class="line"><span class="lineno">  243</span>    <span class="keywordflow">while</span> (head != NULL)</div>
+<div class="line"><span class="lineno">  244</span>    {</div>
+<div class="line"><span class="lineno">  245</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; numberOfJobs; i++)</div>
+<div class="line"><span class="lineno">  246</span>        {</div>
+<div class="line"><span class="lineno">  247</span>            <span class="keywordflow">if</span> (jobsOrder[i] == head-&gt;<a class="code hl_variable" href="struct_work_plan.html#ad71a8c2a978cd38c498b77c5b914983b">jobID</a>)</div>
+<div class="line"><span class="lineno">  248</span>            {</div>
+<div class="line"><span class="lineno">  249</span>                head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a1f5b6cfda26ee17c69229d25a85cbda9">jobPosition</a> = i;</div>
+<div class="line"><span class="lineno">  250</span>            }</div>
+<div class="line"><span class="lineno">  251</span>        }</div>
+<div class="line"><span class="lineno">  252</span> </div>
+<div class="line"><span class="lineno">  253</span>        head = head-&gt;<a class="code hl_variable" href="struct_work_plan.html#a49cffc406616a06f988e9fd2251d57d3">next</a>;</div>
+<div class="line"><span class="lineno">  254</span>    }</div>
+<div class="line"><span class="lineno">  255</span> </div>
+<div class="line"><span class="lineno">  256</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  257</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.3
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>

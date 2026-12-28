@@ -1,41 +1,43 @@
-\hypertarget{main_8c}{}\doxysection{Referência ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/main.c}
-\label{main_8c}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/main.c@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/main.c}}
+\doxysection{Referência ao ficheiro fjsp/main.c}
+\hypertarget{main_8c}{}\label{main_8c}\index{fjsp/main.c@{fjsp/main.c}}
 
 
-Ficheiro principal da aplica��o, com menu e chamada de fun��es.  
+Ficheiro principal da aplicação, com menu e chamada de funções.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$locale.\+h$>$}\newline
-{\ttfamily \#include \char`\"{}data-\/types.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}lists.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}hashing.\+h\char`\"{}}\newline
-\doxysubsection*{Funções}
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+{\ttfamily \#include "{}hashing.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+\doxysubsubsection*{Funções}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
-\begin{DoxyCompactList}\small\item\em Fun��o principal do programa. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Função principal do programa. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrição detalhada}
-Ficheiro principal da aplica��o, com menu e chamada de fun��es. 
+Ficheiro principal da aplicação, com menu e chamada de funções. 
 
 \begin{DoxyAuthor}{Autor}
-Lu�s Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+Luís Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-26/03/2022
+15/08/2024
 \end{DoxyDate}
 \DoxyHorRuler{0}
 
 
-Software desenvolvido para a proposta de escalonamento para a produ��o de um produto que envolve v�rias opera��es e a utiliza��o de v�rias m�quinas, para minimizar o tempo necess�rio na sua produ��o. \begin{DoxySeeAlso}{Veja também}
-\href{https://github.com/luispereira1999/fjssp}{\texttt{ https\+://github.\+com/luispereira1999/fjssp}} 
+Flexible \doxylink{struct_job}{Job} Shop Problem -\/ Solução de escalonamento para minimizar o tempo necessário na produção de um determinado produto numa fábrica, que envolve várias operações e a utilização de várias máquinas e seus colaboradores. \begin{DoxySeeAlso}{Veja também}
+\href{https://github.com/luispereira1999/fjsp}{\texttt{ https\+://github.\+com/luispereira1999/fjsp}} 
 \end{DoxySeeAlso}
 
 
 \doxysubsection{Documentação das funções}
-\mbox{\Hypertarget{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}} 
+\Hypertarget{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4} 
 \index{main.c@{main.c}!main@{main}}
 \index{main@{main}!main.c@{main.c}}
 \doxysubsubsection{\texorpdfstring{main()}{main()}}
@@ -43,245 +45,681 @@ Software desenvolvido para a proposta de escalonamento para a produ��o de um pro
 
 
 
-Fun��o principal do programa. 
+Função principal do programa. 
 
 \begin{DoxyReturn}{Retorna}
 Resultado do programa na linha de comandos 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{27 \{}
-\DoxyCodeLine{28     setlocale(LC\_ALL, \textcolor{stringliteral}{"{}Portuguese"{}}); \textcolor{comment}{// permitir caracteres especiais (portugueses)}}
-\DoxyCodeLine{29 }
-\DoxyCodeLine{30     \textcolor{comment}{// listas}}
-\DoxyCodeLine{31     \mbox{\hyperlink{struct_job}{Job}}* \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = NULL;}
-\DoxyCodeLine{32     \mbox{\hyperlink{struct_operation}{Operation}}* \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = NULL;}
-\DoxyCodeLine{33     \mbox{\hyperlink{struct_machine}{Machine}}* \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = NULL;}
-\DoxyCodeLine{34 }
-\DoxyCodeLine{35     \textcolor{comment}{// tabela hash das execu��es}}
-\DoxyCodeLine{36     \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}* \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}[\mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}];}
-\DoxyCodeLine{37 }
-\DoxyCodeLine{38     \textcolor{comment}{// matriz do plano de produ��o}}
-\DoxyCodeLine{39     \mbox{\hyperlink{struct_cell}{Cell}} \mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}[\mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\_MACHINES}}][\mbox{\hyperlink{data-types_8h_a5320d4457a472d8888ec1905bc0e0a1c}{MAX\_TIME}}];}
-\DoxyCodeLine{40 }
-\DoxyCodeLine{41     \textcolor{keywordtype}{int} menuOption = 0;}
-\DoxyCodeLine{42 }
-\DoxyCodeLine{43     \textcolor{keywordflow}{do}}
-\DoxyCodeLine{44     \{}
-\DoxyCodeLine{45         \textcolor{comment}{// menu }}
-\DoxyCodeLine{46         printf(\textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\(\backslash\)n\(\backslash\)n"{}});}
-\DoxyCodeLine{47         printf(\textcolor{stringliteral}{"{}   M E N U\(\backslash\)n\(\backslash\)n"{}});}
-\DoxyCodeLine{48         printf(\textcolor{stringliteral}{"{}   1 -\/> Flexible Job Shop Problem\(\backslash\)n"{}});}
-\DoxyCodeLine{49         printf(\textcolor{stringliteral}{"{}   2 -\/> Sobre\(\backslash\)n"{}});}
-\DoxyCodeLine{50         printf(\textcolor{stringliteral}{"{}   � Lu�s Pereira | 2022\(\backslash\)n\(\backslash\)n"{}});}
-\DoxyCodeLine{51         printf(\textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\(\backslash\)n"{}});}
-\DoxyCodeLine{52         printf(\textcolor{stringliteral}{"{}Escolha uma das op��es acima: "{}});}
-\DoxyCodeLine{53 }
-\DoxyCodeLine{54         \textcolor{keywordflow}{if} (!scanf(\textcolor{stringliteral}{"{}\%d"{}}, \&menuOption)) \textcolor{comment}{// se n�o introduzir um n�mero}}
-\DoxyCodeLine{55         \{}
-\DoxyCodeLine{56             fseek(stdin, 0, SEEK\_END); \textcolor{comment}{// repor buffer de entrada para evitar ciclo infinito}}
-\DoxyCodeLine{57             printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
-\DoxyCodeLine{58             printf(\textcolor{stringliteral}{"{}O car�cter introduzido n�o � v�lido. Tente outro.\(\backslash\)n"{}});}
-\DoxyCodeLine{59         \}}
-\DoxyCodeLine{60         \textcolor{keywordflow}{else}}
-\DoxyCodeLine{61         \{}
-\DoxyCodeLine{62             printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
-\DoxyCodeLine{63 }
-\DoxyCodeLine{64             \textcolor{keywordflow}{switch} (menuOption)}
-\DoxyCodeLine{65             \{}
-\DoxyCodeLine{66             \textcolor{keywordflow}{case} 1: \textcolor{comment}{// Flexible Job Shop Problem}}
-\DoxyCodeLine{67 }
-\DoxyCodeLine{68 \textcolor{preprocessor}{\#pragma region funcionalidade 1: definir estruturas de dados din�micas}}
-\DoxyCodeLine{69                 printf(\textcolor{stringliteral}{"{}-\/  1. Definir estruturas de dados din�micas\(\backslash\)n"{}});}
-\DoxyCodeLine{70 }
-\DoxyCodeLine{71                 \textcolor{comment}{// carregar listas em mem�ria}}
-\DoxyCodeLine{72                 \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = \mbox{\hyperlink{jobs_8c_a3767c4c6655e4d9db698c65cc1efc2cf}{loadJobs}}(\mbox{\hyperlink{data-types_8h_a92d724b49f4c5f6f087396e833e95411}{JOBS\_FILENAME\_TEXT}});}
-\DoxyCodeLine{73                 \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = \mbox{\hyperlink{lists_8h_a66314cd1d0360ba77833955b765c6078}{loadMachines}}(\mbox{\hyperlink{data-types_8h_a0cee344c6f8f2c5f0f1c953ae30ad79c}{MACHINES\_FILENAME\_TEXT}});}
-\DoxyCodeLine{74                 \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = \mbox{\hyperlink{lists_8h_aa207662e983cab853fbd1cd3d3415d4e}{loadOperations}}(\mbox{\hyperlink{data-types_8h_ae8a4c9c1d13c9e3db4d2238ef43be113}{OPERATIONS\_FILENAME\_TEXT}});}
-\DoxyCodeLine{75 }
-\DoxyCodeLine{76                 \textcolor{comment}{// carregar tabela hash em mem�ria}}
-\DoxyCodeLine{77                 *\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}} = \mbox{\hyperlink{executions_8c_ae5d4ea413106ade02d7003df3d7c04f1}{loadExecutionsTable}}(\mbox{\hyperlink{data-types_8h_a0778c62b500b00edb448466ddcd06d13}{EXECUTIONS\_FILENAME\_TEXT}}, \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{78 }
-\DoxyCodeLine{79                 printf(\textcolor{stringliteral}{"{}Dados carregados em mem�ria com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{80 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{81 }
-\DoxyCodeLine{82 \textcolor{preprocessor}{\#pragma region funcionalidade 2: armazenar e ler as estruturas em ficheiros}}
-\DoxyCodeLine{83                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  2. Armazenar e ler as estruturas em ficheiros\(\backslash\)n"{}});}
-\DoxyCodeLine{84 }
-\DoxyCodeLine{85                 \textcolor{comment}{// guardar os dados em ficheiros}}
-\DoxyCodeLine{86                 \mbox{\hyperlink{jobs_8c_a74854c567a784660b6259abbd47d821e}{writeJobs}}(\mbox{\hyperlink{data-types_8h_a2c01afb31522618361a6f72fd5f251e3}{JOBS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
-\DoxyCodeLine{87                 \mbox{\hyperlink{lists_8h_adeb9a16e75fb2739e26d1ceed9fbec78}{writeMachines}}(\mbox{\hyperlink{data-types_8h_a98c496e67aa9615cc4b453c809b23791}{MACHINES\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
-\DoxyCodeLine{88                 \mbox{\hyperlink{lists_8h_a535c92168a17ff038c2007300a75d708}{writeOperations}}(\mbox{\hyperlink{data-types_8h_a3c6c24386c8e549126bc8ec7ba4ff952}{OPERATIONS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
-\DoxyCodeLine{89                 \mbox{\hyperlink{executions_8c_aefd476173ba3d625348e353c22707c36}{writeExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_aa2212b6c51d5f434ba0f309964d4b02b}{EXECUTIONS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{90 }
-\DoxyCodeLine{91                 printf(\textcolor{stringliteral}{"{}Dados exportados com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{92 }
-\DoxyCodeLine{93                 \textcolor{comment}{// definir listas como NULL para ficarem vazias para ler os dados de ficheiros}}
-\DoxyCodeLine{94                 \mbox{\hyperlink{jobs_8c_a72cbadab093ab1d12140ac0f70196359}{freeJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
-\DoxyCodeLine{95                 \mbox{\hyperlink{lists_8h_a45e40b72215808e4587470756ce0cd0f}{freeMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
-\DoxyCodeLine{96                 \mbox{\hyperlink{lists_8h_a67f132c293a67eb039eeaccad8a6cd36}{freeOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
-\DoxyCodeLine{97                 \mbox{\hyperlink{executions_8c_a7c503615b2b7aef617ccb9c6ff5cdfc2}{freeExecutions\_Table}}(\&\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{98 }
-\DoxyCodeLine{99                 \textcolor{comment}{// ler listas de ficheiros}}
-\DoxyCodeLine{100                 \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = \mbox{\hyperlink{jobs_8c_a1c30247bf14e8f64a9dad8cf280f7f2a}{readJobs}}(\mbox{\hyperlink{data-types_8h_a2c01afb31522618361a6f72fd5f251e3}{JOBS\_FILENAME\_BINARY}});}
-\DoxyCodeLine{101                 \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = \mbox{\hyperlink{lists_8h_af87a8e5a625b71b8bccc15d4c98d6d97}{readMachines}}(\mbox{\hyperlink{data-types_8h_a98c496e67aa9615cc4b453c809b23791}{MACHINES\_FILENAME\_BINARY}});}
-\DoxyCodeLine{102                 \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = \mbox{\hyperlink{lists_8h_a0d7a168cfe9d62f2deb7f01f19966c7b}{readOperations}}(\mbox{\hyperlink{data-types_8h_a3c6c24386c8e549126bc8ec7ba4ff952}{OPERATIONS\_FILENAME\_BINARY}});}
-\DoxyCodeLine{103 }
-\DoxyCodeLine{104                 \textcolor{comment}{// ler hash table de ficheiros}}
-\DoxyCodeLine{105                 *\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}} = \mbox{\hyperlink{executions_8c_a0001c4cf520ad185db5413445b1e461a}{createExecutionsTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{106                 *\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}} = \mbox{\hyperlink{executions_8c_a34f3703871bfdbbca009e8d1f16f70d3}{readExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_aa2212b6c51d5f434ba0f309964d4b02b}{EXECUTIONS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{107 }
-\DoxyCodeLine{108                 printf(\textcolor{stringliteral}{"{}Dados importados com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{109 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{110 }
-\DoxyCodeLine{111 \textcolor{preprocessor}{\#pragma region funcionalidade 8: proposta de escalonamento}}
-\DoxyCodeLine{112                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  8. Proposta de escalonamento\(\backslash\)n"{}});}
-\DoxyCodeLine{113 }
-\DoxyCodeLine{114                 \textcolor{comment}{// carregar todos os dados das execu��es para uma lista}}
-\DoxyCodeLine{115                 \mbox{\hyperlink{struct_execution}{Execution}}* \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}} = \mbox{\hyperlink{executions_8c_a53a932cfddc381cc966c1bc8f0fd05e8}{loadExecutions}}(\mbox{\hyperlink{data-types_8h_a0778c62b500b00edb448466ddcd06d13}{EXECUTIONS\_FILENAME\_TEXT}});}
-\DoxyCodeLine{116 }
-\DoxyCodeLine{117                 \textcolor{comment}{// obter todos os planos de trabalhos necess�rios para realizar um plano de produ��o}}
-\DoxyCodeLine{118                 \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* workPlans = \mbox{\hyperlink{lists_8h_a2e6befb227913b848f0109b2ed92f4eb}{getAllWorkPlans}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}});}
-\DoxyCodeLine{119 }
-\DoxyCodeLine{120                 \textcolor{keywordtype}{int} fullTime = \mbox{\hyperlink{lists_8h_a825edfecbd8e0d59e20057411e24b1ae}{getFullTimeOfPlan}}(workPlans);}
-\DoxyCodeLine{121                 printf(\textcolor{stringliteral}{"{}Tempo total do plano � \%d!\(\backslash\)n"{}}, fullTime);}
-\DoxyCodeLine{122 }
-\DoxyCodeLine{123                 \textcolor{comment}{// ordenar planos pela posi��o das opera��es nos jobs}}
-\DoxyCodeLine{124                 workPlans = \mbox{\hyperlink{lists_8h_ac04ab13b740af9d6610c37e07a62a4a2}{sortWorkPlans\_ByJob}}(workPlans);}
-\DoxyCodeLine{125 }
-\DoxyCodeLine{126                 \textcolor{comment}{// iniciar um plano de produ��o vazio}}
-\DoxyCodeLine{127                 \mbox{\hyperlink{lists_8h_aab2475e454348420fc2d3a68f5199809}{startPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}, -\/1, -\/1, -\/1);}
-\DoxyCodeLine{128 }
-\DoxyCodeLine{129                 \textcolor{comment}{// preencher todo o plano}}
-\DoxyCodeLine{130                 \mbox{\hyperlink{lists_8h_a9254706d762bd95b0593915bda270034}{fillAllPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}, workPlans, 24); \textcolor{comment}{// teste: 24 = 3 opera��es de cada 8 trabalhos}}
-\DoxyCodeLine{131 }
-\DoxyCodeLine{132                 \textcolor{comment}{// exportar plano para ficheiro .csv}}
-\DoxyCodeLine{133                 \mbox{\hyperlink{struct_file_cell}{FileCell}}* cells = \mbox{\hyperlink{lists_8h_ab1e0858531fe4b32081edfb3697bc33c}{getCellsToExport}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}});}
-\DoxyCodeLine{134 }
-\DoxyCodeLine{135                 \textcolor{comment}{// ordenar c�lulas que ser�o exportadas por m�quinas}}
-\DoxyCodeLine{136                 cells = \mbox{\hyperlink{lists_8h_a6c13b4baff07a85895982bd1ff921181}{sortFileCells\_ByMachine}}(cells);}
-\DoxyCodeLine{137 }
-\DoxyCodeLine{138                 \textcolor{comment}{// exportar plano para ficheiro .csv}}
-\DoxyCodeLine{139                 \mbox{\hyperlink{lists_8h_ac3605da0d42c8486e9430e84f5f790fc}{exportPlan}}(\mbox{\hyperlink{data-types_8h_a545550cbf83abfc8fba0c2e55b547cf0}{PLAN\_FILENAME\_TEXT}}, cells);}
-\DoxyCodeLine{140 }
-\DoxyCodeLine{141                 printf(\textcolor{stringliteral}{"{}Plano escalonado e exportado com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{142 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{143 }
-\DoxyCodeLine{144 \textcolor{preprocessor}{\#pragma region funcionalidade 3: remover um trabalho}}
-\DoxyCodeLine{145                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  3. remover um trabalho\(\backslash\)n"{}});}
-\DoxyCodeLine{146 }
-\DoxyCodeLine{147                 \textcolor{comment}{// remover trabalho}}
-\DoxyCodeLine{148                 \mbox{\hyperlink{jobs_8c_a2c34d85e5a249e35be61dd94b5be3e87}{deleteJob}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, 3);}
-\DoxyCodeLine{149                 printf(\textcolor{stringliteral}{"{}trabalho removido com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{150 }
-\DoxyCodeLine{151                 \textcolor{keywordtype}{int} operationDeleted = 0;}
-\DoxyCodeLine{152 }
-\DoxyCodeLine{153                 \textcolor{keywordflow}{do} \{}
-\DoxyCodeLine{154                     \textcolor{comment}{// remover as opera��es associadas ao jobs}}
-\DoxyCodeLine{155                     operationDeleted = \mbox{\hyperlink{lists_8h_a7bd69f169a9c02bdc3d8fe298fbabab3}{deleteOperation\_ByJob}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, 3);}
-\DoxyCodeLine{156                     printf(\textcolor{stringliteral}{"{}Opera��es associadas ao trabalho removida com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{157 }
-\DoxyCodeLine{158                     \textcolor{comment}{// remover as execu��es associadas a cada opera��o}}
-\DoxyCodeLine{159                     \mbox{\hyperlink{executions_8c_afe647db2279682c65d3262a7bfaa9ce4}{deleteExecutions\_ByOperation\_AtTable}}(\&\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}, operationDeleted);}
-\DoxyCodeLine{160                     printf(\textcolor{stringliteral}{"{}Execu��es associadas � opera��o removidas com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{161                 \} \textcolor{keywordflow}{while} (operationDeleted != -\/1);}
-\DoxyCodeLine{162 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{163 }
-\DoxyCodeLine{164 \textcolor{preprocessor}{\#pragma region funcionalidade 4: inserir um trabalho}}
-\DoxyCodeLine{165                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  4. Inserir um trabalho\(\backslash\)n"{}});}
-\DoxyCodeLine{166 }
-\DoxyCodeLine{167                 \textcolor{comment}{// inserir novo trabalho}}
-\DoxyCodeLine{168                 \mbox{\hyperlink{struct_job}{Job}}* job = NULL;}
-\DoxyCodeLine{169                 job = \mbox{\hyperlink{jobs_8c_a84de6ff490cb65dbc4995f2d8b98de1f}{newJob}}(9);}
-\DoxyCodeLine{170                 \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, job);}
-\DoxyCodeLine{171 }
-\DoxyCodeLine{172                 \textcolor{comment}{// guardar a nova inser��o em ficheiro}}
-\DoxyCodeLine{173                 \mbox{\hyperlink{jobs_8c_a74854c567a784660b6259abbd47d821e}{writeJobs}}(\mbox{\hyperlink{data-types_8h_a2c01afb31522618361a6f72fd5f251e3}{JOBS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
-\DoxyCodeLine{174                 printf(\textcolor{stringliteral}{"{}Novos dados exportados com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{175 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{176 }
-\DoxyCodeLine{177 \textcolor{preprocessor}{\#pragma region funcionalidade 5: remover uma opera��o}}
-\DoxyCodeLine{178                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  5. Remover uma opera��o\(\backslash\)n"{}});}
-\DoxyCodeLine{179 }
-\DoxyCodeLine{180                 \textcolor{comment}{// remover opera��o}}
-\DoxyCodeLine{181                 \mbox{\hyperlink{lists_8h_a233173b4692808bbaa16f5887ae19789}{deleteOperation}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, 35);}
-\DoxyCodeLine{182                 printf(\textcolor{stringliteral}{"{}Opera��o removida com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{183 }
-\DoxyCodeLine{184                 \textcolor{comment}{// remover execu��es associadas � opera��o}}
-\DoxyCodeLine{185                 \mbox{\hyperlink{executions_8c_afe647db2279682c65d3262a7bfaa9ce4}{deleteExecutions\_ByOperation\_AtTable}}(\&\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}, 35);}
-\DoxyCodeLine{186                 printf(\textcolor{stringliteral}{"{}Execu��es associadas � opera��o removidas com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{187 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{188 }
-\DoxyCodeLine{189 \textcolor{preprocessor}{\#pragma region funcionalidade 6: atualizar uma opera��o}}
-\DoxyCodeLine{190                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  6. Atualizar uma opera��o\(\backslash\)n"{}});}
-\DoxyCodeLine{191 }
-\DoxyCodeLine{192                 \textcolor{comment}{// atualizar a posi��o de uma opera��o X pela posi��o de uma opera��o Y, e vice-\/versa}}
-\DoxyCodeLine{193                 \mbox{\hyperlink{lists_8h_a972c19e4f8dc3006cf300b9e8bd0e172}{updatePosition}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, 2, 4);}
-\DoxyCodeLine{194                 printf(\textcolor{stringliteral}{"{}As posi��es das opera��es foram trocadas com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{195 }
-\DoxyCodeLine{196                 \textcolor{comment}{// atualizar o tempo de uma execu��o de opera��o}}
-\DoxyCodeLine{197                 \mbox{\hyperlink{executions_8c_a2402b39f2448988448bf820534f21758}{updateRuntime\_ByOperation\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}, 4, 4, 10);}
-\DoxyCodeLine{198 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{199 }
-\DoxyCodeLine{200 \textcolor{preprocessor}{\#pragma region funcionalidade 7: inserir uma opera��o}}
-\DoxyCodeLine{201                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  7. Inserir uma opera��o\(\backslash\)n"{}});}
-\DoxyCodeLine{202 }
-\DoxyCodeLine{203                 \textcolor{comment}{// inserir nova opera��o}}
-\DoxyCodeLine{204                 \mbox{\hyperlink{struct_operation}{Operation}}* operation = NULL;}
-\DoxyCodeLine{205                 operation = \mbox{\hyperlink{lists_8h_aa55d8ef5cf2b1ccc10452fa6a2c2c9f6}{newOperation}}(39, 2, 8);}
-\DoxyCodeLine{206                 \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}} = \mbox{\hyperlink{lists_8h_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, operation);}
-\DoxyCodeLine{207 }
-\DoxyCodeLine{208                 \textcolor{comment}{// inserir nova execu��o de uma opera��o}}
-\DoxyCodeLine{209                 \mbox{\hyperlink{struct_execution}{Execution}}* execution = NULL;}
-\DoxyCodeLine{210                 execution = \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(39, 5, 17);}
-\DoxyCodeLine{211                 *\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}} = \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}, execution);}
-\DoxyCodeLine{212 }
-\DoxyCodeLine{213                 \textcolor{comment}{// guardar as novas inser��es em ficheiros}}
-\DoxyCodeLine{214                 \mbox{\hyperlink{lists_8h_a535c92168a17ff038c2007300a75d708}{writeOperations}}(\mbox{\hyperlink{data-types_8h_a3c6c24386c8e549126bc8ec7ba4ff952}{OPERATIONS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
-\DoxyCodeLine{215                 \mbox{\hyperlink{executions_8c_aefd476173ba3d625348e353c22707c36}{writeExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_aa2212b6c51d5f434ba0f309964d4b02b}{EXECUTIONS\_FILENAME\_BINARY}}, \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{216                 printf(\textcolor{stringliteral}{"{}Novos dados exportados com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{217 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{218 }
-\DoxyCodeLine{219 \textcolor{preprocessor}{\#pragma region mostrar dados}}
-\DoxyCodeLine{220                 printf(\textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n-\/  Mostrar dados\(\backslash\)n"{}});}
-\DoxyCodeLine{221 }
-\DoxyCodeLine{222                 \textcolor{comment}{// mostrar dados na consola}}
-\DoxyCodeLine{223                 printf(\textcolor{stringliteral}{"{}Trabalhos:\(\backslash\)n"{}});}
-\DoxyCodeLine{224                 \mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
-\DoxyCodeLine{225 }
-\DoxyCodeLine{226                 printf(\textcolor{stringliteral}{"{}M�quinas:\(\backslash\)n"{}});}
-\DoxyCodeLine{227                 \mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
-\DoxyCodeLine{228 }
-\DoxyCodeLine{229                 printf(\textcolor{stringliteral}{"{}Opera��es:\(\backslash\)n"{}});}
-\DoxyCodeLine{230                 \mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
-\DoxyCodeLine{231 }
-\DoxyCodeLine{232                 printf(\textcolor{stringliteral}{"{}Execu��es de Opera��es:\(\backslash\)n"{}});}
-\DoxyCodeLine{233                 \mbox{\hyperlink{executions_8c_abe6834a2be75b22fc1a593753608a024}{displayExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
-\DoxyCodeLine{234 }
-\DoxyCodeLine{235                 printf(\textcolor{stringliteral}{"{}Plano:\(\backslash\)n"{}});}
-\DoxyCodeLine{236                 \mbox{\hyperlink{lists_8h_ab074cf1a0b599b4206956bc751e29548}{displayPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}});}
-\DoxyCodeLine{237 }
-\DoxyCodeLine{238                 printf(\textcolor{stringliteral}{"{}Dados mostrados com sucesso!\(\backslash\)n"{}});}
-\DoxyCodeLine{239 \textcolor{preprocessor}{\#pragma endregion}}
-\DoxyCodeLine{240 }
-\DoxyCodeLine{241                 \textcolor{keywordflow}{break};}
-\DoxyCodeLine{242 }
-\DoxyCodeLine{243             \textcolor{keywordflow}{case} 2: \textcolor{comment}{// Sobre}}
-\DoxyCodeLine{244 }
-\DoxyCodeLine{245                 printf(\textcolor{stringliteral}{"{}Flexible Job Shop Problem -\/ Proposta de escalonamento para a produ��o de um produto que envolve v�rias opera��es e a utiliza��o de v�rias m�quinas, para minimizar o tempo necess�rio na sua produ��o.\(\backslash\)n"{}});}
-\DoxyCodeLine{246                 printf(\textcolor{stringliteral}{"{}Projeto desenvolvido na unidade curricular Estruturas de Dados Avan�adas, no �mbito do curso Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais. Realizado no Instituto Polit�cnico do C�vado e do Ave, a 14 at� 31 de mar�o de 2022, durante o 2� semestre do 1� ano de curso.\(\backslash\)n"{}});}
-\DoxyCodeLine{247                 \textcolor{keywordflow}{break};}
-\DoxyCodeLine{248 }
-\DoxyCodeLine{249             \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{250                 printf(\textcolor{stringliteral}{"{}Op��o inv�lida. Tente novamente.\(\backslash\)n"{}});}
-\DoxyCodeLine{251                 \textcolor{keywordflow}{break};}
-\DoxyCodeLine{252             \}}
-\DoxyCodeLine{253         \}}
-\DoxyCodeLine{254 }
-\DoxyCodeLine{255         printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
-\DoxyCodeLine{256     \} \textcolor{keywordflow}{while} (\textcolor{keyword}{true});}
-\DoxyCodeLine{257 }
-\DoxyCodeLine{258     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{259 \}}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ setlocale(LC\_ALL,\ \textcolor{stringliteral}{"{}Portuguese"{}});\ \textcolor{comment}{//\ permitir\ caracteres\ especiais\ (portugueses)}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ listas}}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ NULL;}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ NULL;}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ NULL;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ tabela\ hash\ das\ execuções}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ \{\ NULL\ \}\ -\/\ todos\ os\ elementos\ (ponteiros)\ da\ tabela\ são\ NULL}}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{struct_execution_node}{ExecutionNode}}*\ \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}[\mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\_TABLE\_SIZE}}]\ =\ \{\ NULL\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ matriz\ do\ plano\ de\ produção}}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{struct_cell}{Cell}}\ \mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}[\mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\_MACHINES}}][\mbox{\hyperlink{data-types_8h_a5320d4457a472d8888ec1905bc0e0a1c}{MAX\_TIME}}];}
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{lists_8h_aab2475e454348420fc2d3a68f5199809}{startPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ -\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{int}\ menuOption\ =\ 0;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00048\ \ \ \ \ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ menu\ }}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\(\backslash\)n\(\backslash\)n"{}});}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ M\ E\ N\ U\(\backslash\)n\(\backslash\)n"{}});}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ Flexible\ Job\ Shop\ Problem\(\backslash\)n"{}});}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 1\ -\/>\ Carregar\ dados\ de\ exemplo\(\backslash\)n"{}});}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 2\ -\/>\ Carregar\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 3\ -\/>\ Mostrar\ todos\ os\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 4\ -\/>\ Remover\ todos\ os\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 5\ -\/>\ Proposta\ de\ escalonamento\(\backslash\)n"{}});}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 6\ -\/>\ Inserir\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 7\ -\/>\ Atualizar\ nome\ de\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 8\ -\/>\ Remover\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 9\ -\/>\ Inserir\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 10\ -\/>\ Atualizar\ nome\ de\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 11\ -\/>\ Remover\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 12\ -\/>\ Inserir\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 13\ -\/>\ Atualizar\ nome\ de\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 14\ -\/>\ Atualizar\ tempo\ de\ uma\ execução\ de\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 15\ -\/>\ Trocar\ ordem\ de\ 2\ operações\(\backslash\)n"{}});}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 16\ -\/>\ Remover\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 17\ -\/>\ Guardar\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 18\ -\/>\ Sobre\(\backslash\)n"{}});}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ 0\ -\/>\ Sair\(\backslash\)n\(\backslash\)n"{}});}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\ \ \ ©\ Luís\ Pereira\ |\ 2022\(\backslash\)n\(\backslash\)n"{}});}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\(\backslash\)n"{}});}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Escolha\ uma\ das\ opções\ acima:\ "{}});}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&menuOption))\ \textcolor{comment}{//\ se\ não\ introduzir\ um\ número}}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Opção\ inválida,\ tente\ novamente.\(\backslash\)n"{}});}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (menuOption)}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 1:}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 1:\ carregar\ dados\ de\ exemplo }}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 1.\ Carregar\ dados\ de\ exemplo\(\backslash\)n"{}});}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ definir\ listas\ como\ NULL\ para\ limpar\ os\ dados}}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_aab2475e454348420fc2d3a68f5199809}{startPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ -\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ listas\ em\ memória\ a\ partir\ de\ dados\ em\ código}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_a0e0fba3667df2957bf6ba19a498f9e8a}{readJobs\_Example}}();}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{lists_8h_ab0ce84721914bb21c2ad08277962e234}{readMachines\_Example}}();}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{lists_8h_a3baa42be341cf130470e1f02031b0a4b}{readOperations\_Example}}();}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ tabela\ hash\ em\ memória\ a\ partir\ de\ dados\ em\ código}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_a8a107e9c62605d1825ecc0bfc53297db}{readExecutions\_AtTable\_Example}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Dados\ carregados\ em\ memória\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 2:}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 2:\ carregar\ dados }}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 2.\ Carregar\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ definir\ listas\ como\ NULL\ para\ limpar\ os\ dados}}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_aab2475e454348420fc2d3a68f5199809}{startPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ -\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ listas\ em\ memória\ a\ partir\ de\ ficheiros\ .csv}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_a53a463597ff13ffa2fafc62334af70d7}{readJobs\_Text}}(\mbox{\hyperlink{data-types_8h_a92d724b49f4c5f6f087396e833e95411}{JOBS\_FILENAME\_TEXT}});}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{lists_8h_a5fc0f1c3e3a5365b16521cd5f9c8528b}{readMachines\_Text}}(\mbox{\hyperlink{data-types_8h_a0cee344c6f8f2c5f0f1c953ae30ad79c}{MACHINES\_FILENAME\_TEXT}});}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{lists_8h_aefc4d28cc8556d9e6bf27b63ba486241}{readOperations\_Text}}(\mbox{\hyperlink{data-types_8h_ae8a4c9c1d13c9e3db4d2238ef43be113}{OPERATIONS\_FILENAME\_TEXT}});}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ tabela\ hash\ em\ memória\ a\ partir\ de\ um\ ficheiro\ .csv}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_a08601dd57b85047b805b8c9bd3fd396a}{readExecutions\_AtTable\_Text}}(\mbox{\hyperlink{data-types_8h_a0778c62b500b00edb448466ddcd06d13}{EXECUTIONS\_FILENAME\_TEXT}},\ \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ listas\ em\ memória\ a\ partir\ de\ ficheiros\ binários}}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//jobs\ =\ readJobs\_Binary(JOBS\_FILENAME\_BINARY);}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//machines\ =\ readMachines\_Binary(MACHINES\_FILENAME\_BINARY);}}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//operations\ =\ readOperations\_Binary(OPERATIONS\_FILENAME\_BINARY);}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ carregar\ tabela\ hash\ em\ memória\ a\ partir\ de\ um\ ficheiro\ binário}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//readExecutions\_AtTable\_Binary(EXECUTIONS\_FILENAME\_BINARY,\ executionsTable);}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ ==\ NULL\ \&\&\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ ==\ NULL\ \&\&\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ ==\ NULL)}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ dados\ para\ carregar.\(\backslash\)n"{}});}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Dados\ carregados\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 3:}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 3:\ Mostrar\ todos\ os\ dados }}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 3.\ Mostrar\ todos\ os\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ mostrar\ dados\ na\ consola}}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquinas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}))}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ máquinas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}))}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ tarefas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}))}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{executions_8c_abe6834a2be75b22fc1a593753608a024}{displayExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}))}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ execuções\ de\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Plano\ de\ escalonamento:\(\backslash\)n"{}});}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_ab074cf1a0b599b4206956bc751e29548}{displayPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}))}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existe\ um\ plano\ de\ escalonamento.\(\backslash\)n"{}});}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 4:}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 4:\ Remover\ todos\ os\ dados }}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 4.\ Remover\ todos\ os\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ definir\ listas\ como\ NULL\ para\ limpar\ os\ dados}}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_aab2475e454348420fc2d3a68f5199809}{startPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ -\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Dados\ removidos\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 5:}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 5:\ proposta\ de\ escalonamento }}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 5.\ Proposta\ de\ escalonamento\(\backslash\)n"{}});}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ obter\ todos\ os\ dados\ das\ execuções\ numa\ lista}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ =\ \mbox{\hyperlink{executions_8c_acfbe15da2695881716801ae25711322d}{getExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ criar\ o\ plano\ de\ produção}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ fullTime\ =\ \mbox{\hyperlink{lists_8h_a0d8d0ca416ea42d706c53cbbdd7585ea}{createPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{data-types_8h_a1f61711f4e2f7c992c9bd5778e3d02dd}{PROPOSAL\_IMPROVED}},\ \mbox{\hyperlink{data-types_8h_a7e1856ac7c6ed757978fc30bb92ace74}{MAX\_ATTEMPTS}},\ NULL,\ 0);}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ minTime\ =\ \mbox{\hyperlink{lists_8h_aabfe78f23c11b042265d1d50fb0b74bd}{getMinTime\_ToCompleteAllJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{lists_8h_ae2486727069c26f3fb2047169aac5df0}{countMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}));}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}});}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fullTime\ ==\ -\/1)}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}O\ plano\ não\ cabe\ em\ \%d\ unidades\ de\ tempo\ e\ \%d\ máquinas.\(\backslash\)n"{}},\ \mbox{\hyperlink{data-types_8h_a5320d4457a472d8888ec1905bc0e0a1c}{MAX\_TIME}},\ \mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\_MACHINES}});}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_ab074cf1a0b599b4206956bc751e29548}{displayPlan}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}}))}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ dados\ para\ criar\ um\ plano.\(\backslash\)n"{}});}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tempo\ total\ do\ plano:\ \%d\ (mínimo\ teórico:\ \%d)\(\backslash\)n"{}},\ fullTime,\ minTime);}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ obter\ as\ células\ do\ plano,\ ordenadas\ por\ máquina}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_file_cell}{FileCell}}*\ cells\ =\ \mbox{\hyperlink{lists_8h_ab1e0858531fe4b32081edfb3697bc33c}{getCellsToExport}}(\mbox{\hyperlink{data-types_8h_a7ad917416d63c60b78e7c5996a98803f}{plan}});}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cells\ =\ \mbox{\hyperlink{lists_8h_a6c13b4baff07a85895982bd1ff921181}{sortFileCells\_ByMachine}}(cells);}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ exportar\ plano\ para\ ficheiro\ .csv}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ exported\ =\ \mbox{\hyperlink{lists_8h_a28dc49645fb301ffe57e6ffe4910314b}{exportPlan}}(\mbox{\hyperlink{data-types_8h_a545550cbf83abfc8fba0c2e55b547cf0}{PLAN\_FILENAME\_TEXT}},\ cells);}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_afbcb86057f4b2df8e6775ab8a57eaeb0}{cleanFileCells}}(\&cells);}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!exported)}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ exportar\ o\ plano.\(\backslash\)n"{}});}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Plano\ escalonado\ e\ exportado\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 6:}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 6:\ inserir\ uma\ máquina }}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 6.\ Inserir\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquinas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}))}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ máquinas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ newMachineName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ nome\ da\ nova\ máquina:\ "{}});}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(newMachineName,\ \textcolor{keyword}{sizeof}(newMachineName),\ stdin);}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(newMachineName);\ \textcolor{comment}{//\ remover\ a\ nova\ linha\ do\ final\ da\ string}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ machine\ =\ \mbox{\hyperlink{lists_8h_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ newMachineName);}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (machine\ ==\ NULL)}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ máquina.\(\backslash\)n"{}});}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{lists_8h_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquina\ adicionada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 7:}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 7:\ atualizar\ nome\ de\ uma\ máquina }}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 7.\ Atualizar\ nome\ de\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquinas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}))}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ máquinas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ machineIdToUpdate;}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ máquina\ a\ ser\ atualizada:\ "{}});}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&machineIdToUpdate);}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ updatedMachineName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ novo\ nome\ da\ máquina:\ "{}});}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(updatedMachineName,\ \textcolor{keyword}{sizeof}(updatedMachineName),\ stdin);}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(updatedMachineName);}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_ade1c07351de32a5e3265e319fcab94ce}{updateMachine}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machineIdToUpdate,\ updatedMachineName))}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ atualizar\ a\ máquina.\(\backslash\)n"{}});}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquina\ atualizada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 8:}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 8:\ remover\ uma\ máquina }}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 8.\ Remover\ uma\ máquina\(\backslash\)n"{}});}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquinas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}))}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ máquinas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ machineIdToDelete;}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ máquina\ a\ ser\ removida:\ "{}});}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&machineIdToDelete);}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa6997cb1c7d73d024259a778a2f1ac73}{deleteMachine}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machineIdToDelete))}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ remover\ a\ máquina.\(\backslash\)n"{}});}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquina\ removida\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remover\ todas\ as\ execuções\ de\ operações\ associadas\ à\ máquina}}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_a29435d054205ffb9c6db28f4d5a8f982}{deleteExecutions\_ByMachine\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ machineIdToDelete);}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ operações\ associadas\ à\ máquina\ removidas\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 9:}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 9:\ inserir\ uma\ tarefa }}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 9.\ Inserir\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}))}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ tarefas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ newJobName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ nome\ da\ nova\ tarefa:\ "{}});}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(newJobName,\ \textcolor{keyword}{sizeof}(newJobName),\ stdin);}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(newJobName);}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ newJobName);}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (job\ ==\ NULL)}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ tarefa.\(\backslash\)n"{}});}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefa\ adicionada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 10:}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 10:\ atualizar\ nome\ de\ uma\ tarefa }}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 10.\ Atualizar\ nome\ de\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}))}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ tarefas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ jobIdToUpdate;}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ tarefa\ a\ ser\ atualizado:\ "{}});}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&jobIdToUpdate);}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ updatedJobName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ novo\ nome\ da\ tarefa:\ "{}});}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(updatedJobName,\ \textcolor{keyword}{sizeof}(updatedJobName),\ stdin);}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(updatedJobName);}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a709b46a17a7daaee9f0eaacc7b970902}{updateJob}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ jobIdToUpdate,\ updatedJobName))}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ atualizar\ a\ tarefa.\(\backslash\)n"{}});}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefa\ atualizada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 11:}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 11:\ remover\ uma\ tarefa }}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 11.\ Remover\ uma\ tarefa\(\backslash\)n"{}});}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}))}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ tarefas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ jobIdToDelete;}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ tarefa\ a\ ser\ removida:\ "{}});}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&jobIdToDelete);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a8d4225cfa9cf5f57e0b73bdfd456e7d6}{deleteJob}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ jobIdToDelete))}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ remover\ a\ tarefa.\(\backslash\)n"{}});}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefa\ removida\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operationDeletedID\ =\ 0;}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remover\ as\ operações\ associadas\ à\ tarefa}}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ operationDeletedID\ =\ \mbox{\hyperlink{lists_8h_afa1e7d5692821777099e539d194bd3a2}{deleteOperation\_ByJob}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobIdToDelete);}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remover\ as\ execuções\ de\ operações\ associadas\ a\ cada\ operação}}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_aa9b19f4ac19e88e3aa588ae21cc4c11f}{deleteExecutions\_ByOperation\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationDeletedID);}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (operationDeletedID\ !=\ -\/1);}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações\ associadas\ à\ tarefa\ removidas\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ Operações\ associadas\ à\ operação\ removidas\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 12:}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 12:\ inserir\ uma\ operação }}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 12.\ Inserir\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Máquinas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_aa54244730868e6e7083ed3035581e01a}{displayMachines}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}))}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ máquinas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Tarefas:\(\backslash\)n"{}});}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_a91295985e34799e3cea579e2fe66d0a8}{displayJobs}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}))}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ tarefas.\(\backslash\)n"{}});}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}))}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{executions_8c_abe6834a2be75b22fc1a593753608a024}{displayExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}))}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ execuções\ de\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ jobIdToInsertOperation;}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ tarefa\ à\ qual\ deseja\ adicionar\ a\ operação:\ "{}});}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&jobIdToInsertOperation);}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ positionToInsertOperation;}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ a\ ordem\ de\ execução\ da\ operação\ dentro\ da\ tarefa:\ "{}});}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&positionToInsertOperation);}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ newOperationName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ novo\ nome\ da\ operação:\ "{}});}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(newOperationName,\ \textcolor{keyword}{sizeof}(newOperationName),\ stdin);}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(newOperationName);}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ machineIdToInsertOperation;}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ máquina\ onde\ a\ operação\ será\ realizada:\ "{}});}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&machineIdToInsertOperation);}
+\DoxyCodeLine{00474\ }
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ runtimeToInsertExecution;}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ tempo\ de\ execução\ associada\ à\ execução\ da\ operação:\ "{}});}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&runtimeToInsertExecution);}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ jobIdToInsertOperation)\ ||\ !\mbox{\hyperlink{lists_8h_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machineIdToInsertOperation)}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ||\ positionToInsertOperation\ <\ 1\ ||\ runtimeToInsertExecution\ <\ 1)}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ operação.\ A\ tarefa\ e\ a\ máquina\ têm\ de\ existir,\ e\ a\ ordem\ e\ o\ tempo\ têm\ de\ ser\ maiores\ que\ 0.\(\backslash\)n"{}});}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ operation\ =\ \mbox{\hyperlink{lists_8h_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobIdToInsertOperation,\ positionToInsertOperation,\ newOperationName);}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (operation\ ==\ NULL)}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ inserir\ nova\ operação}}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{lists_8h_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operação\ adicionada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(operation-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ machineIdToInsertOperation,\ runtimeToInsertExecution);}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (execution\ ==\ NULL)}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ execução\ de\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ inserir\ nova\ execução\ de\ uma\ operação}}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ execution)\ ==\ NULL)}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ free(execution);}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ adicionar\ a\ execução\ de\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execução\ de\ operação\ adicionada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 13:}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 13:\ atualizar\ nome\ de\ uma\ operação }}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 13.\ Atualizar\ nome\ de\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}))}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operationIdToUpdate;}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ operação\ a\ ser\ atualizada:\ "{}});}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&operationIdToUpdate);}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ updatedOperationName[\mbox{\hyperlink{data-types_8h_a834e9a379307f869a10f4da078be5786}{NAME\_SIZE}}];}
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ novo\ nome\ da\ operação:\ "{}});}
+\DoxyCodeLine{00533\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fgets(updatedOperationName,\ \textcolor{keyword}{sizeof}(updatedOperationName),\ stdin);}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{removeNewLine}}(updatedOperationName);}
+\DoxyCodeLine{00536\ }
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_ae5d6c97f8c604d3f7ff66a51b0864cc2}{updateOperation\_Name}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operationIdToUpdate,\ updatedOperationName))}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ atualizar\ a\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operação\ atualizada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 14:}
+\DoxyCodeLine{00548\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 14:\ atualizar\ tempo\ de\ uma\ execução\ de\ operação }}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 14.\ Atualizar\ tempo\ de\ uma\ execução\ de\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{executions_8c_abe6834a2be75b22fc1a593753608a024}{displayExecutions\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}}))}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ execuções\ de\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operationIdToUpdateRuntime;}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ operação:\ "{}});}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&operationIdToUpdateRuntime);}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ machineIdToUpdateRuntime;}
+\DoxyCodeLine{00562\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ máquina:\ "{}});}
+\DoxyCodeLine{00563\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&machineIdToUpdateRuntime);}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ runtimeToUpdateRuntime;}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ novo\ tempo\ de\ execução:\ "{}});}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&runtimeToUpdateRuntime);}
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{executions_8c_a81a3464a32ce6443cd325ec8b2c866d4}{updateRuntime\_ByOperation\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationIdToUpdateRuntime,\ machineIdToUpdateRuntime,\ runtimeToUpdateRuntime))}
+\DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ atualizar\ a\ execução\ de\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00572\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execução\ de\ operação\ atualizada\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00576\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00578\ }
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 15:}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 15:\ trocar\ ordem\ de\ 2\ operações }}
+\DoxyCodeLine{00581\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 15.\ Trocar\ ordem\ de\ 2\ operações\(\backslash\)n"{}});}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}))}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ jobIdToUpdatePositions;}
+\DoxyCodeLine{00591\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ tarefa\ que\ as\ posições\ fazem\ parte:\ "{}});}
+\DoxyCodeLine{00592\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&jobIdToUpdatePositions);}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operation1IdToUpdate;}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ 1º\ operação\ para\ trocar:\ "{}});}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&operation1IdToUpdate);}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operation2IdToUpdate;}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ 2º\ operação\ para\ trocar:\ "{}});}
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&operation2IdToUpdate);}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a029efd25cbcbc8e69b4ba040a9d25556}{updateOperation\_Position}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobIdToUpdatePositions,\ operation1IdToUpdate,\ operation2IdToUpdate))}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ trocar\ a\ ordem\ das\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Ordem\ das\ operações\ trocadas\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00609\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 16:}
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 16:\ remover\ uma\ operação }}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 16.\ Remover\ uma\ operação\(\backslash\)n"{}});}
+\DoxyCodeLine{00615\ }
+\DoxyCodeLine{00616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operações:\(\backslash\)n"{}});}
+\DoxyCodeLine{00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a1cac0b2d491be7953af600a2b434cc56}{displayOperations}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}))}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ existem\ operações.\(\backslash\)n"{}});}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00621\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00622\ }
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ operationIdToDelete;}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Introduza\ o\ ID\ da\ operação\ a\ ser\ removida:\ "{}});}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{readNumber}}(\&operationIdToDelete);}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remover\ operação}}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_a8ed3a9796e2dbcd41a50758c882ba170}{deleteOperation}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ operationIdToDelete))}
+\DoxyCodeLine{00629\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ remover\ a\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Operação\ removida\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00636\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remover\ execuções\ de\ operações\ associadas\ à\ operação}}
+\DoxyCodeLine{00637\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{executions_8c_aa9b19f4ac19e88e3aa588ae21cc4c11f}{deleteExecutions\_ByOperation\_AtTable}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationIdToDelete))}
+\DoxyCodeLine{00638\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Não\ foi\ possível\ remover\ as\ execuções\ de\ operações\ associadas\ à\ operação.\(\backslash\)n"{}});}
+\DoxyCodeLine{00640\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00642\ }
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Execuções\ de\ operações\ associadas\ à\ operação\ removidas\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00646\ }
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 17:}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 17:\ guardar\ dados }}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 17.\ Guardar\ dados\(\backslash\)n"{}});}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ guardar\ os\ dados\ em\ ficheiros\ .csv}}
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jobs_8c_a9bbb4457591ddd3db7c7c9a4b67524d0}{writeJobs\_Text}}(\mbox{\hyperlink{data-types_8h_a92d724b49f4c5f6f087396e833e95411}{JOBS\_FILENAME\_TEXT}},\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_a0f9341943cc7f6cf2c9b90aa5193d793}{writeMachines\_Text}}(\mbox{\hyperlink{data-types_8h_a0cee344c6f8f2c5f0f1c953ae30ad79c}{MACHINES\_FILENAME\_TEXT}},\ \mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00654\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_a2406c791c763134d5ffdb757554ecdf6}{writeOperations\_Text}}(\mbox{\hyperlink{data-types_8h_ae8a4c9c1d13c9e3db4d2238ef43be113}{OPERATIONS\_FILENAME\_TEXT}},\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_adfa6166b3bf299df4344e5efa2d08a36}{writeExecutions\_AtTable\_Text}}(\mbox{\hyperlink{data-types_8h_a0778c62b500b00edb448466ddcd06d13}{EXECUTIONS\_FILENAME\_TEXT}},\ \mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00656\ }
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ guardar\ os\ dados\ em\ ficheiros\ binários}}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//writeJobs\_Binary(JOBS\_FILENAME\_BINARY,\ jobs);}}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//writeMachines\_Binary(MACHINES\_FILENAME\_BINARY,\ machines);}}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//writeOperations\_Binary(OPERATIONS\_FILENAME\_BINARY,\ operations);}}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//writeExecutions\_AtTable\_Binary(EXECUTIONS\_FILENAME\_BINARY,\ executionsTable);}}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Dados\ guardados\ com\ sucesso!\(\backslash\)n"{}});}
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00665\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 18:}
+\DoxyCodeLine{00668\ \textcolor{preprocessor}{\#pragma\ region\ opção\ 18:\ sobre }}
+\DoxyCodeLine{00669\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}-\/>\ Opção\ 18.\ Sobre\(\backslash\)n"{}});}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Flexible\ Job\ Shop\ Problem\ -\/\ Solução\ de\ escalonamento\ para\ minimizar\ o\ tempo\ necessário\ na\ produção\ de\ um\ determinado\ produto\ numa\ fábrica,\ que\ envolve\ várias\ operações\ e\ a\ utilização\ de\ várias\ máquinas\ e\ seus\ colaboradores.\(\backslash\)n"{}});}
+\DoxyCodeLine{00672\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Neste\ contexto,\ uma\ tarefa\ (trabalho)\ refere-\/se\ à\ produção\ de\ um\ produto\ e\ uma\ operação\ a\ cada\ um\ dos\ passos\ dessa\ produção,\ feitos\ por\ ordem\ e\ cada\ um\ numa\ das\ máquinas\ capazes\ de\ o\ executar.\(\backslash\)n"{}});}
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Projeto\ desenvolvido\ na\ unidade\ curricular\ Estruturas\ de\ Dados\ Avançadas,\ no\ âmbito\ do\ curso\ Licenciatura\ em\ Engenharia\ em\ Desenvolvimento\ de\ Jogos\ Digitais.\ Realizado\ no\ Instituto\ Politécnico\ do\ Cávado\ e\ do\ Ave,\ a\ 14\ até\ 31\ de\ março\ de\ 2022,\ durante\ o\ 2º\ semestre\ do\ 1º\ ano\ de\ curso.\(\backslash\)n"{}});}
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#pragma\ endregion }}
+\DoxyCodeLine{00675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00677\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0:}
+\DoxyCodeLine{00678\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Até\ à\ próxima!\(\backslash\)n"{}});}
+\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Opção\ inválida.\ Tente\ novamente.\(\backslash\)n"{}});}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{00688\ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (menuOption\ !=\ 0\ \&\&\ !feof(stdin));}
+\DoxyCodeLine{00689\ }
+\DoxyCodeLine{00690\ \ \ \ \ \textcolor{comment}{//\ libertar\ memória\ das\ estruturas\ dinâmicas\ antes\ de\ fechar\ o\ programa}}
+\DoxyCodeLine{00691\ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00692\ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{data-types_8h_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00694\ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{data-types_8h_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00696\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00697\ \}}
 
 \end{DoxyCode}

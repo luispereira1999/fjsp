@@ -1,0 +1,136 @@
+\doxysection{Referência ao ficheiro fjsp/utils.c}
+\hypertarget{utils_8c}{}\label{utils_8c}\index{fjsp/utils.c@{fjsp/utils.c}}
+
+
+Ficheiro com todas as funções que podem ser reutilizadas em vários sítios do projeto.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{utils_8c_abc792263c95d9886c7479faeb632a3bd}{remove\+New\+Line}} (char \texorpdfstring{$\ast$}{*}text)
+\begin{DoxyCompactList}\small\item\em Remover a nova linha do final de uma string, se existir. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}{read\+Number}} (int \texorpdfstring{$\ast$}{*}number)
+\begin{DoxyCompactList}\small\item\em Ler um número inteiro da consola e limpar o resto da linha. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{utils_8c_a2456f7be31c21da5174d603e092787ff}{get\+Random\+Number}} (unsigned int \texorpdfstring{$\ast$}{*}seed, int limit)
+\begin{DoxyCompactList}\small\item\em Obter o próximo número de uma sequência que parece aleatória, mas é sempre igual para a mesma semente. Não usa o rand(), porque dava planos diferentes na consola e na interface web. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+Ficheiro com todas as funções que podem ser reutilizadas em vários sítios do projeto. 
+
+\begin{DoxyAuthor}{Autor}
+Luís Pereira 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Data}
+15/08/2024 
+\end{DoxyDate}
+
+
+\doxysubsection{Documentação das funções}
+\Hypertarget{utils_8c_a2456f7be31c21da5174d603e092787ff}\label{utils_8c_a2456f7be31c21da5174d603e092787ff} 
+\index{utils.c@{utils.c}!getRandomNumber@{getRandomNumber}}
+\index{getRandomNumber@{getRandomNumber}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{getRandomNumber()}{getRandomNumber()}}
+{\footnotesize\ttfamily int get\+Random\+Number (\begin{DoxyParamCaption}\item[{unsigned int \texorpdfstring{$\ast$}{*}}]{seed,  }\item[{int}]{limit }\end{DoxyParamCaption})}
+
+
+
+Obter o próximo número de uma sequência que parece aleatória, mas é sempre igual para a mesma semente. Não usa o rand(), porque dava planos diferentes na consola e na interface web. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em seed} & Apontador para a semente, que muda em cada chamada \\
+\hline
+{\em limit} & Limite do número (que nunca é atingido) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Número entre 0 e limit -\/ 1 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00067\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ *seed\ =\ (*seed\ *\ 1103515245u\ +\ 12345u)\ \&\ 0x7fffffff;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{int})((*seed\ >>\ 16)\ \%\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})limit);}
+\DoxyCodeLine{00071\ \}}
+
+\end{DoxyCode}
+\Hypertarget{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa}\label{utils_8c_aa333fa348cbaeba53dd4ae139cb4c7fa} 
+\index{utils.c@{utils.c}!readNumber@{readNumber}}
+\index{readNumber@{readNumber}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{readNumber()}{readNumber()}}
+{\footnotesize\ttfamily bool read\+Number (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{number }\end{DoxyParamCaption})}
+
+
+
+Ler um número inteiro da consola e limpar o resto da linha. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em number} & Apontador para guardar o número lido (fica a -\/1 se não for introduzido um número) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00041\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ isNumber\ =\ scanf(\textcolor{stringliteral}{"{}\%d"{}},\ number)\ ==\ 1;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (!isNumber)}
+\DoxyCodeLine{00045\ \ \ \ \ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ *number\ =\ -\/1;}
+\DoxyCodeLine{00047\ \ \ \ \ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{int}\ character\ =\ getchar();}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{while}\ (character\ !=\ \textcolor{charliteral}{'\(\backslash\)n'}\ \&\&\ character\ !=\ EOF)}
+\DoxyCodeLine{00051\ \ \ \ \ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ character\ =\ getchar();}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{return}\ isNumber;}
+\DoxyCodeLine{00056\ \}}
+
+\end{DoxyCode}
+\Hypertarget{utils_8c_abc792263c95d9886c7479faeb632a3bd}\label{utils_8c_abc792263c95d9886c7479faeb632a3bd} 
+\index{utils.c@{utils.c}!removeNewLine@{removeNewLine}}
+\index{removeNewLine@{removeNewLine}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{removeNewLine()}{removeNewLine()}}
+{\footnotesize\ttfamily bool remove\+New\+Line (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{text }\end{DoxyParamCaption})}
+
+
+
+Remover a nova linha do final de uma string, se existir. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em text} & Texto \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Texto com nova linha removida 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ removed\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ len\ =\ strlen(text);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (len\ >\ 0\ \&\&\ text[len\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ text[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ removed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordflow}{return}\ removed;}
+\DoxyCodeLine{00032\ \}}
+
+\end{DoxyCode}

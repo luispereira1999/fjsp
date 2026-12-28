@@ -1,50 +1,143 @@
-\hypertarget{work-plans_8c}{}\doxysection{Referência ao ficheiro C\+:/\+LUIS-\/\+PEREIRA/\+Repositorios/fjssp/fjssp/work-\/plans.c}
-\label{work-plans_8c}\index{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/work-\/plans.c@{C:/LUIS-\/PEREIRA/Repositorios/fjssp/fjssp/work-\/plans.c}}
+\doxysection{Referência ao ficheiro fjsp/work-\/plans.c}
+\hypertarget{work-plans_8c}{}\label{work-plans_8c}\index{fjsp/work-\/plans.c@{fjsp/work-\/plans.c}}
 
 
-Ficheiro com todas as fun��es relativas aos trabalhos para produ��o.  
+Ficheiro com todas as funções relativas aos trabalhos para produção.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-{\ttfamily \#include \char`\"{}data-\/types.\+h\char`\"{}}\newline
-{\ttfamily \#include \char`\"{}lists.\+h\char`\"{}}\newline
-\doxysubsection*{Funções}
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+\doxysubsubsection*{Funções}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{work-plans_8c_a9d91c27cd0a905114a14ab0f12d22c5a}{new\+Work\+Plan}} (int job\+ID, int operation\+ID, int machine\+ID, int runtime, int position)
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_a10ac3e2986068416bb9ea198477e5e62}{new\+Work\+Plan}} (int job\+ID, int operation\+ID, int machine\+ID, int runtime, int remaining\+Time, int position)
 \begin{DoxyCompactList}\small\item\em Criar novo plano de trabalho. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{work-plans_8c_a41ca9cc709483758909c825ec05be48a}{insert\+Work\+Plan\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$head, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir no plano de trabalho no in�cio da lista de opera��es. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{work-plans_8c_adbe79b8a4b64aa05edb2545c1ba33674}{insert\+Work\+Plan\+\_\+\+By\+Job\+\_\+\+At\+List}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$head, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$new)
-\begin{DoxyCompactList}\small\item\em Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista de planos de trabalhos. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} \mbox{\hyperlink{work-plans_8c_a05442746cf729c59ad9396084b796594}{display\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$head)
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_a41ca9cc709483758909c825ec05be48a}{insert\+Work\+Plan\+\_\+\+At\+Start}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}new)
+\begin{DoxyCompactList}\small\item\em Inserir no plano de trabalho no início da lista de operações. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{work-plans_8c_ad50a6eda8aef0b0bfd6f47aa08512ce2}{is\+Work\+Plan\+\_\+\+Before}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}x, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}y, int proposal)
+\begin{DoxyCompactList}\small\item\em Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamento. Em todas as propostas, as operações do mesmo trabalho mantêm a ordem. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_abeb88fb70b3de4892d286a57bd401073}{insert\+Work\+Plan\+\_\+\+By\+Proposal\+\_\+\+At\+List}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}new, int proposal)
+\begin{DoxyCompactList}\small\item\em Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{work-plans_8c_a05442746cf729c59ad9396084b796594}{display\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head)
 \begin{DoxyCompactList}\small\item\em Mostrar a lista de planos de trabalhos na consola. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{work-plans_8c_ac04ab13b740af9d6610c37e07a62a4a2}{sort\+Work\+Plans\+\_\+\+By\+Job}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Ordenar planos de trabalhos por ordem crescente da posi��o das opera��es num job. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ \mbox{\hyperlink{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb}{get\+All\+Work\+Plans}} (\mbox{\hyperlink{struct_job}{Job}} $\ast$\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, \mbox{\hyperlink{struct_operation}{Operation}} $\ast$\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} $\ast$\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}})
-\begin{DoxyCompactList}\small\item\em Obter todos os planos de trabalhos para um realizar um plano de produ��o. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{work-plans_8c_a825edfecbd8e0d59e20057411e24b1ae}{get\+Full\+Time\+Of\+Plan}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$head)
-\begin{DoxyCompactList}\small\item\em Obter o tempo total do plano. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_a7920e4ca1cabe9f015968799ba549fe7}{sort\+Work\+Plans\+\_\+\+By\+Proposal}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, int proposal)
+\begin{DoxyCompactList}\small\item\em Ordenar planos de trabalhos, pela ordem de uma proposta de escalonamento. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb}{get\+All\+Work\+Plans}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}})
+\begin{DoxyCompactList}\small\item\em Obter todos os planos de trabalhos para realizar um plano de produção. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{work-plans_8c_a00dbca13f168a29deb10d5f95e3a5ab1}{update\+Job\+Positions\+\_\+\+At\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, const int jobs\+Order\mbox{[}$\,$\mbox{]}, int number\+Of\+Jobs)
+\begin{DoxyCompactList}\small\item\em Atualizar a posição dos trabalhos na PROPOSAL\+\_\+\+BY\+\_\+\+JOB, segundo uma ordem escolhida. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_aabfe78f23c11b042265d1d50fb0b74bd}{get\+Min\+Time\+\_\+\+To\+Complete\+All\+Jobs}} (\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}, \mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int number\+Of\+Machines)
+\begin{DoxyCompactList}\small\item\em Obter o mínimo teórico de tempo para completar todos os trabalhos. Nenhum plano consegue demorar menos do que o trabalho mais longo, nem menos do que todo o trabalho dividido igualmente pelas máquinas. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_a90f97d4ccddab753a481a8f7c58c7a6a}{count\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head)
+\begin{DoxyCompactList}\small\item\em Contar o número de planos de trabalhos existentes na lista. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{get\+Work\+Plan\+\_\+\+At\+Index}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, int index)
+\begin{DoxyCompactList}\small\item\em Obter um plano de trabalho pelo índice na lista. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{work-plans_8c_aabd52a48cf5e4f0969509cc9c5960292}{swap\+Work\+Plan\+\_\+\+With\+Next}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, int index)
+\begin{DoxyCompactList}\small\item\em Trocar um plano de trabalho com o que está a seguir na lista. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_a93a08e2f4e76f6c8fe6a5c231350054b}{move\+Work\+Plan}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, int from, int to)
+\begin{DoxyCompactList}\small\item\em Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo trabalho, porque a ordem das operações de um trabalho não pode mudar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_a3337a150031c121d8e6702eff77c64e6}{get\+Initial\+Time\+\_\+\+Of\+Work\+Plan}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}work\+Plan, int machine\+ID)
+\begin{DoxyCompactList}\small\item\em Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho. A máquina tem de estar livre e a operação anterior do mesmo trabalho tem de ter acabado. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6}{schedule\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, bool only\+Fastest)
+\begin{DoxyCompactList}\small\item\em Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{work-plans_8c_a9c0f839746dc8c21c3064419eafb3f99}{improve\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head, \mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, int attempts)
+\begin{DoxyCompactList}\small\item\em Melhorar a ordem dos planos de trabalhos. Muda uma operação de sítio de cada vez e só desfaz a mudança se o tempo total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{work-plans_8c_a9839d46610ae1e238889e44582d337a0}{clean\+Work\+Plans}} (\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}head\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Limpar a lista de planos de trabalhos da memória. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrição detalhada}
-Ficheiro com todas as fun��es relativas aos trabalhos para produ��o. 
+Ficheiro com todas as funções relativas aos trabalhos para produção. 
 
 \begin{DoxyAuthor}{Autor}
-Lu�s Pereira @email \href{mailto:a18446@alunos.ipca.pt}{\texttt{ a18446@alunos.\+ipca.\+pt}} 
+Luís Pereira 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Data}
-1/6/2022 
+15/08/2024 
 \end{DoxyDate}
 
 
 \doxysubsection{Documentação das funções}
-\mbox{\Hypertarget{work-plans_8c_a05442746cf729c59ad9396084b796594}\label{work-plans_8c_a05442746cf729c59ad9396084b796594}} 
+\Hypertarget{work-plans_8c_a9839d46610ae1e238889e44582d337a0}\label{work-plans_8c_a9839d46610ae1e238889e44582d337a0} 
+\index{work-\/plans.c@{work-\/plans.c}!cleanWorkPlans@{cleanWorkPlans}}
+\index{cleanWorkPlans@{cleanWorkPlans}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{cleanWorkPlans()}{cleanWorkPlans()}}
+{\footnotesize\ttfamily bool clean\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Limpar a lista de planos de trabalhos da memória. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Apontador para a lista de planos de trabalhos \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00532\ \{}
+\DoxyCodeLine{00533\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00534\ \ \ \ \ \{}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00536\ \ \ \ \ \}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ current;}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \ \ \ \ \textcolor{keywordflow}{while}\ (*head\ !=\ NULL)}
+\DoxyCodeLine{00541\ \ \ \ \ \{}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ current\ =\ *head;}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ *head\ =\ (*head)-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ free(current);}
+\DoxyCodeLine{00545\ \ \ \ \ \}}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00548\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a90f97d4ccddab753a481a8f7c58c7a6a}\label{work-plans_8c_a90f97d4ccddab753a481a8f7c58c7a6a} 
+\index{work-\/plans.c@{work-\/plans.c}!countWorkPlans@{countWorkPlans}}
+\index{countWorkPlans@{countWorkPlans}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{countWorkPlans()}{countWorkPlans()}}
+{\footnotesize\ttfamily int count\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+
+
+Contar o número de planos de trabalhos existentes na lista. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Quantidade de planos de trabalhos 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00306\ \{}
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keywordtype}{int}\ counter\ =\ 0;}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{keywordflow}{while}\ (head\ !=\ NULL)}
+\DoxyCodeLine{00310\ \ \ \ \ \{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ counter++;}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ head\ =\ head-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00313\ \ \ \ \ \}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \ \ \textcolor{keywordflow}{return}\ counter;}
+\DoxyCodeLine{00316\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a05442746cf729c59ad9396084b796594}\label{work-plans_8c_a05442746cf729c59ad9396084b796594} 
 \index{work-\/plans.c@{work-\/plans.c}!displayWorkPlans@{displayWorkPlans}}
 \index{displayWorkPlans@{displayWorkPlans}!work-\/plans.c@{work-\/plans.c}}
 \doxysubsubsection{\texorpdfstring{displayWorkPlans()}{displayWorkPlans()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{data-types_8h_af6a258d8f3ee5206d682d799316314b1}{bool}} display\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{head }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily bool display\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
 
 
 
@@ -56,124 +149,286 @@ Mostrar a lista de planos de trabalhos na consola.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Booleano para o resultado da função (se funcionou ou não) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{112 \{}
-\DoxyCodeLine{113     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{114     \{}
-\DoxyCodeLine{115         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
-\DoxyCodeLine{116     \}}
-\DoxyCodeLine{117 }
-\DoxyCodeLine{118     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* current = head;}
-\DoxyCodeLine{119 }
-\DoxyCodeLine{120     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{121     \{}
-\DoxyCodeLine{122         printf(\textcolor{stringliteral}{"{}ID Trabalho: \%d, ID Opera��o: \%d, ID M�quina: \%d, Tempo de Execu��o: \%d, Posi��o: \%d;\(\backslash\)n"{}}, current-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}, current-\/>\mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, current-\/>\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, current-\/>\mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}}, current-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}});}
-\DoxyCodeLine{123         current = current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
-\DoxyCodeLine{124     \}}
-\DoxyCodeLine{125 }
-\DoxyCodeLine{126     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
-\DoxyCodeLine{127 \}}
+\DoxyCodeLine{00143\ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00145\ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00147\ \ \ \ \ \}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ current\ =\ head;}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00152\ \ \ \ \ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}ID\ da\ Tarefa:\ \%d,\ ID\ da\ Operação:\ \%d,\ ID\ da\ Máquina:\ \%d,\ Tempo\ de\ Execução:\ \%d,\ Tempo\ em\ Falta\ no\ Trabalho:\ \%d;\(\backslash\)n"{}},\ current-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}},\ current-\/>\mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}},\ current-\/>\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}},\ current-\/>\mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}},\ current-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}});}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00155\ \ \ \ \ \}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00158\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb}\label{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb}} 
+\Hypertarget{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb}\label{work-plans_8c_a2e6befb227913b848f0109b2ed92f4eb} 
 \index{work-\/plans.c@{work-\/plans.c}!getAllWorkPlans@{getAllWorkPlans}}
 \index{getAllWorkPlans@{getAllWorkPlans}!work-\/plans.c@{work-\/plans.c}}
 \doxysubsubsection{\texorpdfstring{getAllWorkPlans()}{getAllWorkPlans()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ get\+All\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} $\ast$}]{jobs,  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} $\ast$}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} $\ast$}]{executions }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} get\+All\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{jobs,  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions }\end{DoxyParamCaption})}
 
 
 
-Obter todos os planos de trabalhos para um realizar um plano de produ��o. 
+Obter todos os planos de trabalhos para realizar um plano de produção. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em jobs} & Lista de trabalhos \\
+\hline
+{\em operations} & Lista de operações \\
+\hline
+{\em executions} & Lista de execuções de operações \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A lista de planos de trabalhos (sem as operações que nenhuma máquina consegue executar) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00192\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ workPlans\ =\ NULL;}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}})}
+\DoxyCodeLine{00196\ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ obter\ o\ tempo\ mínimo\ para\ completar\ um\ job\ e\ as\ respetivas\ operações}}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ minExecutions\ =\ NULL;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lists_8h_ae41e1ffc9f3b9524442901a6a6598615}{getMinTime\_ToCompleteJob}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ \&minExecutions);}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ minExecutions;\ current\ !=\ NULL;\ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}})}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ position\ =\ \mbox{\hyperlink{lists_8h_a596f42bf953668c72e2b852a4a5a40a4}{getOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ current-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ remainingTime\ =\ 0;}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ somar\ o\ tempo\ desta\ operação\ e\ das\ que\ vêm\ a\ seguir\ no\ mesmo\ trabalho}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{struct_execution}{Execution}}*\ other\ =\ minExecutions;\ other\ !=\ NULL;\ other\ =\ other-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}})}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ otherPosition\ =\ \mbox{\hyperlink{lists_8h_a596f42bf953668c72e2b852a4a5a40a4}{getOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ other-\/>\mbox{\hyperlink{struct_operation_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}})-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (otherPosition\ >\ position\ ||\ (otherPosition\ ==\ position\ \&\&\ other-\/>operationID\ >=\ current-\/>operationID))}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ remainingTime\ +=\ other-\/>runtime;}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ workPlan\ =\ \mbox{\hyperlink{work-plans_8c_a10ac3e2986068416bb9ea198477e5e62}{newWorkPlan}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ current-\/>operationID,\ current-\/>machineID,\ current-\/>runtime,\ remainingTime,\ position);}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ workPlans\ =\ \mbox{\hyperlink{work-plans_8c_a41ca9cc709483758909c825ec05be48a}{insertWorkPlan\_AtStart}}(workPlans,\ workPlan);}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&minExecutions);}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00223\ \ \ \ \ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordflow}{return}\ workPlans;}
+\DoxyCodeLine{00226\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a3337a150031c121d8e6702eff77c64e6}\label{work-plans_8c_a3337a150031c121d8e6702eff77c64e6} 
+\index{work-\/plans.c@{work-\/plans.c}!getInitialTime\_OfWorkPlan@{getInitialTime\_OfWorkPlan}}
+\index{getInitialTime\_OfWorkPlan@{getInitialTime\_OfWorkPlan}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{getInitialTime\_OfWorkPlan()}{getInitialTime\_OfWorkPlan()}}
+{\footnotesize\ttfamily int get\+Initial\+Time\+\_\+\+Of\+Work\+Plan (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{work\+Plan,  }\item[{int}]{machine\+ID }\end{DoxyParamCaption})}
+
+
+
+Obter o tempo mais cedo em que uma máquina pode começar a operação de um plano de trabalho. A máquina tem de estar livre e a operação anterior do mesmo trabalho tem de ter acabado. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em head} & Lista de planos de trabalhos \\
 \hline
+{\em work\+Plan} & Plano de trabalho que está na lista (só contam os que estão antes dele) \\
+\hline
+{\em machine\+ID} & Identificador da máquina \\
+\hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Tempo inicial 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{163 \{}
-\DoxyCodeLine{164     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* workPlans = NULL, * workPlan = NULL;}
-\DoxyCodeLine{165     \mbox{\hyperlink{struct_execution}{Execution}}* minExecutions = NULL;}
-\DoxyCodeLine{166     \textcolor{keywordtype}{int} minTime = 0;}
-\DoxyCodeLine{167 }
-\DoxyCodeLine{168     \textcolor{keywordflow}{while} (\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}})}
-\DoxyCodeLine{169     \{}
-\DoxyCodeLine{170         \textcolor{comment}{// obter o tempo m�nimo para completar um job e as respetivas opera��es}}
-\DoxyCodeLine{171         minTime = \mbox{\hyperlink{lists_8h_ae41e1ffc9f3b9524442901a6a6598615}{getMinTime\_ToCompleteJob}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}, \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}, \&minExecutions);}
-\DoxyCodeLine{172 }
-\DoxyCodeLine{173         \textcolor{keywordflow}{while} (minExecutions)}
-\DoxyCodeLine{174         \{}
-\DoxyCodeLine{175             \mbox{\hyperlink{struct_operation}{Operation}}* currOper = \mbox{\hyperlink{lists_8h_a824f152dae067c44c4a2c3ce6676cfa0}{getOperation}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}, minExecutions-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}});}
-\DoxyCodeLine{176 }
-\DoxyCodeLine{177             workPlan = \mbox{\hyperlink{work-plans_8c_a9d91c27cd0a905114a14ab0f12d22c5a}{newWorkPlan}}(\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}}, minExecutions-\/>\mbox{\hyperlink{struct_execution_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, minExecutions-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, minExecutions-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}, currOper-\/>\mbox{\hyperlink{struct_operation_a401e942526aac47cef94f478182486e7}{position}}, \textcolor{keyword}{false});}
-\DoxyCodeLine{178             workPlans = \mbox{\hyperlink{work-plans_8c_a41ca9cc709483758909c825ec05be48a}{insertWorkPlan\_AtStart}}(workPlans, workPlan);}
-\DoxyCodeLine{179 }
-\DoxyCodeLine{180             minExecutions = minExecutions-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}};}
-\DoxyCodeLine{181         \}}
-\DoxyCodeLine{182 }
-\DoxyCodeLine{183         \mbox{\hyperlink{executions_8c_afaa5a8328ff70ca63ea1a3bd5a8a3f59}{freeExecutions\_List}}(\&minExecutions);}
-\DoxyCodeLine{184         \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
-\DoxyCodeLine{185     \}}
-\DoxyCodeLine{186 }
-\DoxyCodeLine{187     \textcolor{keywordflow}{return} workPlans;}
-\DoxyCodeLine{188 \}}
+\DoxyCodeLine{00401\ \{}
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordtype}{int}\ initialTime\ =\ 0;}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00404\ \ \ \ \ \textcolor{keywordflow}{while}\ (head\ !=\ NULL\ \&\&\ head\ !=\ workPlan)}
+\DoxyCodeLine{00405\ \ \ \ \ \{}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((head-\/>\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}\ ==\ machineID\ ||\ head-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ ==\ workPlan-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}})\ \&\&\ head-\/>\mbox{\hyperlink{struct_work_plan_adefa6058e65d910b89b24511022d93d6}{finalTime}}\ >\ initialTime)}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ initialTime\ =\ head-\/>\mbox{\hyperlink{struct_work_plan_adefa6058e65d910b89b24511022d93d6}{finalTime}};}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ head\ =\ head-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00412\ \ \ \ \ \}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{keywordflow}{return}\ initialTime;}
+\DoxyCodeLine{00415\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_a825edfecbd8e0d59e20057411e24b1ae}\label{work-plans_8c_a825edfecbd8e0d59e20057411e24b1ae}} 
-\index{work-\/plans.c@{work-\/plans.c}!getFullTimeOfPlan@{getFullTimeOfPlan}}
-\index{getFullTimeOfPlan@{getFullTimeOfPlan}!work-\/plans.c@{work-\/plans.c}}
-\doxysubsubsection{\texorpdfstring{getFullTimeOfPlan()}{getFullTimeOfPlan()}}
-{\footnotesize\ttfamily int get\+Full\+Time\+Of\+Plan (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{head }\end{DoxyParamCaption})}
+\Hypertarget{work-plans_8c_aabfe78f23c11b042265d1d50fb0b74bd}\label{work-plans_8c_aabfe78f23c11b042265d1d50fb0b74bd} 
+\index{work-\/plans.c@{work-\/plans.c}!getMinTime\_ToCompleteAllJobs@{getMinTime\_ToCompleteAllJobs}}
+\index{getMinTime\_ToCompleteAllJobs@{getMinTime\_ToCompleteAllJobs}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{getMinTime\_ToCompleteAllJobs()}{getMinTime\_ToCompleteAllJobs()}}
+{\footnotesize\ttfamily int get\+Min\+Time\+\_\+\+To\+Complete\+All\+Jobs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*}}]{jobs,  }\item[{\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*}}]{operations,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions,  }\item[{int}]{number\+Of\+Machines }\end{DoxyParamCaption})}
 
 
 
-Obter o tempo total do plano. 
+Obter o mínimo teórico de tempo para completar todos os trabalhos. Nenhum plano consegue demorar menos do que o trabalho mais longo, nem menos do que todo o trabalho dividido igualmente pelas máquinas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em jobs} & Lista de trabalhos \\
+\hline
+{\em operations} & Lista de operações \\
+\hline
+{\em executions} & Lista de execuções de operações \\
+\hline
+{\em number\+Of\+Machines} & Quantidade de máquinas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Quantidade de tempo 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00270\ \{}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ ==\ NULL\ ||\ \mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}}\ ==\ NULL\ ||\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ ==\ NULL\ ||\ numberOfMachines\ <\ 1)}
+\DoxyCodeLine{00272\ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00274\ \ \ \ \ \}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordtype}{int}\ longestJob\ =\ 0;}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{int}\ sum\ =\ 0;}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}})}
+\DoxyCodeLine{00280\ \ \ \ \ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ minExecutions\ =\ NULL;}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ \mbox{\hyperlink{lists_8h_ae41e1ffc9f3b9524442901a6a6598615}{getMinTime\_ToCompleteJob}}(\mbox{\hyperlink{data-types_8h_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a7441ef0865bcb3db9b8064dd7375c1ea}{id}},\ \&minExecutions);}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&minExecutions);}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (time\ >\ longestJob)}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ longestJob\ =\ time;}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ sum\ +=\ time;}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{data-types_8h_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}-\/>\mbox{\hyperlink{struct_job_a23043319aa98624f196cafc0ba57a0b1}{next}};}
+\DoxyCodeLine{00292\ \ \ \ \ \}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keywordtype}{int}\ sharedTime\ =\ (sum\ +\ numberOfMachines\ -\/\ 1)\ /\ numberOfMachines;\ \textcolor{comment}{//\ divisão\ arredondada\ para\ cima}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keywordflow}{return}\ longestJob\ >\ sharedTime\ ?\ longestJob\ :\ sharedTime;}
+\DoxyCodeLine{00297\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}\label{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6} 
+\index{work-\/plans.c@{work-\/plans.c}!getWorkPlan\_AtIndex@{getWorkPlan\_AtIndex}}
+\index{getWorkPlan\_AtIndex@{getWorkPlan\_AtIndex}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{getWorkPlan\_AtIndex()}{getWorkPlan\_AtIndex()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} get\+Work\+Plan\+\_\+\+At\+Index (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{index }\end{DoxyParamCaption})}
+
+
+
+Obter um plano de trabalho pelo índice na lista. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em head} & Lista de planos de trabalhos \\
 \hline
+{\em index} & Índice na lista (a começar em 0) \\
+\hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Plano de trabalho encontrado (ou NULL se não encontrou) 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{197 \{}
-\DoxyCodeLine{198     \textcolor{keywordflow}{if} (head == NULL)}
-\DoxyCodeLine{199     \{}
-\DoxyCodeLine{200         \textcolor{keywordflow}{return} -\/1;}
-\DoxyCodeLine{201     \}}
-\DoxyCodeLine{202 }
-\DoxyCodeLine{203     \textcolor{keywordtype}{int} fullTime = 0;}
-\DoxyCodeLine{204     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* current = head;}
-\DoxyCodeLine{205 }
-\DoxyCodeLine{206     \textcolor{keywordflow}{while} (current)}
-\DoxyCodeLine{207     \{}
-\DoxyCodeLine{208         fullTime += current-\/>\mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
-\DoxyCodeLine{209         current = current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
-\DoxyCodeLine{210     \}}
-\DoxyCodeLine{211 }
-\DoxyCodeLine{212     \textcolor{keywordflow}{return} fullTime;}
-\DoxyCodeLine{213 \}}
+\DoxyCodeLine{00326\ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{keywordflow}{while}\ (head\ !=\ NULL\ \&\&\ index\ >\ 0)}
+\DoxyCodeLine{00328\ \ \ \ \ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ head\ =\ head-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ index-\/-\/;}
+\DoxyCodeLine{00331\ \ \ \ \ \}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00334\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_a41ca9cc709483758909c825ec05be48a}\label{work-plans_8c_a41ca9cc709483758909c825ec05be48a}} 
+\Hypertarget{work-plans_8c_a9c0f839746dc8c21c3064419eafb3f99}\label{work-plans_8c_a9c0f839746dc8c21c3064419eafb3f99} 
+\index{work-\/plans.c@{work-\/plans.c}!improveWorkPlans@{improveWorkPlans}}
+\index{improveWorkPlans@{improveWorkPlans}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{improveWorkPlans()}{improveWorkPlans()}}
+{\footnotesize\ttfamily int improve\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions,  }\item[{int}]{attempts }\end{DoxyParamCaption})}
+
+
+
+Melhorar a ordem dos planos de trabalhos. Muda uma operação de sítio de cada vez e só desfaz a mudança se o tempo total aumentar. As mudanças que não alteram o tempo também ficam, porque abrem caminho a outras melhores. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos, ordenada pelo tempo que falta \\
+\hline
+{\em executions} & Lista de execuções de operações \\
+\hline
+{\em attempts} & Quantidade máxima de tentativas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Tempo total 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00492\ \{}
+\DoxyCodeLine{00493\ \ \ \ \ \textcolor{keywordtype}{int}\ bestTime\ =\ \mbox{\hyperlink{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6}{scheduleWorkPlans}}(head,\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{keywordtype}{int}\ numberOfWorkPlans\ =\ \mbox{\hyperlink{work-plans_8c_a90f97d4ccddab753a481a8f7c58c7a6a}{countWorkPlans}}(head);}
+\DoxyCodeLine{00495\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed\ =\ 1;}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{comment}{//\ nenhum\ plano\ demora\ menos\ do\ que\ o\ trabalho\ mais\ longo,\ que\ é\ o\ primeiro\ da\ lista}}
+\DoxyCodeLine{00498\ \ \ \ \ \textcolor{keywordtype}{int}\ longestJob\ =\ head\ ==\ NULL\ ?\ 0\ :\ head-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}};}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ attempts\ \&\&\ bestTime\ >\ longestJob;\ i++)}
+\DoxyCodeLine{00501\ \ \ \ \ \{}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ from\ =\ \mbox{\hyperlink{utils_8c_a2456f7be31c21da5174d603e092787ff}{getRandomNumber}}(\&seed,\ numberOfWorkPlans);}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ to\ =\ \mbox{\hyperlink{work-plans_8c_a93a08e2f4e76f6c8fe6a5c231350054b}{moveWorkPlan}}(head,\ from,\ \mbox{\hyperlink{utils_8c_a2456f7be31c21da5174d603e092787ff}{getRandomNumber}}(\&seed,\ numberOfWorkPlans));}
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (to\ ==\ from)}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ \mbox{\hyperlink{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6}{scheduleWorkPlans}}(head,\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (time\ <=\ bestTime)}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ bestTime\ =\ time;}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{work-plans_8c_a93a08e2f4e76f6c8fe6a5c231350054b}{moveWorkPlan}}(head,\ to,\ from);\ \textcolor{comment}{//\ volta\ a\ pôr\ a\ operação\ onde\ estava}}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00520\ \ \ \ \ \}}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00522\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6}{scheduleWorkPlans}}(head,\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00523\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a41ca9cc709483758909c825ec05be48a}\label{work-plans_8c_a41ca9cc709483758909c825ec05be48a} 
 \index{work-\/plans.c@{work-\/plans.c}!insertWorkPlan\_AtStart@{insertWorkPlan\_AtStart}}
 \index{insertWorkPlan\_AtStart@{insertWorkPlan\_AtStart}!work-\/plans.c@{work-\/plans.c}}
 \doxysubsubsection{\texorpdfstring{insertWorkPlan\_AtStart()}{insertWorkPlan\_AtStart()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ insert\+Work\+Plan\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{head,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{new }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} insert\+Work\+Plan\+\_\+\+At\+Start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{new }\end{DoxyParamCaption})}
 
 
 
-Inserir no plano de trabalho no in�cio da lista de opera��es. 
+Inserir no plano de trabalho no início da lista de operações. 
 
 
 \begin{DoxyParams}{Parâmetros}
@@ -183,34 +438,34 @@ Inserir no plano de trabalho no in�cio da lista de opera��es.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de planos de trabalhos 
+A lista de planos de trabalhos 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{50 \{}
-\DoxyCodeLine{51     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{52     \{}
-\DoxyCodeLine{53         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{54     \}}
-\DoxyCodeLine{55     \textcolor{keywordflow}{else} \textcolor{comment}{// se existir algum elemento na lista}}
-\DoxyCodeLine{56     \{}
-\DoxyCodeLine{57         \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}} = head;}
-\DoxyCodeLine{58         head = \textcolor{keyword}{new};}
-\DoxyCodeLine{59     \}}
-\DoxyCodeLine{60 }
-\DoxyCodeLine{61     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{62 \}}
+\DoxyCodeLine{00055\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL)}
+\DoxyCodeLine{00057\ \ \ \ \ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//\ se\ existir\ algum\ elemento\ na\ lista}}
+\DoxyCodeLine{00061\ \ \ \ \ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ =\ head;}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ head\ =\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00064\ \ \ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00067\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_adbe79b8a4b64aa05edb2545c1ba33674}\label{work-plans_8c_adbe79b8a4b64aa05edb2545c1ba33674}} 
-\index{work-\/plans.c@{work-\/plans.c}!insertWorkPlan\_ByJob\_AtList@{insertWorkPlan\_ByJob\_AtList}}
-\index{insertWorkPlan\_ByJob\_AtList@{insertWorkPlan\_ByJob\_AtList}!work-\/plans.c@{work-\/plans.c}}
-\doxysubsubsection{\texorpdfstring{insertWorkPlan\_ByJob\_AtList()}{insertWorkPlan\_ByJob\_AtList()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ insert\+Work\+Plan\+\_\+\+By\+Job\+\_\+\+At\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{head,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{new }\end{DoxyParamCaption})}
+\Hypertarget{work-plans_8c_abeb88fb70b3de4892d286a57bd401073}\label{work-plans_8c_abeb88fb70b3de4892d286a57bd401073} 
+\index{work-\/plans.c@{work-\/plans.c}!insertWorkPlan\_ByProposal\_AtList@{insertWorkPlan\_ByProposal\_AtList}}
+\index{insertWorkPlan\_ByProposal\_AtList@{insertWorkPlan\_ByProposal\_AtList}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{insertWorkPlan\_ByProposal\_AtList()}{insertWorkPlan\_ByProposal\_AtList()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} insert\+Work\+Plan\+\_\+\+By\+Proposal\+\_\+\+At\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{new,  }\item[{int}]{proposal }\end{DoxyParamCaption})}
 
 
 
-Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista de planos de trabalhos. 
+Inserir plano de trabalho na lista, pela ordem de uma proposta de escalonamento. 
 
 
 \begin{DoxyParams}{Parâmetros}
@@ -218,51 +473,134 @@ Inserir plano de trabalho ordenado pelo posi��o das opera��es num job na lista d
 \hline
 {\em new} & Novo plano de trabalho \\
 \hline
+{\em proposal} & Proposta de escalonamento \\
+\hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Lista de planos de trabalhos atualizada 
+A lista de planos de trabalhos atualizada 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{72 \{}
-\DoxyCodeLine{73     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{74     \{}
-\DoxyCodeLine{75         head = \textcolor{keyword}{new}; \textcolor{comment}{// inserir no in�cio}}
-\DoxyCodeLine{76     \}}
-\DoxyCodeLine{77     \textcolor{keywordflow}{else}}
-\DoxyCodeLine{78     \{}
-\DoxyCodeLine{79         \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* current = head;}
-\DoxyCodeLine{80         \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* previous = NULL;}
-\DoxyCodeLine{81 }
-\DoxyCodeLine{82         \textcolor{comment}{// enquanto que o atual tem a posi��o da opera��o menor que o novo}}
-\DoxyCodeLine{83         \textcolor{keywordflow}{while} (current != NULL \&\& current-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}} < new-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}})}
-\DoxyCodeLine{84         \{}
-\DoxyCodeLine{85             previous = current;}
-\DoxyCodeLine{86             current = current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
-\DoxyCodeLine{87 }
-\DoxyCodeLine{88         \}}
-\DoxyCodeLine{89 }
-\DoxyCodeLine{90         \textcolor{keywordflow}{if} (previous == NULL)}
-\DoxyCodeLine{91         \{}
-\DoxyCodeLine{92             \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}} = head;}
-\DoxyCodeLine{93             head = \textcolor{keyword}{new}; \textcolor{comment}{// inserir no meio}}
-\DoxyCodeLine{94         \}}
-\DoxyCodeLine{95         \textcolor{keywordflow}{else}}
-\DoxyCodeLine{96         \{}
-\DoxyCodeLine{97             previous-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}} = \textcolor{keyword}{new};}
-\DoxyCodeLine{98             \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}} = current; \textcolor{comment}{// inserir no fim}}
-\DoxyCodeLine{99         \}}
-\DoxyCodeLine{100     \}}
-\DoxyCodeLine{101 }
-\DoxyCodeLine{102     \textcolor{keywordflow}{return} head;}
-\DoxyCodeLine{103 \}}
+\DoxyCodeLine{00114\ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ current\ =\ head;}
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ previous\ =\ NULL;}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL\ \&\&\ \mbox{\hyperlink{work-plans_8c_ad50a6eda8aef0b0bfd6f47aa08512ce2}{isWorkPlan\_Before}}(current,\ \textcolor{keyword}{new},\ proposal))}
+\DoxyCodeLine{00119\ \ \ \ \ \{}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ previous\ =\ current;}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ current\ =\ current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00122\ \ \ \ \ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ =\ current;}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{if}\ (previous\ ==\ NULL)}
+\DoxyCodeLine{00127\ \ \ \ \ \{}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new};\ \textcolor{comment}{//\ inserir\ no\ início}}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ previous-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ =\ \textcolor{keyword}{new};\ \textcolor{comment}{//\ inserir\ no\ meio\ ou\ no\ fim}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordflow}{return}\ head;}
+\DoxyCodeLine{00134\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_a9d91c27cd0a905114a14ab0f12d22c5a}\label{work-plans_8c_a9d91c27cd0a905114a14ab0f12d22c5a}} 
+\Hypertarget{work-plans_8c_ad50a6eda8aef0b0bfd6f47aa08512ce2}\label{work-plans_8c_ad50a6eda8aef0b0bfd6f47aa08512ce2} 
+\index{work-\/plans.c@{work-\/plans.c}!isWorkPlan\_Before@{isWorkPlan\_Before}}
+\index{isWorkPlan\_Before@{isWorkPlan\_Before}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{isWorkPlan\_Before()}{isWorkPlan\_Before()}}
+{\footnotesize\ttfamily bool is\+Work\+Plan\+\_\+\+Before (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{x,  }\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{y,  }\item[{int}]{proposal }\end{DoxyParamCaption})}
+
+
+
+Verificar se um plano de trabalho fica antes de outro, segundo a ordem de uma proposta de escalonamento. Em todas as propostas, as operações do mesmo trabalho mantêm a ordem. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em x} & Plano de trabalho qualquer X \\
+\hline
+{\em y} & Plano de trabalho qualquer Y \\
+\hline
+{\em proposal} & Proposta de escalonamento \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se X fica antes de Y ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00079\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{if}\ (proposal\ ==\ \mbox{\hyperlink{data-types_8h_aa8caa81dc2c21175deb4ab2e5e0622dc}{PROPOSAL\_BY\_JOB}}\ \&\&\ x-\/>\mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{jobPosition}}\ !=\ y-\/>\mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{jobPosition}})}
+\DoxyCodeLine{00081\ \ \ \ \ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x-\/>\mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{jobPosition}}\ <\ y-\/>\mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{jobPosition}};}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordflow}{if}\ (proposal\ ==\ \mbox{\hyperlink{data-types_8h_aa8caa81dc2c21175deb4ab2e5e0622dc}{PROPOSAL\_BY\_JOB}}\ ||\ proposal\ ==\ \mbox{\hyperlink{data-types_8h_a2e9022e33cd86162a85065d928ffc0b0}{PROPOSAL\_BY\_TURN}})}
+\DoxyCodeLine{00086\ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (x-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}}\ !=\ y-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}})}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}}\ <\ y-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}};}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (x-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ !=\ y-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}})}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ <\ y-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}};}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (x-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}}\ !=\ y-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}})}
+\DoxyCodeLine{00098\ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}}\ >\ y-\/>\mbox{\hyperlink{struct_work_plan_a9f5c964a3a98ec2c9ad98b9be5974423}{remainingTime}};}
+\DoxyCodeLine{00100\ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{return}\ x-\/>\mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}\ <\ y-\/>\mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}};}
+\DoxyCodeLine{00103\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a93a08e2f4e76f6c8fe6a5c231350054b}\label{work-plans_8c_a93a08e2f4e76f6c8fe6a5c231350054b} 
+\index{work-\/plans.c@{work-\/plans.c}!moveWorkPlan@{moveWorkPlan}}
+\index{moveWorkPlan@{moveWorkPlan}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{moveWorkPlan()}{moveWorkPlan()}}
+{\footnotesize\ttfamily int move\+Work\+Plan (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{from,  }\item[{int}]{to }\end{DoxyParamCaption})}
+
+
+
+Mover um plano de trabalho para outro índice da lista. Para antes, se encontrar uma operação do mesmo trabalho, porque a ordem das operações de um trabalho não pode mudar. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos \\
+\hline
+{\em from} & Índice atual (a começar em 0) \\
+\hline
+{\em to} & Índice pretendido (a começar em 0) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Índice onde ficou 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00375\ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordflow}{while}\ (from\ <\ to\ \&\&\ \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{getWorkPlan\_AtIndex}}(head,\ from)-\/>jobID\ !=\ \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{getWorkPlan\_AtIndex}}(head,\ from\ +\ 1)-\/>jobID)}
+\DoxyCodeLine{00377\ \ \ \ \ \{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{work-plans_8c_aabd52a48cf5e4f0969509cc9c5960292}{swapWorkPlan\_WithNext}}(head,\ from);}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ from++;}
+\DoxyCodeLine{00380\ \ \ \ \ \}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{keywordflow}{while}\ (from\ >\ to\ \&\&\ \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{getWorkPlan\_AtIndex}}(head,\ from)-\/>jobID\ !=\ \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{getWorkPlan\_AtIndex}}(head,\ from\ -\/\ 1)-\/>jobID)}
+\DoxyCodeLine{00383\ \ \ \ \ \{}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ from-\/-\/;}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{work-plans_8c_aabd52a48cf5e4f0969509cc9c5960292}{swapWorkPlan\_WithNext}}(head,\ from);}
+\DoxyCodeLine{00386\ \ \ \ \ \}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{keywordflow}{return}\ from;}
+\DoxyCodeLine{00389\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a10ac3e2986068416bb9ea198477e5e62}\label{work-plans_8c_a10ac3e2986068416bb9ea198477e5e62} 
 \index{work-\/plans.c@{work-\/plans.c}!newWorkPlan@{newWorkPlan}}
 \index{newWorkPlan@{newWorkPlan}!work-\/plans.c@{work-\/plans.c}}
 \doxysubsubsection{\texorpdfstring{newWorkPlan()}{newWorkPlan()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ new\+Work\+Plan (\begin{DoxyParamCaption}\item[{int}]{job\+ID,  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID,  }\item[{int}]{runtime,  }\item[{int}]{position }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} new\+Work\+Plan (\begin{DoxyParamCaption}\item[{int}]{job\+ID,  }\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID,  }\item[{int}]{runtime,  }\item[{int}]{remaining\+Time,  }\item[{int}]{position }\end{DoxyParamCaption})}
 
 
 
@@ -272,76 +610,251 @@ Criar novo plano de trabalho.
 \begin{DoxyParams}{Parâmetros}
 {\em job\+ID} & Identificador do job \\
 \hline
-{\em operation\+ID} & Identificador da opera��o \\
+{\em operation\+ID} & Identificador da operação \\
 \hline
-{\em machine\+ID} & Identificador da m�quina \\
+{\em machine\+ID} & Identificador da máquina \\
 \hline
-{\em runtime} & Tempo de execu��o da opera��o \\
+{\em runtime} & Tempo de execução da operação \\
 \hline
-{\em position} & Posi��o da opera��o a ser executada relativamente ao trabalho \\
+{\em remaining\+Time} & Tempo que falta para acabar o trabalho, a contar com esta operação \\
+\hline
+{\em position} & Posição da operação dentro do trabalho \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Nova plano de trabalho 
+Novo plano de trabalho 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{25 \{}
-\DoxyCodeLine{26     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* \textcolor{keyword}{new} = (\mbox{\hyperlink{struct_work_plan}{WorkPlan}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_work_plan}{WorkPlan}}));}
-\DoxyCodeLine{27     \textcolor{keywordflow}{if} (\textcolor{keyword}{new} == NULL) \textcolor{comment}{// se n�o houver mem�ria para alocar}}
-\DoxyCodeLine{28     \{}
-\DoxyCodeLine{29         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{30     \}}
-\DoxyCodeLine{31 }
-\DoxyCodeLine{32     \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}} = jobID;}
-\DoxyCodeLine{33     \textcolor{keyword}{new}-\/>machineID = machineID;}
-\DoxyCodeLine{34     \textcolor{keyword}{new}-\/>operationID = operationID;}
-\DoxyCodeLine{35     \textcolor{keyword}{new}-\/>runtime = runtime;}
-\DoxyCodeLine{36     \textcolor{keyword}{new}-\/>position = position;}
-\DoxyCodeLine{37     \textcolor{keyword}{new}-\/>next = NULL;}
-\DoxyCodeLine{38 }
-\DoxyCodeLine{39     \textcolor{keywordflow}{return} \textcolor{keyword}{new};}
-\DoxyCodeLine{40 \}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ \textcolor{keyword}{new}\ =\ (\mbox{\hyperlink{struct_work_plan}{WorkPlan}}*)malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_work_plan}{WorkPlan}}));}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{new}\ ==\ NULL)\ \textcolor{comment}{//\ se\ não\ houver\ memória\ para\ alocar}}
+\DoxyCodeLine{00029\ \ \ \ \ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00031\ \ \ \ \ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{new}-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}\ =\ jobID;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{new}-\/>machineID\ =\ machineID;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{new}-\/>operationID\ =\ operationID;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{new}-\/>runtime\ =\ runtime;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{new}-\/>remainingTime\ =\ remainingTime;}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{new}-\/>position\ =\ position;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{new}-\/>jobPosition\ =\ jobID;\ \textcolor{comment}{//\ por\ omissão,\ os\ trabalhos\ ficam\ pela\ ordem\ dos\ identificadores}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{new}-\/>initialTime\ =\ 0;\ \textcolor{comment}{//\ os\ tempos\ no\ plano\ são\ definidos\ na\ função\ schedule}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{new}-\/>finalTime\ =\ 0;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{new}-\/>next\ =\ NULL;\ \textcolor{comment}{//\ o\ próximo\ elemento\ é\ associado\ na\ função\ insert}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new};}
+\DoxyCodeLine{00045\ \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{work-plans_8c_ac04ab13b740af9d6610c37e07a62a4a2}\label{work-plans_8c_ac04ab13b740af9d6610c37e07a62a4a2}} 
-\index{work-\/plans.c@{work-\/plans.c}!sortWorkPlans\_ByJob@{sortWorkPlans\_ByJob}}
-\index{sortWorkPlans\_ByJob@{sortWorkPlans\_ByJob}!work-\/plans.c@{work-\/plans.c}}
-\doxysubsubsection{\texorpdfstring{sortWorkPlans\_ByJob()}{sortWorkPlans\_ByJob()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$ sort\+Work\+Plans\+\_\+\+By\+Job (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} $\ast$}]{head }\end{DoxyParamCaption})}
+\Hypertarget{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6}\label{work-plans_8c_a9deb357c4792b19a8f2e320f6804beb6} 
+\index{work-\/plans.c@{work-\/plans.c}!scheduleWorkPlans@{scheduleWorkPlans}}
+\index{scheduleWorkPlans@{scheduleWorkPlans}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{scheduleWorkPlans()}{scheduleWorkPlans()}}
+{\footnotesize\ttfamily int schedule\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{\mbox{\hyperlink{struct_execution}{Execution}} \texorpdfstring{$\ast$}{*}}]{executions,  }\item[{bool}]{only\+Fastest }\end{DoxyParamCaption})}
 
 
 
-Ordenar planos de trabalhos por ordem crescente da posi��o das opera��es num job. 
+Escolher a máquina e os tempos de todos os planos de trabalhos, pela ordem em que estão na lista. 
 
 
 \begin{DoxyParams}{Parâmetros}
 {\em head} & Lista de planos de trabalhos \\
 \hline
+{\em executions} & Lista de execuções de operações \\
+\hline
+{\em only\+Fastest} & Se usa sempre a máquina mais rápida, mesmo ocupada, em vez da que acaba a operação mais cedo \\
+\hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Retorna}
-Booleano para o resultado da fun��o (se funcionou ou n�o) 
+Tempo total, desde o início até acabar a última operação 
 \end{DoxyReturn}
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{136 \{}
-\DoxyCodeLine{137     \textcolor{keywordflow}{if} (head == NULL) \textcolor{comment}{// se a lista estiver vazia}}
-\DoxyCodeLine{138     \{}
-\DoxyCodeLine{139         \textcolor{keywordflow}{return} NULL;}
-\DoxyCodeLine{140     \}}
-\DoxyCodeLine{141 }
-\DoxyCodeLine{142     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* current = head;}
-\DoxyCodeLine{143     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* sorted = NULL;}
-\DoxyCodeLine{144     \mbox{\hyperlink{struct_work_plan}{WorkPlan}}* \textcolor{keyword}{new} = NULL;}
-\DoxyCodeLine{145 }
-\DoxyCodeLine{146     \textcolor{keywordflow}{while} (current != NULL)}
-\DoxyCodeLine{147     \{}
-\DoxyCodeLine{148         \textcolor{keyword}{new} = \mbox{\hyperlink{work-plans_8c_a9d91c27cd0a905114a14ab0f12d22c5a}{newWorkPlan}}(current-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}}, current-\/>\mbox{\hyperlink{struct_work_plan_a0be948f2b8f4cdb1a8527811a08ecfd5}{operationID}}, current-\/>\mbox{\hyperlink{struct_work_plan_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}, current-\/>\mbox{\hyperlink{struct_work_plan_a6885fec41faff728c1e6173cfb69e81f}{runtime}}, current-\/>\mbox{\hyperlink{struct_work_plan_a401e942526aac47cef94f478182486e7}{position}});}
-\DoxyCodeLine{149         sorted = \mbox{\hyperlink{work-plans_8c_adbe79b8a4b64aa05edb2545c1ba33674}{insertWorkPlan\_ByJob\_AtList}}(sorted, \textcolor{keyword}{new});}
-\DoxyCodeLine{150         current = current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
-\DoxyCodeLine{151     \}}
-\DoxyCodeLine{152 }
-\DoxyCodeLine{153     \textcolor{keywordflow}{return} sorted;}
-\DoxyCodeLine{154 \}}
+\DoxyCodeLine{00426\ \{}
+\DoxyCodeLine{00427\ \ \ \ \ \textcolor{keywordtype}{int}\ fullTime\ =\ 0;}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ workPlan\ =\ head;\ workPlan\ !=\ NULL;\ workPlan\ =\ workPlan-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}})}
+\DoxyCodeLine{00430\ \ \ \ \ \{}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ best\ =\ NULL;}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ bestInitialTime\ =\ 0;}
+\DoxyCodeLine{00433\ }
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{struct_execution}{Execution}}*\ current\ =\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}};\ current\ !=\ NULL;\ current\ =\ current-\/>\mbox{\hyperlink{struct_execution_a5118f41fd71744302713d58c7ce39bd4}{next}})}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (current-\/>operationID\ !=\ workPlan-\/>operationID)}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ initialTime\ =\ \mbox{\hyperlink{work-plans_8c_a3337a150031c121d8e6702eff77c64e6}{getInitialTime\_OfWorkPlan}}(head,\ workPlan,\ current-\/>machineID);}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ difference\ =\ -\/1;}
+\DoxyCodeLine{00443\ }
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (best\ !=\ NULL)}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ difference\ =\ current-\/>runtime\ -\/\ best-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!onlyFastest)}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ difference\ +=\ initialTime\ -\/\ bestInitialTime;}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ em\ caso\ de\ empate,\ prefere\ a\ execução\ mais\ curta\ e\ depois\ a\ máquina\ com\ menor\ ID}}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (difference\ <\ 0\ ||\ (difference\ ==\ 0\ \&\&\ (current-\/>runtime\ <\ best-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ||\ (current-\/>runtime\ ==\ best-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}}\ \&\&\ current-\/>machineID\ <\ best-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}))))}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ best\ =\ current;}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ bestInitialTime\ =\ initialTime;}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (best\ ==\ NULL)\ \textcolor{comment}{//\ nenhuma\ máquina\ consegue\ executar\ a\ operação}}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ workPlan-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}}\ =\ best-\/>\mbox{\hyperlink{struct_execution_ae0b5e7043ba4f62c59a7a67c2c1c440c}{machineID}};}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ workPlan-\/>runtime\ =\ best-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ workPlan-\/>initialTime\ =\ bestInitialTime;}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ workPlan-\/>finalTime\ =\ bestInitialTime\ +\ best-\/>\mbox{\hyperlink{struct_execution_a6885fec41faff728c1e6173cfb69e81f}{runtime}};}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (workPlan-\/>finalTime\ >\ fullTime)}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ fullTime\ =\ workPlan-\/>finalTime;}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00477\ \ \ \ \ \}}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{keywordflow}{return}\ fullTime;}
+\DoxyCodeLine{00480\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a7920e4ca1cabe9f015968799ba549fe7}\label{work-plans_8c_a7920e4ca1cabe9f015968799ba549fe7} 
+\index{work-\/plans.c@{work-\/plans.c}!sortWorkPlans\_ByProposal@{sortWorkPlans\_ByProposal}}
+\index{sortWorkPlans\_ByProposal@{sortWorkPlans\_ByProposal}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{sortWorkPlans\_ByProposal()}{sortWorkPlans\_ByProposal()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*} sort\+Work\+Plans\+\_\+\+By\+Proposal (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{proposal }\end{DoxyParamCaption})}
+
+
+
+Ordenar planos de trabalhos, pela ordem de uma proposta de escalonamento. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos \\
+\hline
+{\em proposal} & Proposta de escalonamento \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+A lista de planos de trabalhos ordenada 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00168\ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ current\ =\ head;}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ sorted\ =\ NULL;}
+\DoxyCodeLine{00171\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ next\ =\ NULL;}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordflow}{while}\ (current\ !=\ NULL)}
+\DoxyCodeLine{00174\ \ \ \ \ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ next\ =\ current-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ sorted\ =\ \mbox{\hyperlink{work-plans_8c_abeb88fb70b3de4892d286a57bd401073}{insertWorkPlan\_ByProposal\_AtList}}(sorted,\ current,\ proposal);}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ current\ =\ next;}
+\DoxyCodeLine{00178\ \ \ \ \ \}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordflow}{return}\ sorted;}
+\DoxyCodeLine{00181\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_aabd52a48cf5e4f0969509cc9c5960292}\label{work-plans_8c_aabd52a48cf5e4f0969509cc9c5960292} 
+\index{work-\/plans.c@{work-\/plans.c}!swapWorkPlan\_WithNext@{swapWorkPlan\_WithNext}}
+\index{swapWorkPlan\_WithNext@{swapWorkPlan\_WithNext}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{swapWorkPlan\_WithNext()}{swapWorkPlan\_WithNext()}}
+{\footnotesize\ttfamily bool swap\+Work\+Plan\+\_\+\+With\+Next (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{int}]{index }\end{DoxyParamCaption})}
+
+
+
+Trocar um plano de trabalho com o que está a seguir na lista. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos \\
+\hline
+{\em index} & Índice na lista (a começar em 0) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00344\ \{}
+\DoxyCodeLine{00345\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ x\ =\ \mbox{\hyperlink{work-plans_8c_a8f5be92fb1ff277a7c0207747dd312c6}{getWorkPlan\_AtIndex}}(head,\ index);}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00347\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ ==\ NULL\ ||\ x-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ ==\ NULL)}
+\DoxyCodeLine{00348\ \ \ \ \ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00350\ \ \ \ \ \}}
+\DoxyCodeLine{00351\ }
+\DoxyCodeLine{00352\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ y\ =\ x-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00353\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}*\ afterY\ =\ y-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00354\ \ \ \ \ \mbox{\hyperlink{struct_work_plan}{WorkPlan}}\ temp\ =\ *x;}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{comment}{//\ trocar\ os\ dados\ e\ manter\ as\ ligações\ da\ lista}}
+\DoxyCodeLine{00357\ \ \ \ \ *x\ =\ *y;}
+\DoxyCodeLine{00358\ \ \ \ \ x-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ =\ y;}
+\DoxyCodeLine{00359\ \ \ \ \ *y\ =\ temp;}
+\DoxyCodeLine{00360\ \ \ \ \ y-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}}\ =\ afterY;}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00363\ \}}
+
+\end{DoxyCode}
+\Hypertarget{work-plans_8c_a00dbca13f168a29deb10d5f95e3a5ab1}\label{work-plans_8c_a00dbca13f168a29deb10d5f95e3a5ab1} 
+\index{work-\/plans.c@{work-\/plans.c}!updateJobPositions\_AtWorkPlans@{updateJobPositions\_AtWorkPlans}}
+\index{updateJobPositions\_AtWorkPlans@{updateJobPositions\_AtWorkPlans}!work-\/plans.c@{work-\/plans.c}}
+\doxysubsubsection{\texorpdfstring{updateJobPositions\_AtWorkPlans()}{updateJobPositions\_AtWorkPlans()}}
+{\footnotesize\ttfamily bool update\+Job\+Positions\+\_\+\+At\+Work\+Plans (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_work_plan}{Work\+Plan}} \texorpdfstring{$\ast$}{*}}]{head,  }\item[{const int}]{jobs\+Order\mbox{[}$\,$\mbox{]},  }\item[{int}]{number\+Of\+Jobs }\end{DoxyParamCaption})}
+
+
+
+Atualizar a posição dos trabalhos na PROPOSAL\+\_\+\+BY\+\_\+\+JOB, segundo uma ordem escolhida. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em head} & Lista de planos de trabalhos \\
+\hline
+{\em jobs\+Order} & Identificadores dos trabalhos, do primeiro ao último (NULL para manter a ordem dos identificadores) \\
+\hline
+{\em number\+Of\+Jobs} & Quantidade de identificadores \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00237\ \{}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordflow}{if}\ (head\ ==\ NULL\ ||\ jobsOrder\ ==\ NULL)}
+\DoxyCodeLine{00239\ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00241\ \ \ \ \ \}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordflow}{while}\ (head\ !=\ NULL)}
+\DoxyCodeLine{00244\ \ \ \ \ \{}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ numberOfJobs;\ i++)}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (jobsOrder[i]\ ==\ head-\/>\mbox{\hyperlink{struct_work_plan_ad71a8c2a978cd38c498b77c5b914983b}{jobID}})}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ head-\/>\mbox{\hyperlink{struct_work_plan_a1f5b6cfda26ee17c69229d25a85cbda9}{jobPosition}}\ =\ i;}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ head\ =\ head-\/>\mbox{\hyperlink{struct_work_plan_a49cffc406616a06f988e9fd2251d57d3}{next}};}
+\DoxyCodeLine{00254\ \ \ \ \ \}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00257\ \}}
 
 \end{DoxyCode}

@@ -14,7 +14,7 @@
 
 /**
  * @brief	Criar novo trabalho
- * @param	id		Identificador do trabalho
+ * @param	head	Lista de trabalhos
  * @param	name	Nome do trabalho
  * @return	Novo trabalho
 */

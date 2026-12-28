@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['job_0',['Job',['../data-types_8h.html#a7f678ed7503a7b4211821d14323751d8',1,'data-types.h']]]
+  ['machine_0',['Machine',['../data-types_8h.html#ac5435b96779b7d7659b398b8275b6cbf',1,'data-types.h']]]
 ];

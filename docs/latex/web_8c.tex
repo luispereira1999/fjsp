@@ -1,0 +1,607 @@
+\doxysection{Referência ao ficheiro fjsp/web.c}
+\hypertarget{web_8c}{}\label{web_8c}\index{fjsp/web.c@{fjsp/web.c}}
+
+
+Ficheiro com todas as funções que a interface web chama. O código em C é compilado para Web\+Assembly e corre no browser. Não faz parte da aplicação de consola (\doxylink{main_8c}{main.\+c}), por isso não está incluído no projeto do Visual Studio.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$emscripten.\+h$>$}\newline
+{\ttfamily \#include "{}data-\/types.\+h"{}}\newline
+{\ttfamily \#include "{}lists.\+h"{}}\newline
+{\ttfamily \#include "{}hashing.\+h"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a19e86547c00ca31a883295449910b53f}{load\+Data\+\_\+\+Web}} (const char \texorpdfstring{$\ast$}{*}folder)
+\begin{DoxyCompactList}\small\item\em Carregar todos os dados de uma pasta com ficheiros .csv. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a542d7e447bbc21ac124eba1d6e1dfe30}{save\+Data\+\_\+\+Web}} (const char \texorpdfstring{$\ast$}{*}folder)
+\begin{DoxyCompactList}\small\item\em Guardar todos os dados numa pasta com ficheiros .csv, de onde a interface os lê \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE int \mbox{\hyperlink{web_8c_a2ae31b50bb0f66316fb8e6e796535d10}{create\+Plan\+\_\+\+Web}} (char file\+Name\mbox{[}$\,$\mbox{]}, int proposal, int attempts, const int jobs\+Order\mbox{[}$\,$\mbox{]}, int number\+Of\+Jobs)
+\begin{DoxyCompactList}\small\item\em Criar o plano de produção e exportá-\/lo para um ficheiro .csv. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE int \mbox{\hyperlink{web_8c_add1f72368824b76d5262b123cc8189ee}{get\+Min\+Time\+\_\+\+Web}} ()
+\begin{DoxyCompactList}\small\item\em Obter o mínimo teórico de tempo para completar todos os trabalhos. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a2d054c5d8e1a194111e358dfa0eeafd1}{insert\+Machine\+\_\+\+Web}} (const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Inserir uma máquina. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a571ff46433e772f7eb929a091dd645e5}{update\+Machine\+\_\+\+Web}} (int id, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de uma máquina. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a552707cdc3cb52bbadb36b17ea60ae59}{delete\+Machine\+\_\+\+Web}} (int id)
+\begin{DoxyCompactList}\small\item\em Remover uma máquina e as execuções de operações associadas. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_aa0cc29150065db489eb5242452b57863}{insert\+Job\+\_\+\+Web}} (const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Inserir um trabalho. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a85e8742668570db228eff0eb4dd7fa76}{update\+Job\+\_\+\+Web}} (int id, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de um trabalho. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_ae125061400c2ef34ddcfd615db53091f}{delete\+Job\+\_\+\+Web}} (int id)
+\begin{DoxyCompactList}\small\item\em Remover um trabalho, as operações do trabalho e as execuções dessas operações. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a53002ec1e1d377c7a2bc741225732d7e}{insert\+Operation\+\_\+\+Web}} (int job\+ID, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Inserir uma operação no fim de um trabalho. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a646ab3416c0a3be6e2306d2ff6ec5095}{update\+Operation\+\_\+\+Web}} (int id, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Atualizar o nome de uma operação. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_ab8fd8af70b8c7af855efaea944864d62}{update\+Operation\+\_\+\+Position\+\_\+\+Web}} (int job\+ID, int x\+Operation\+ID, int y\+Operation\+ID)
+\begin{DoxyCompactList}\small\item\em Trocar a ordem de duas operações do mesmo trabalho. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_a4707be31ee50644049bbfbefe80486c2}{delete\+Operation\+\_\+\+Web}} (int operation\+ID)
+\begin{DoxyCompactList}\small\item\em Remover uma operação e as execuções associadas. \end{DoxyCompactList}\item 
+EMSCRIPTEN\+\_\+\+KEEPALIVE bool \mbox{\hyperlink{web_8c_ac5d795024b2820240c3d31f066782791}{set\+Runtime\+\_\+\+Web}} (int operation\+ID, int machine\+ID, int runtime)
+\begin{DoxyCompactList}\small\item\em Definir o tempo que uma máquina demora a fazer uma operação. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variáveis}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_job}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}} = NULL
+\item 
+\mbox{\hyperlink{struct_machine}{Machine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}} = NULL
+\item 
+\mbox{\hyperlink{struct_operation}{Operation}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}} = NULL
+\item 
+\mbox{\hyperlink{struct_execution_node}{Execution\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executions\+Table}} \mbox{[}\mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\+\_\+\+TABLE\+\_\+\+SIZE}}\mbox{]} = \{ NULL \}
+\item 
+\mbox{\hyperlink{struct_cell}{Cell}} \mbox{\hyperlink{web_8c_a7ad917416d63c60b78e7c5996a98803f}{plan}} \mbox{[}\mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\+\_\+\+MACHINES}}\mbox{]}\mbox{[}\mbox{\hyperlink{data-types_8h_a5320d4457a472d8888ec1905bc0e0a1c}{MAX\+\_\+\+TIME}}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+Ficheiro com todas as funções que a interface web chama. O código em C é compilado para Web\+Assembly e corre no browser. Não faz parte da aplicação de consola (\doxylink{main_8c}{main.\+c}), por isso não está incluído no projeto do Visual Studio. 
+
+\begin{DoxyAuthor}{Autor}
+Luís Pereira 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Data}
+27/12/2026 
+\end{DoxyDate}
+
+
+\doxysubsection{Documentação das funções}
+\Hypertarget{web_8c_a2ae31b50bb0f66316fb8e6e796535d10}\label{web_8c_a2ae31b50bb0f66316fb8e6e796535d10} 
+\index{web.c@{web.c}!createPlan\_Web@{createPlan\_Web}}
+\index{createPlan\_Web@{createPlan\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{createPlan\_Web()}{createPlan\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE int create\+Plan\+\_\+\+Web (\begin{DoxyParamCaption}\item[{char}]{file\+Name\mbox{[}$\,$\mbox{]},  }\item[{int}]{proposal,  }\item[{int}]{attempts,  }\item[{const int}]{jobs\+Order\mbox{[}$\,$\mbox{]},  }\item[{int}]{number\+Of\+Jobs }\end{DoxyParamCaption})}
+
+
+
+Criar o plano de produção e exportá-\/lo para um ficheiro .csv. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em file\+Name} & Nome do ficheiro \\
+\hline
+{\em proposal} & Proposta de escalonamento \\
+\hline
+{\em attempts} & Quantidade máxima de tentativas para melhorar o plano \\
+\hline
+{\em jobs\+Order} & Identificadores dos trabalhos, pela ordem escolhida na interface \\
+\hline
+{\em number\+Of\+Jobs} & Quantidade de identificadores \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Tempo total do plano (0 se não existirem operações para planear ou -\/1 se não couber nos limites do plano) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00090\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ =\ \mbox{\hyperlink{executions_8c_acfbe15da2695881716801ae25711322d}{getExecutions\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ \mbox{\hyperlink{lists_8h_a0d8d0ca416ea42d706c53cbbdd7585ea}{createPlan}}(\mbox{\hyperlink{web_8c_a7ad917416d63c60b78e7c5996a98803f}{plan}},\ \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ proposal,\ attempts,\ jobsOrder,\ numberOfJobs);}
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}});}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{struct_file_cell}{FileCell}}*\ cells\ =\ \mbox{\hyperlink{lists_8h_ab1e0858531fe4b32081edfb3697bc33c}{getCellsToExport}}(\mbox{\hyperlink{web_8c_a7ad917416d63c60b78e7c5996a98803f}{plan}});}
+\DoxyCodeLine{00096\ \ \ \ \ cells\ =\ \mbox{\hyperlink{lists_8h_a6c13b4baff07a85895982bd1ff921181}{sortFileCells\_ByMachine}}(cells);}
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{lists_8h_a28dc49645fb301ffe57e6ffe4910314b}{exportPlan}}(fileName,\ cells);}
+\DoxyCodeLine{00098\ \ \ \ \ \mbox{\hyperlink{lists_8h_afbcb86057f4b2df8e6775ab8a57eaeb0}{cleanFileCells}}(\&cells);}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{return}\ time;}
+\DoxyCodeLine{00101\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_ae125061400c2ef34ddcfd615db53091f}\label{web_8c_ae125061400c2ef34ddcfd615db53091f} 
+\index{web.c@{web.c}!deleteJob\_Web@{deleteJob\_Web}}
+\index{deleteJob\_Web@{deleteJob\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{deleteJob\_Web()}{deleteJob\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool delete\+Job\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Remover um trabalho, as operações do trabalho e as execuções dessas operações. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em id} & Identificador do trabalho \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00207\ \{}
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordtype}{int}\ operationID\ =\ \mbox{\hyperlink{lists_8h_afa1e7d5692821777099e539d194bd3a2}{deleteOperation\_ByJob}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{while}\ (operationID\ !=\ -\/1)}
+\DoxyCodeLine{00211\ \ \ \ \ \{}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{executions_8c_aa9b19f4ac19e88e3aa588ae21cc4c11f}{deleteExecutions\_ByOperation\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationID);}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ operationID\ =\ \mbox{\hyperlink{lists_8h_afa1e7d5692821777099e539d194bd3a2}{deleteOperation\_ByJob}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00214\ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{jobs_8c_a8d4225cfa9cf5f57e0b73bdfd456e7d6}{deleteJob}}(\&\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00217\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a552707cdc3cb52bbadb36b17ea60ae59}\label{web_8c_a552707cdc3cb52bbadb36b17ea60ae59} 
+\index{web.c@{web.c}!deleteMachine\_Web@{deleteMachine\_Web}}
+\index{deleteMachine\_Web@{deleteMachine\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{deleteMachine\_Web()}{deleteMachine\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool delete\+Machine\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Remover uma máquina e as execuções de operações associadas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em id} & Identificador da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00159\ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \mbox{\hyperlink{executions_8c_a29435d054205ffb9c6db28f4d5a8f982}{deleteExecutions\_ByMachine\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lists_8h_aa6997cb1c7d73d024259a778a2f1ac73}{deleteMachine}}(\&\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00163\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a4707be31ee50644049bbfbefe80486c2}\label{web_8c_a4707be31ee50644049bbfbefe80486c2} 
+\index{web.c@{web.c}!deleteOperation\_Web@{deleteOperation\_Web}}
+\index{deleteOperation\_Web@{deleteOperation\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{deleteOperation\_Web()}{deleteOperation\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool delete\+Operation\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{operation\+ID }\end{DoxyParamCaption})}
+
+
+
+Remover uma operação e as execuções associadas. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em operation\+ID} & Identificador da operação \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00280\ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \mbox{\hyperlink{executions_8c_aa9b19f4ac19e88e3aa588ae21cc4c11f}{deleteExecutions\_ByOperation\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationID);}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lists_8h_a8ed3a9796e2dbcd41a50758c882ba170}{deleteOperation}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ operationID);}
+\DoxyCodeLine{00284\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_add1f72368824b76d5262b123cc8189ee}\label{web_8c_add1f72368824b76d5262b123cc8189ee} 
+\index{web.c@{web.c}!getMinTime\_Web@{getMinTime\_Web}}
+\index{getMinTime\_Web@{getMinTime\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{getMinTime\_Web()}{getMinTime\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE int get\+Min\+Time\+\_\+\+Web (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Obter o mínimo teórico de tempo para completar todos os trabalhos. 
+
+\begin{DoxyReturn}{Retorna}
+Quantidade de tempo 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00109\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}}\ =\ \mbox{\hyperlink{executions_8c_acfbe15da2695881716801ae25711322d}{getExecutions\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ \mbox{\hyperlink{lists_8h_aabfe78f23c11b042265d1d50fb0b74bd}{getMinTime\_ToCompleteAllJobs}}(\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ \mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}},\ \mbox{\hyperlink{lists_8h_ae2486727069c26f3fb2047169aac5df0}{countMachines}}(\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}));}
+\DoxyCodeLine{00112\ \ \ \ \ \mbox{\hyperlink{executions_8c_ac06d72b282989d623c4740cd13c74342}{cleanExecutions\_List}}(\&\mbox{\hyperlink{data-types_8h_a06f928c4814f71d1aa98651c8b7d98f9}{executions}});}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordflow}{return}\ time;}
+\DoxyCodeLine{00115\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_aa0cc29150065db489eb5242452b57863}\label{web_8c_aa0cc29150065db489eb5242452b57863} 
+\index{web.c@{web.c}!insertJob\_Web@{insertJob\_Web}}
+\index{insertJob\_Web@{insertJob\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{insertJob\_Web()}{insertJob\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool insert\+Job\+\_\+\+Web (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Inserir um trabalho. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em name} & Nome do trabalho \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00176\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \mbox{\hyperlink{struct_job}{Job}}*\ job\ =\ \mbox{\hyperlink{jobs_8c_acb9f42cd21203870e4dde91b6c363c4e}{newJob}}(\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ name);}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordflow}{if}\ (job\ ==\ NULL)}
+\DoxyCodeLine{00179\ \ \ \ \ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00181\ \ \ \ \ \}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \ \ \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_aa8b6bc212b95408dfcdf536979b40d9c}{insertJob\_AtStart}}(\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ job);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00186\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a2d054c5d8e1a194111e358dfa0eeafd1}\label{web_8c_a2d054c5d8e1a194111e358dfa0eeafd1} 
+\index{web.c@{web.c}!insertMachine\_Web@{insertMachine\_Web}}
+\index{insertMachine\_Web@{insertMachine\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{insertMachine\_Web()}{insertMachine\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool insert\+Machine\+\_\+\+Web (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Inserir uma máquina. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em name} & Nome da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00128\ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{struct_machine}{Machine}}*\ machine\ =\ \mbox{\hyperlink{lists_8h_a784ccb51b353cc6f03f3610661666e3e}{newMachine}}(\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ name);}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{if}\ (machine\ ==\ NULL)}
+\DoxyCodeLine{00131\ \ \ \ \ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00133\ \ \ \ \ \}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{lists_8h_a09fd34b09b768439c306f071a29aba75}{insertMachine\_AtStart}}(\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machine);}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00138\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a53002ec1e1d377c7a2bc741225732d7e}\label{web_8c_a53002ec1e1d377c7a2bc741225732d7e} 
+\index{web.c@{web.c}!insertOperation\_Web@{insertOperation\_Web}}
+\index{insertOperation\_Web@{insertOperation\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{insertOperation\_Web()}{insertOperation\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool insert\+Operation\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{job\+ID,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Inserir uma operação no fim de um trabalho. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em job\+ID} & Identificador do trabalho \\
+\hline
+{\em name} & Nome da operação \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00231\ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{jobs_8c_acb39186105e381d629e2db05d66ddbaa}{searchJob}}(\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ jobID))}
+\DoxyCodeLine{00233\ \ \ \ \ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00235\ \ \ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{struct_operation}{Operation}}*\ operation\ =\ \mbox{\hyperlink{lists_8h_ad6bab7302b857085e790a22896eb33c1}{newOperation}}(\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobID,\ \mbox{\hyperlink{lists_8h_ae28c8635f8893bfaa2c1264ef91e5db2}{getNextPosition\_OfJob}}(\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobID),\ name);}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordflow}{if}\ (operation\ ==\ NULL)}
+\DoxyCodeLine{00239\ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00241\ \ \ \ \ \}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{lists_8h_a738597c7756493ff091418a0a283ac25}{insertOperation\_AtStart}}(\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ operation);}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00246\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a19e86547c00ca31a883295449910b53f}\label{web_8c_a19e86547c00ca31a883295449910b53f} 
+\index{web.c@{web.c}!loadData\_Web@{loadData\_Web}}
+\index{loadData\_Web@{loadData\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{loadData\_Web()}{loadData\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool load\+Data\+\_\+\+Web (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{folder }\end{DoxyParamCaption})}
+
+
+
+Carregar todos os dados de uma pasta com ficheiros .csv. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em folder} & Nome da pasta \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{char}\ fileName[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{jobs_8c_abe286178dd018bfd7e5b5ac8b35ebbe4}{cleanJobs}}(\&\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{lists_8h_a45f26339cdb46eda38926b8dd57ea291}{cleanMachines}}(\&\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}});}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{lists_8h_af393d314054cf90675e8f89e78e0c016}{cleanOperations}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}});}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{executions_8c_adef2147549ce8886a536315c4cac8387}{cleanExecutions\_Table}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/jobs.csv"{}},\ folder);}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ =\ \mbox{\hyperlink{jobs_8c_a53a463597ff13ffa2fafc62334af70d7}{readJobs\_Text}}(fileName);}
+\DoxyCodeLine{00043\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/machines.csv"{}},\ folder);}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ =\ \mbox{\hyperlink{lists_8h_a5fc0f1c3e3a5365b16521cd5f9c8528b}{readMachines\_Text}}(fileName);}
+\DoxyCodeLine{00045\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/operations.csv"{}},\ folder);}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}}\ =\ \mbox{\hyperlink{lists_8h_aefc4d28cc8556d9e6bf27b63ba486241}{readOperations\_Text}}(fileName);}
+\DoxyCodeLine{00047\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/executions.csv"{}},\ folder);}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{executions_8c_a08601dd57b85047b805b8c9bd3fd396a}{readExecutions\_AtTable\_Text}}(fileName,\ \mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}});}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}}\ !=\ NULL\ \&\&\ \mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}}\ !=\ NULL;}
+\DoxyCodeLine{00051\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a542d7e447bbc21ac124eba1d6e1dfe30}\label{web_8c_a542d7e447bbc21ac124eba1d6e1dfe30} 
+\index{web.c@{web.c}!saveData\_Web@{saveData\_Web}}
+\index{saveData\_Web@{saveData\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{saveData\_Web()}{saveData\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool save\+Data\+\_\+\+Web (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{folder }\end{DoxyParamCaption})}
+
+
+
+Guardar todos os dados numa pasta com ficheiros .csv, de onde a interface os lê 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em folder} & Nome da pasta \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00060\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{char}\ fileName[\mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}}];}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/jobs.csv"{}},\ folder);}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ saved\ =\ \mbox{\hyperlink{jobs_8c_a9bbb4457591ddd3db7c7c9a4b67524d0}{writeJobs\_Text}}(fileName,\ \mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}});}
+\DoxyCodeLine{00065\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/machines.csv"{}},\ folder);}
+\DoxyCodeLine{00066\ \ \ \ \ saved\ =\ \mbox{\hyperlink{lists_8h_a0f9341943cc7f6cf2c9b90aa5193d793}{writeMachines\_Text}}(fileName,\ \mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}})\ \&\&\ saved;}
+\DoxyCodeLine{00067\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/operations.csv"{}},\ folder);}
+\DoxyCodeLine{00068\ \ \ \ \ saved\ =\ \mbox{\hyperlink{lists_8h_a2406c791c763134d5ffdb757554ecdf6}{writeOperations\_Text}}(fileName,\ \mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}})\ \&\&\ saved;}
+\DoxyCodeLine{00069\ \ \ \ \ snprintf(fileName,\ \mbox{\hyperlink{data-types_8h_af4dd63083e24ffd8dd2c455b355106c0}{FILE\_LINE\_SIZE}},\ \textcolor{stringliteral}{"{}\%s/executions.csv"{}},\ folder);}
+\DoxyCodeLine{00070\ \ \ \ \ saved\ =\ \mbox{\hyperlink{executions_8c_adfa6166b3bf299df4344e5efa2d08a36}{writeExecutions\_AtTable\_Text}}(fileName,\ \mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}})\ \&\&\ saved;}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{return}\ saved;}
+\DoxyCodeLine{00073\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_ac5d795024b2820240c3d31f066782791}\label{web_8c_ac5d795024b2820240c3d31f066782791} 
+\index{web.c@{web.c}!setRuntime\_Web@{setRuntime\_Web}}
+\index{setRuntime\_Web@{setRuntime\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{setRuntime\_Web()}{setRuntime\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool set\+Runtime\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{operation\+ID,  }\item[{int}]{machine\+ID,  }\item[{int}]{runtime }\end{DoxyParamCaption})}
+
+
+
+Definir o tempo que uma máquina demora a fazer uma operação. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em operation\+ID} & Identificador da operação \\
+\hline
+{\em machine\+ID} & Identificador da máquina \\
+\hline
+{\em runtime} & Unidades de tempo (0 se a máquina não consegue fazer a operação) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00295\ \{}
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keywordflow}{if}\ (runtime\ <\ 1)}
+\DoxyCodeLine{00297\ \ \ \ \ \{}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{executions_8c_af32074cf4ae3aede0ed594064a68f768}{deleteExecution\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationID,\ machineID);}
+\DoxyCodeLine{00299\ \ \ \ \ \}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{executions_8c_ade482462e6c9fbe78b9134d1d95f996b}{searchExecution\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationID,\ machineID)\ !=\ NULL)}
+\DoxyCodeLine{00302\ \ \ \ \ \{}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{executions_8c_a81a3464a32ce6443cd325ec8b2c866d4}{updateRuntime\_ByOperation\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ operationID,\ machineID,\ runtime);}
+\DoxyCodeLine{00304\ \ \ \ \ \}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{lists_8h_ae0cd0bb115cef3fff6ed762ec76b66c0}{searchOperation}}(\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ operationID)\ ||\ !\mbox{\hyperlink{lists_8h_abab511c59eca20b8d1960a5a2cad6436}{searchMachine}}(\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ machineID))}
+\DoxyCodeLine{00307\ \ \ \ \ \{}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00309\ \ \ \ \ \}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \ \ \ \ \mbox{\hyperlink{struct_execution}{Execution}}*\ execution\ =\ \mbox{\hyperlink{executions_8c_ae39c2c7c8130a6883f8cbd371e374725}{newExecution}}(operationID,\ machineID,\ runtime);}
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{keywordflow}{if}\ (execution\ ==\ NULL)}
+\DoxyCodeLine{00313\ \ \ \ \ \{}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00315\ \ \ \ \ \}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{executions_8c_a6c9b801e5a5276639bad0c449566b0a3}{insertExecution\_AtTable}}(\mbox{\hyperlink{web_8c_a9cca8a4d7145b6602de842ff0421283f}{executionsTable}},\ execution)\ !=\ NULL;}
+\DoxyCodeLine{00318\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a85e8742668570db228eff0eb4dd7fa76}\label{web_8c_a85e8742668570db228eff0eb4dd7fa76} 
+\index{web.c@{web.c}!updateJob\_Web@{updateJob\_Web}}
+\index{updateJob\_Web@{updateJob\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{updateJob\_Web()}{updateJob\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool update\+Job\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Atualizar o nome de um trabalho. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em id} & Identificador do trabalho \\
+\hline
+{\em name} & Novo nome do trabalho \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00196\ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{jobs_8c_a709b46a17a7daaee9f0eaacc7b970902}{updateJob}}(\&\mbox{\hyperlink{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}{jobs}},\ \textcolor{keywordtype}{id},\ name);}
+\DoxyCodeLine{00198\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a571ff46433e772f7eb929a091dd645e5}\label{web_8c_a571ff46433e772f7eb929a091dd645e5} 
+\index{web.c@{web.c}!updateMachine\_Web@{updateMachine\_Web}}
+\index{updateMachine\_Web@{updateMachine\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{updateMachine\_Web()}{updateMachine\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool update\+Machine\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Atualizar o nome de uma máquina. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em id} & Identificador da máquina \\
+\hline
+{\em name} & Novo nome da máquina \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00148\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lists_8h_ade1c07351de32a5e3265e319fcab94ce}{updateMachine}}(\&\mbox{\hyperlink{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}{machines}},\ \textcolor{keywordtype}{id},\ name);}
+\DoxyCodeLine{00150\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_ab8fd8af70b8c7af855efaea944864d62}\label{web_8c_ab8fd8af70b8c7af855efaea944864d62} 
+\index{web.c@{web.c}!updateOperation\_Position\_Web@{updateOperation\_Position\_Web}}
+\index{updateOperation\_Position\_Web@{updateOperation\_Position\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{updateOperation\_Position\_Web()}{updateOperation\_Position\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool update\+Operation\+\_\+\+Position\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{job\+ID,  }\item[{int}]{x\+Operation\+ID,  }\item[{int}]{y\+Operation\+ID }\end{DoxyParamCaption})}
+
+
+
+Trocar a ordem de duas operações do mesmo trabalho. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em job\+ID} & Identificador do trabalho \\
+\hline
+{\em x\+Operation\+ID} & Identificador de uma operação qualquer X \\
+\hline
+{\em y\+Operation\+ID} & Identificador de uma operação qualquer Y \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00269\ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lists_8h_a029efd25cbcbc8e69b4ba040a9d25556}{updateOperation\_Position}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ jobID,\ xOperationID,\ yOperationID);}
+\DoxyCodeLine{00271\ \}}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a646ab3416c0a3be6e2306d2ff6ec5095}\label{web_8c_a646ab3416c0a3be6e2306d2ff6ec5095} 
+\index{web.c@{web.c}!updateOperation\_Web@{updateOperation\_Web}}
+\index{updateOperation\_Web@{updateOperation\_Web}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{updateOperation\_Web()}{updateOperation\_Web()}}
+{\footnotesize\ttfamily EMSCRIPTEN\+\_\+\+KEEPALIVE bool update\+Operation\+\_\+\+Web (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Atualizar o nome de uma operação. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em id} & Identificador da operação \\
+\hline
+{\em name} & Novo nome da operação \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Booleano para o resultado da função (se funcionou ou não) 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00256\ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lists_8h_ae5d6c97f8c604d3f7ff66a51b0864cc2}{updateOperation\_Name}}(\&\mbox{\hyperlink{web_8c_a141d2a58898a5ea72097da30116580ee}{operations}},\ \textcolor{keywordtype}{id},\ name);}
+\DoxyCodeLine{00258\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Documentação das variáveis}
+\Hypertarget{web_8c_a9cca8a4d7145b6602de842ff0421283f}\label{web_8c_a9cca8a4d7145b6602de842ff0421283f} 
+\index{web.c@{web.c}!executionsTable@{executionsTable}}
+\index{executionsTable@{executionsTable}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{executionsTable}{executionsTable}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_execution_node}{Execution\+Node}}\texorpdfstring{$\ast$}{*} executions\+Table\mbox{[}\mbox{\hyperlink{data-types_8h_abfd8510b1fadf533d685965730e2969b}{HASH\+\_\+\+TABLE\+\_\+\+SIZE}}\mbox{]} = \{ NULL \}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \{\ NULL\ \};}
+
+\end{DoxyCode}
+\Hypertarget{web_8c_a5aba9fa4b62a768af157854c4db1e7ff}\label{web_8c_a5aba9fa4b62a768af157854c4db1e7ff} 
+\index{web.c@{web.c}!jobs@{jobs}}
+\index{jobs@{jobs}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{jobs}{jobs}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_job}{Job}}\texorpdfstring{$\ast$}{*} jobs = NULL}
+
+\Hypertarget{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf}\label{web_8c_a7c589580d7f2357c2e3c5cbec30dcacf} 
+\index{web.c@{web.c}!machines@{machines}}
+\index{machines@{machines}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{machines}{machines}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_machine}{Machine}}\texorpdfstring{$\ast$}{*} machines = NULL}
+
+\Hypertarget{web_8c_a141d2a58898a5ea72097da30116580ee}\label{web_8c_a141d2a58898a5ea72097da30116580ee} 
+\index{web.c@{web.c}!operations@{operations}}
+\index{operations@{operations}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{operations}{operations}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_operation}{Operation}}\texorpdfstring{$\ast$}{*} operations = NULL}
+
+\Hypertarget{web_8c_a7ad917416d63c60b78e7c5996a98803f}\label{web_8c_a7ad917416d63c60b78e7c5996a98803f} 
+\index{web.c@{web.c}!plan@{plan}}
+\index{plan@{plan}!web.c@{web.c}}
+\doxysubsubsection{\texorpdfstring{plan}{plan}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_cell}{Cell}} plan\mbox{[}\mbox{\hyperlink{data-types_8h_ad24db60c59551899be0cf71702a20314}{NUMBER\+\_\+\+MACHINES}}\mbox{]}\mbox{[}\mbox{\hyperlink{data-types_8h_a5320d4457a472d8888ec1905bc0e0a1c}{MAX\+\_\+\+TIME}}\mbox{]}}
+
