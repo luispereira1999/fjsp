@@ -297,499 +297,544 @@ Funções</h2></td></tr>
 <div class="line"><span class="lineno">  203</span>                <span class="comment">// obter todos os dados das execuções numa lista</span></div>
 <div class="line"><span class="lineno">  204</span>                <a class="code hl_struct" href="struct_execution.html">Execution</a>* <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a> = <a class="code hl_function" href="executions_8c.html#acfbe15da2695881716801ae25711322d">getExecutions_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
 <div class="line"><span class="lineno">  205</span> </div>
-<div class="line"><span class="lineno">  206</span>                <span class="comment">// criar o plano de produção</span></div>
-<div class="line"><span class="lineno">  207</span>                <span class="keywordtype">int</span> fullTime = <a class="code hl_function" href="lists_8h.html#a0d8d0ca416ea42d706c53cbbdd7585ea">createPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_define" href="data-types_8h.html#a1f61711f4e2f7c992c9bd5778e3d02dd">PROPOSAL_IMPROVED</a>, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>, NULL, 0);</div>
-<div class="line"><span class="lineno">  208</span>                <span class="keywordtype">int</span> minTime = <a class="code hl_function" href="lists_8h.html#aabfe78f23c11b042265d1d50fb0b74bd">getMinTime_ToCompleteAllJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_function" href="lists_8h.html#ae2486727069c26f3fb2047169aac5df0">countMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>));</div>
-<div class="line"><span class="lineno">  209</span>                <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>);</div>
-<div class="line"><span class="lineno">  210</span> </div>
-<div class="line"><span class="lineno">  211</span>                <span class="keywordflow">if</span> (fullTime == -1)</div>
-<div class="line"><span class="lineno">  212</span>                {</div>
-<div class="line"><span class="lineno">  213</span>                    printf(<span class="stringliteral">&quot;O plano não cabe em %d unidades de tempo e %d máquinas.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a5320d4457a472d8888ec1905bc0e0a1c">MAX_TIME</a>, <a class="code hl_define" href="data-types_8h.html#ad24db60c59551899be0cf71702a20314">NUMBER_MACHINES</a>);</div>
-<div class="line"><span class="lineno">  214</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  215</span>                }</div>
-<div class="line"><span class="lineno">  216</span> </div>
-<div class="line"><span class="lineno">  217</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#ab074cf1a0b599b4206956bc751e29548">displayPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>))</div>
-<div class="line"><span class="lineno">  218</span>                {</div>
-<div class="line"><span class="lineno">  219</span>                    printf(<span class="stringliteral">&quot;Não existem dados para criar um plano.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  220</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  221</span>                }</div>
-<div class="line"><span class="lineno">  222</span> </div>
-<div class="line"><span class="lineno">  223</span>                printf(<span class="stringliteral">&quot;Tempo total do plano: %d (mínimo teórico: %d)\n&quot;</span>, fullTime, minTime);</div>
-<div class="line"><span class="lineno">  224</span> </div>
-<div class="line"><span class="lineno">  225</span>                <span class="comment">// obter as células do plano, ordenadas por máquina</span></div>
-<div class="line"><span class="lineno">  226</span>                <a class="code hl_struct" href="struct_file_cell.html">FileCell</a>* cells = <a class="code hl_function" href="lists_8h.html#ab1e0858531fe4b32081edfb3697bc33c">getCellsToExport</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>);</div>
-<div class="line"><span class="lineno">  227</span>                cells = <a class="code hl_function" href="lists_8h.html#a6c13b4baff07a85895982bd1ff921181">sortFileCells_ByMachine</a>(cells);</div>
-<div class="line"><span class="lineno">  228</span> </div>
-<div class="line"><span class="lineno">  229</span>                <span class="comment">// exportar plano para ficheiro .csv</span></div>
-<div class="line"><span class="lineno">  230</span>                <span class="keywordtype">bool</span> exported = <a class="code hl_function" href="lists_8h.html#a28dc49645fb301ffe57e6ffe4910314b">exportPlan</a>(<a class="code hl_define" href="data-types_8h.html#a545550cbf83abfc8fba0c2e55b547cf0">PLAN_FILENAME_TEXT</a>, cells);</div>
-<div class="line"><span class="lineno">  231</span>                <a class="code hl_function" href="lists_8h.html#afbcb86057f4b2df8e6775ab8a57eaeb0">cleanFileCells</a>(&amp;cells);</div>
-<div class="line"><span class="lineno">  232</span> </div>
-<div class="line"><span class="lineno">  233</span>                <span class="keywordflow">if</span> (!exported)</div>
-<div class="line"><span class="lineno">  234</span>                {</div>
-<div class="line"><span class="lineno">  235</span>                    printf(<span class="stringliteral">&quot;Não foi possível exportar o plano.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  236</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  237</span>                }</div>
-<div class="line"><span class="lineno">  238</span> </div>
-<div class="line"><span class="lineno">  239</span>                printf(<span class="stringliteral">&quot;Plano escalonado e exportado com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  240</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  241</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  242</span> </div>
-<div class="line"><span class="lineno">  243</span>            <span class="keywordflow">case</span> 6:</div>
-<div class="line"><span class="lineno">  244</span><span class="preprocessor">#pragma region opção 6: inserir uma máquina</span></div>
-<div class="line"><span class="lineno">  245</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 6. Inserir uma máquina\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  246</span> </div>
-<div class="line"><span class="lineno">  247</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  248</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
-<div class="line"><span class="lineno">  249</span>                {</div>
-<div class="line"><span class="lineno">  250</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  251</span>                }</div>
-<div class="line"><span class="lineno">  252</span> </div>
-<div class="line"><span class="lineno">  253</span>                <span class="keywordtype">char</span> newMachineName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  254</span>                printf(<span class="stringliteral">&quot;Introduza o nome da nova máquina: &quot;</span>);</div>
-<div class="line"><span class="lineno">  255</span>                fgets(newMachineName, <span class="keyword">sizeof</span>(newMachineName), stdin);</div>
-<div class="line"><span class="lineno">  256</span> </div>
-<div class="line"><span class="lineno">  257</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newMachineName); <span class="comment">// remover a nova linha do final da string</span></div>
-<div class="line"><span class="lineno">  258</span> </div>
-<div class="line"><span class="lineno">  259</span>                <a class="code hl_struct" href="struct_machine.html">Machine</a>* machine = <a class="code hl_function" href="lists_8h.html#a784ccb51b353cc6f03f3610661666e3e">newMachine</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, newMachineName);</div>
-<div class="line"><span class="lineno">  260</span>                <span class="keywordflow">if</span> (machine == NULL)</div>
-<div class="line"><span class="lineno">  261</span>                {</div>
-<div class="line"><span class="lineno">  262</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a máquina.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  263</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  264</span>                }</div>
-<div class="line"><span class="lineno">  265</span> </div>
-<div class="line"><span class="lineno">  266</span>                <a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a> = <a class="code hl_function" href="lists_8h.html#a09fd34b09b768439c306f071a29aba75">insertMachine_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machine);</div>
-<div class="line"><span class="lineno">  267</span>                printf(<span class="stringliteral">&quot;Máquina adicionada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  268</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  269</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  270</span> </div>
-<div class="line"><span class="lineno">  271</span>            <span class="keywordflow">case</span> 7:</div>
-<div class="line"><span class="lineno">  272</span><span class="preprocessor">#pragma region opção 7: atualizar nome de uma máquina</span></div>
-<div class="line"><span class="lineno">  273</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 7. Atualizar nome de uma máquina\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  274</span> </div>
-<div class="line"><span class="lineno">  275</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  276</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
-<div class="line"><span class="lineno">  277</span>                {</div>
-<div class="line"><span class="lineno">  278</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  279</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  280</span>                }</div>
-<div class="line"><span class="lineno">  281</span> </div>
-<div class="line"><span class="lineno">  282</span>                <span class="keywordtype">int</span> machineIdToUpdate;</div>
-<div class="line"><span class="lineno">  283</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina a ser atualizada: &quot;</span>);</div>
-<div class="line"><span class="lineno">  284</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToUpdate);</div>
-<div class="line"><span class="lineno">  285</span> </div>
-<div class="line"><span class="lineno">  286</span>                <span class="keywordtype">char</span> updatedMachineName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  287</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da máquina: &quot;</span>);</div>
-<div class="line"><span class="lineno">  288</span>                fgets(updatedMachineName, <span class="keyword">sizeof</span>(updatedMachineName), stdin);</div>
-<div class="line"><span class="lineno">  289</span> </div>
-<div class="line"><span class="lineno">  290</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedMachineName);</div>
+<div class="line"><span class="lineno">  206</span>                <span class="comment">// criar os planos das quatro propostas noutra matriz, para comparar os tempos sem perder o plano atual</span></div>
+<div class="line"><span class="lineno">  207</span>                <a class="code hl_struct" href="struct_cell.html">Cell</a> proposalPlan[<a class="code hl_define" href="data-types_8h.html#ad24db60c59551899be0cf71702a20314">NUMBER_MACHINES</a>][<a class="code hl_define" href="data-types_8h.html#a5320d4457a472d8888ec1905bc0e0a1c">MAX_TIME</a>];</div>
+<div class="line"><span class="lineno">  208</span>                <span class="keyword">const</span> <span class="keywordtype">char</span>* proposalNames[] = { <span class="stringliteral">&quot;Produto a produto&quot;</span>, <span class="stringliteral">&quot;Sempre a mais rápida&quot;</span>, <span class="stringliteral">&quot;Primeiro os demorados&quot;</span>, <span class="stringliteral">&quot;Por tentativas&quot;</span> };</div>
+<div class="line"><span class="lineno">  209</span>                <span class="keywordtype">int</span> proposalTime = 0;</div>
+<div class="line"><span class="lineno">  210</span>                <span class="keywordtype">int</span> numberOfPlans = 0;</div>
+<div class="line"><span class="lineno">  211</span> </div>
+<div class="line"><span class="lineno">  212</span>                printf(<span class="stringliteral">&quot;Planos:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  213</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code hl_define" href="data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc">PROPOSAL_BY_JOB</a>; i &lt;= <a class="code hl_define" href="data-types_8h.html#a1f61711f4e2f7c992c9bd5778e3d02dd">PROPOSAL_IMPROVED</a>; i++)</div>
+<div class="line"><span class="lineno">  214</span>                {</div>
+<div class="line"><span class="lineno">  215</span>                    proposalTime = <a class="code hl_function" href="lists_8h.html#a0d8d0ca416ea42d706c53cbbdd7585ea">createPlan</a>(proposalPlan, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, i, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>, NULL, 0);</div>
+<div class="line"><span class="lineno">  216</span>                    <span class="keywordflow">if</span> (proposalTime == 0) <span class="comment">// se não houver operações para planear</span></div>
+<div class="line"><span class="lineno">  217</span>                    {</div>
+<div class="line"><span class="lineno">  218</span>                        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  219</span>                    }</div>
+<div class="line"><span class="lineno">  220</span> </div>
+<div class="line"><span class="lineno">  221</span>                    <span class="keywordflow">if</span> (proposalTime == -1)</div>
+<div class="line"><span class="lineno">  222</span>                    {</div>
+<div class="line"><span class="lineno">  223</span>                        printf(<span class="stringliteral">&quot;%d -&gt; %s: não cabe no plano\n&quot;</span>, i, proposalNames[i - 1]);</div>
+<div class="line"><span class="lineno">  224</span>                        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  225</span>                    }</div>
+<div class="line"><span class="lineno">  226</span> </div>
+<div class="line"><span class="lineno">  227</span>                    printf(<span class="stringliteral">&quot;%d -&gt; %s: %d horas\n&quot;</span>, i, proposalNames[i - 1], proposalTime);</div>
+<div class="line"><span class="lineno">  228</span>                    numberOfPlans++;</div>
+<div class="line"><span class="lineno">  229</span>                }</div>
+<div class="line"><span class="lineno">  230</span> </div>
+<div class="line"><span class="lineno">  231</span>                <span class="keywordflow">if</span> (proposalTime == 0)</div>
+<div class="line"><span class="lineno">  232</span>                {</div>
+<div class="line"><span class="lineno">  233</span>                    printf(<span class="stringliteral">&quot;Não existem dados para criar um plano.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  234</span>                    <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>);</div>
+<div class="line"><span class="lineno">  235</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  236</span>                }</div>
+<div class="line"><span class="lineno">  237</span> </div>
+<div class="line"><span class="lineno">  238</span>                <span class="keywordflow">if</span> (numberOfPlans == 0)</div>
+<div class="line"><span class="lineno">  239</span>                {</div>
+<div class="line"><span class="lineno">  240</span>                    printf(<span class="stringliteral">&quot;O plano não cabe em %d unidades de tempo e %d máquinas.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a5320d4457a472d8888ec1905bc0e0a1c">MAX_TIME</a>, <a class="code hl_define" href="data-types_8h.html#ad24db60c59551899be0cf71702a20314">NUMBER_MACHINES</a>);</div>
+<div class="line"><span class="lineno">  241</span>                    <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>);</div>
+<div class="line"><span class="lineno">  242</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  243</span>                }</div>
+<div class="line"><span class="lineno">  244</span> </div>
+<div class="line"><span class="lineno">  245</span>                <span class="keywordtype">int</span> proposalToExport;</div>
+<div class="line"><span class="lineno">  246</span>                printf(<span class="stringliteral">&quot;Escolha o plano a guardar: &quot;</span>);</div>
+<div class="line"><span class="lineno">  247</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;proposalToExport);</div>
+<div class="line"><span class="lineno">  248</span> </div>
+<div class="line"><span class="lineno">  249</span>                <span class="keywordflow">if</span> (proposalToExport &lt; PROPOSAL_BY_JOB || proposalToExport &gt; <a class="code hl_define" href="data-types_8h.html#a1f61711f4e2f7c992c9bd5778e3d02dd">PROPOSAL_IMPROVED</a>)</div>
+<div class="line"><span class="lineno">  250</span>                {</div>
+<div class="line"><span class="lineno">  251</span>                    printf(<span class="stringliteral">&quot;Esse plano não existe. Nenhum plano foi guardado.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  252</span>                    <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>);</div>
+<div class="line"><span class="lineno">  253</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  254</span>                }</div>
+<div class="line"><span class="lineno">  255</span> </div>
+<div class="line"><span class="lineno">  256</span>                <span class="comment">// criar o plano de produção escolhido</span></div>
+<div class="line"><span class="lineno">  257</span>                <span class="keywordtype">int</span> fullTime = <a class="code hl_function" href="lists_8h.html#a0d8d0ca416ea42d706c53cbbdd7585ea">createPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, proposalToExport, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>, NULL, 0);</div>
+<div class="line"><span class="lineno">  258</span>                <span class="keywordtype">int</span> minTime = <a class="code hl_function" href="lists_8h.html#aabfe78f23c11b042265d1d50fb0b74bd">getMinTime_ToCompleteAllJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, <a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>, <a class="code hl_function" href="lists_8h.html#ae2486727069c26f3fb2047169aac5df0">countMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>));</div>
+<div class="line"><span class="lineno">  259</span>                <a class="code hl_function" href="executions_8c.html#ac06d72b282989d623c4740cd13c74342">cleanExecutions_List</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a>);</div>
+<div class="line"><span class="lineno">  260</span> </div>
+<div class="line"><span class="lineno">  261</span>                <span class="keywordflow">if</span> (fullTime == -1)</div>
+<div class="line"><span class="lineno">  262</span>                {</div>
+<div class="line"><span class="lineno">  263</span>                    printf(<span class="stringliteral">&quot;O plano não cabe em %d unidades de tempo e %d máquinas.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a5320d4457a472d8888ec1905bc0e0a1c">MAX_TIME</a>, <a class="code hl_define" href="data-types_8h.html#ad24db60c59551899be0cf71702a20314">NUMBER_MACHINES</a>);</div>
+<div class="line"><span class="lineno">  264</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  265</span>                }</div>
+<div class="line"><span class="lineno">  266</span> </div>
+<div class="line"><span class="lineno">  267</span>                <a class="code hl_function" href="lists_8h.html#ab074cf1a0b599b4206956bc751e29548">displayPlan</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>);</div>
+<div class="line"><span class="lineno">  268</span>                printf(<span class="stringliteral">&quot;Tempo total do plano: %d (mínimo teórico: %d)\n&quot;</span>, fullTime, minTime);</div>
+<div class="line"><span class="lineno">  269</span> </div>
+<div class="line"><span class="lineno">  270</span>                <span class="comment">// obter as células do plano, ordenadas por máquina</span></div>
+<div class="line"><span class="lineno">  271</span>                <a class="code hl_struct" href="struct_file_cell.html">FileCell</a>* cells = <a class="code hl_function" href="lists_8h.html#ab1e0858531fe4b32081edfb3697bc33c">getCellsToExport</a>(<a class="code hl_variable" href="data-types_8h.html#a7ad917416d63c60b78e7c5996a98803f">plan</a>);</div>
+<div class="line"><span class="lineno">  272</span>                cells = <a class="code hl_function" href="lists_8h.html#a6c13b4baff07a85895982bd1ff921181">sortFileCells_ByMachine</a>(cells);</div>
+<div class="line"><span class="lineno">  273</span> </div>
+<div class="line"><span class="lineno">  274</span>                <span class="comment">// exportar plano para ficheiro .csv</span></div>
+<div class="line"><span class="lineno">  275</span>                <span class="keywordtype">bool</span> exported = <a class="code hl_function" href="lists_8h.html#a28dc49645fb301ffe57e6ffe4910314b">exportPlan</a>(<a class="code hl_define" href="data-types_8h.html#a545550cbf83abfc8fba0c2e55b547cf0">PLAN_FILENAME_TEXT</a>, cells);</div>
+<div class="line"><span class="lineno">  276</span>                <a class="code hl_function" href="lists_8h.html#afbcb86057f4b2df8e6775ab8a57eaeb0">cleanFileCells</a>(&amp;cells);</div>
+<div class="line"><span class="lineno">  277</span> </div>
+<div class="line"><span class="lineno">  278</span>                <span class="keywordflow">if</span> (!exported)</div>
+<div class="line"><span class="lineno">  279</span>                {</div>
+<div class="line"><span class="lineno">  280</span>                    printf(<span class="stringliteral">&quot;Não foi possível exportar o plano.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  281</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  282</span>                }</div>
+<div class="line"><span class="lineno">  283</span> </div>
+<div class="line"><span class="lineno">  284</span>                printf(<span class="stringliteral">&quot;Plano escalonado e exportado com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  285</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  286</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  287</span> </div>
+<div class="line"><span class="lineno">  288</span>            <span class="keywordflow">case</span> 6:</div>
+<div class="line"><span class="lineno">  289</span><span class="preprocessor">#pragma region opção 6: inserir uma máquina</span></div>
+<div class="line"><span class="lineno">  290</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 6. Inserir uma máquina\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  291</span> </div>
-<div class="line"><span class="lineno">  292</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#ade1c07351de32a5e3265e319fcab94ce">updateMachine</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToUpdate, updatedMachineName))</div>
-<div class="line"><span class="lineno">  293</span>                {</div>
-<div class="line"><span class="lineno">  294</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a máquina.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  295</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  292</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  293</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
+<div class="line"><span class="lineno">  294</span>                {</div>
+<div class="line"><span class="lineno">  295</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  296</span>                }</div>
 <div class="line"><span class="lineno">  297</span> </div>
-<div class="line"><span class="lineno">  298</span>                printf(<span class="stringliteral">&quot;Máquina atualizada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  299</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  300</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  298</span>                <span class="keywordtype">char</span> newMachineName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  299</span>                printf(<span class="stringliteral">&quot;Introduza o nome da nova máquina: &quot;</span>);</div>
+<div class="line"><span class="lineno">  300</span>                fgets(newMachineName, <span class="keyword">sizeof</span>(newMachineName), stdin);</div>
 <div class="line"><span class="lineno">  301</span> </div>
-<div class="line"><span class="lineno">  302</span>            <span class="keywordflow">case</span> 8:</div>
-<div class="line"><span class="lineno">  303</span><span class="preprocessor">#pragma region opção 8: remover uma máquina</span></div>
-<div class="line"><span class="lineno">  304</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 8. Remover uma máquina\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  305</span> </div>
-<div class="line"><span class="lineno">  306</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  307</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
-<div class="line"><span class="lineno">  308</span>                {</div>
-<div class="line"><span class="lineno">  309</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  310</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  311</span>                }</div>
-<div class="line"><span class="lineno">  312</span> </div>
-<div class="line"><span class="lineno">  313</span>                <span class="keywordtype">int</span> machineIdToDelete;</div>
-<div class="line"><span class="lineno">  314</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina a ser removida: &quot;</span>);</div>
-<div class="line"><span class="lineno">  315</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToDelete);</div>
-<div class="line"><span class="lineno">  316</span> </div>
-<div class="line"><span class="lineno">  317</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa6997cb1c7d73d024259a778a2f1ac73">deleteMachine</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToDelete))</div>
-<div class="line"><span class="lineno">  318</span>                {</div>
-<div class="line"><span class="lineno">  319</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a máquina.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  320</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  321</span>                }</div>
-<div class="line"><span class="lineno">  322</span> </div>
-<div class="line"><span class="lineno">  323</span>                printf(<span class="stringliteral">&quot;Máquina removida com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  324</span> </div>
-<div class="line"><span class="lineno">  325</span>                <span class="comment">// remover todas as execuções de operações associadas à máquina</span></div>
-<div class="line"><span class="lineno">  326</span>                <a class="code hl_function" href="executions_8c.html#a29435d054205ffb9c6db28f4d5a8f982">deleteExecutions_ByMachine_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, machineIdToDelete);</div>
-<div class="line"><span class="lineno">  327</span>                printf(<span class="stringliteral">&quot;Execuções de operações associadas à máquina removidas com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  328</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  329</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  302</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newMachineName); <span class="comment">// remover a nova linha do final da string</span></div>
+<div class="line"><span class="lineno">  303</span> </div>
+<div class="line"><span class="lineno">  304</span>                <a class="code hl_struct" href="struct_machine.html">Machine</a>* machine = <a class="code hl_function" href="lists_8h.html#a784ccb51b353cc6f03f3610661666e3e">newMachine</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, newMachineName);</div>
+<div class="line"><span class="lineno">  305</span>                <span class="keywordflow">if</span> (machine == NULL)</div>
+<div class="line"><span class="lineno">  306</span>                {</div>
+<div class="line"><span class="lineno">  307</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a máquina.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  308</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  309</span>                }</div>
+<div class="line"><span class="lineno">  310</span> </div>
+<div class="line"><span class="lineno">  311</span>                <a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a> = <a class="code hl_function" href="lists_8h.html#a09fd34b09b768439c306f071a29aba75">insertMachine_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machine);</div>
+<div class="line"><span class="lineno">  312</span>                printf(<span class="stringliteral">&quot;Máquina adicionada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  313</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  314</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  315</span> </div>
+<div class="line"><span class="lineno">  316</span>            <span class="keywordflow">case</span> 7:</div>
+<div class="line"><span class="lineno">  317</span><span class="preprocessor">#pragma region opção 7: atualizar nome de uma máquina</span></div>
+<div class="line"><span class="lineno">  318</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 7. Atualizar nome de uma máquina\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  319</span> </div>
+<div class="line"><span class="lineno">  320</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  321</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
+<div class="line"><span class="lineno">  322</span>                {</div>
+<div class="line"><span class="lineno">  323</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  324</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  325</span>                }</div>
+<div class="line"><span class="lineno">  326</span> </div>
+<div class="line"><span class="lineno">  327</span>                <span class="keywordtype">int</span> machineIdToUpdate;</div>
+<div class="line"><span class="lineno">  328</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina a ser atualizada: &quot;</span>);</div>
+<div class="line"><span class="lineno">  329</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToUpdate);</div>
 <div class="line"><span class="lineno">  330</span> </div>
-<div class="line"><span class="lineno">  331</span>            <span class="keywordflow">case</span> 9:</div>
-<div class="line"><span class="lineno">  332</span><span class="preprocessor">#pragma region opção 9: inserir uma tarefa</span></div>
-<div class="line"><span class="lineno">  333</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 9. Inserir uma tarefa\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  331</span>                <span class="keywordtype">char</span> updatedMachineName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  332</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da máquina: &quot;</span>);</div>
+<div class="line"><span class="lineno">  333</span>                fgets(updatedMachineName, <span class="keyword">sizeof</span>(updatedMachineName), stdin);</div>
 <div class="line"><span class="lineno">  334</span> </div>
-<div class="line"><span class="lineno">  335</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  336</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
-<div class="line"><span class="lineno">  337</span>                {</div>
-<div class="line"><span class="lineno">  338</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  339</span>                }</div>
-<div class="line"><span class="lineno">  340</span> </div>
-<div class="line"><span class="lineno">  341</span>                <span class="keywordtype">char</span> newJobName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  342</span>                printf(<span class="stringliteral">&quot;Introduza o nome da nova tarefa: &quot;</span>);</div>
-<div class="line"><span class="lineno">  343</span>                fgets(newJobName, <span class="keyword">sizeof</span>(newJobName), stdin);</div>
-<div class="line"><span class="lineno">  344</span> </div>
-<div class="line"><span class="lineno">  345</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newJobName);</div>
+<div class="line"><span class="lineno">  335</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedMachineName);</div>
+<div class="line"><span class="lineno">  336</span> </div>
+<div class="line"><span class="lineno">  337</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#ade1c07351de32a5e3265e319fcab94ce">updateMachine</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToUpdate, updatedMachineName))</div>
+<div class="line"><span class="lineno">  338</span>                {</div>
+<div class="line"><span class="lineno">  339</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a máquina.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  340</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  341</span>                }</div>
+<div class="line"><span class="lineno">  342</span> </div>
+<div class="line"><span class="lineno">  343</span>                printf(<span class="stringliteral">&quot;Máquina atualizada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  344</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  345</span>                <span class="keywordflow">break</span>;</div>
 <div class="line"><span class="lineno">  346</span> </div>
-<div class="line"><span class="lineno">  347</span>                <a class="code hl_struct" href="struct_job.html">Job</a>* job = <a class="code hl_function" href="jobs_8c.html#acb9f42cd21203870e4dde91b6c363c4e">newJob</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, newJobName);</div>
-<div class="line"><span class="lineno">  348</span>                <span class="keywordflow">if</span> (job == NULL)</div>
-<div class="line"><span class="lineno">  349</span>                {</div>
-<div class="line"><span class="lineno">  350</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a tarefa.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  351</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  352</span>                }</div>
-<div class="line"><span class="lineno">  353</span> </div>
-<div class="line"><span class="lineno">  354</span>                <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> = <a class="code hl_function" href="jobs_8c.html#aa8b6bc212b95408dfcdf536979b40d9c">insertJob_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, job);</div>
-<div class="line"><span class="lineno">  355</span>                printf(<span class="stringliteral">&quot;Tarefa adicionada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  356</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  357</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  358</span> </div>
-<div class="line"><span class="lineno">  359</span>            <span class="keywordflow">case</span> 10:</div>
-<div class="line"><span class="lineno">  360</span><span class="preprocessor">#pragma region opção 10: atualizar nome de uma tarefa</span></div>
-<div class="line"><span class="lineno">  361</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 10. Atualizar nome de uma tarefa\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  362</span> </div>
-<div class="line"><span class="lineno">  363</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  364</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
-<div class="line"><span class="lineno">  365</span>                {</div>
-<div class="line"><span class="lineno">  366</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  367</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  368</span>                }</div>
+<div class="line"><span class="lineno">  347</span>            <span class="keywordflow">case</span> 8:</div>
+<div class="line"><span class="lineno">  348</span><span class="preprocessor">#pragma region opção 8: remover uma máquina</span></div>
+<div class="line"><span class="lineno">  349</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 8. Remover uma máquina\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  350</span> </div>
+<div class="line"><span class="lineno">  351</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  352</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
+<div class="line"><span class="lineno">  353</span>                {</div>
+<div class="line"><span class="lineno">  354</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  355</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  356</span>                }</div>
+<div class="line"><span class="lineno">  357</span> </div>
+<div class="line"><span class="lineno">  358</span>                <span class="keywordtype">int</span> machineIdToDelete;</div>
+<div class="line"><span class="lineno">  359</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina a ser removida: &quot;</span>);</div>
+<div class="line"><span class="lineno">  360</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToDelete);</div>
+<div class="line"><span class="lineno">  361</span> </div>
+<div class="line"><span class="lineno">  362</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa6997cb1c7d73d024259a778a2f1ac73">deleteMachine</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToDelete))</div>
+<div class="line"><span class="lineno">  363</span>                {</div>
+<div class="line"><span class="lineno">  364</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a máquina.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  365</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  366</span>                }</div>
+<div class="line"><span class="lineno">  367</span> </div>
+<div class="line"><span class="lineno">  368</span>                printf(<span class="stringliteral">&quot;Máquina removida com sucesso!\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  369</span> </div>
-<div class="line"><span class="lineno">  370</span>                <span class="keywordtype">int</span> jobIdToUpdate;</div>
-<div class="line"><span class="lineno">  371</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa a ser atualizado: &quot;</span>);</div>
-<div class="line"><span class="lineno">  372</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToUpdate);</div>
-<div class="line"><span class="lineno">  373</span> </div>
-<div class="line"><span class="lineno">  374</span>                <span class="keywordtype">char</span> updatedJobName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  375</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da tarefa: &quot;</span>);</div>
-<div class="line"><span class="lineno">  376</span>                fgets(updatedJobName, <span class="keyword">sizeof</span>(updatedJobName), stdin);</div>
-<div class="line"><span class="lineno">  377</span> </div>
-<div class="line"><span class="lineno">  378</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedJobName);</div>
+<div class="line"><span class="lineno">  370</span>                <span class="comment">// remover todas as execuções de operações associadas à máquina</span></div>
+<div class="line"><span class="lineno">  371</span>                <a class="code hl_function" href="executions_8c.html#a29435d054205ffb9c6db28f4d5a8f982">deleteExecutions_ByMachine_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, machineIdToDelete);</div>
+<div class="line"><span class="lineno">  372</span>                printf(<span class="stringliteral">&quot;Execuções de operações associadas à máquina removidas com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  373</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  374</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  375</span> </div>
+<div class="line"><span class="lineno">  376</span>            <span class="keywordflow">case</span> 9:</div>
+<div class="line"><span class="lineno">  377</span><span class="preprocessor">#pragma region opção 9: inserir uma tarefa</span></div>
+<div class="line"><span class="lineno">  378</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 9. Inserir uma tarefa\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  379</span> </div>
-<div class="line"><span class="lineno">  380</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a709b46a17a7daaee9f0eaacc7b970902">updateJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToUpdate, updatedJobName))</div>
-<div class="line"><span class="lineno">  381</span>                {</div>
-<div class="line"><span class="lineno">  382</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a tarefa.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  383</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  380</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  381</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
+<div class="line"><span class="lineno">  382</span>                {</div>
+<div class="line"><span class="lineno">  383</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  384</span>                }</div>
 <div class="line"><span class="lineno">  385</span> </div>
-<div class="line"><span class="lineno">  386</span>                printf(<span class="stringliteral">&quot;Tarefa atualizada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  387</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  388</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  386</span>                <span class="keywordtype">char</span> newJobName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  387</span>                printf(<span class="stringliteral">&quot;Introduza o nome da nova tarefa: &quot;</span>);</div>
+<div class="line"><span class="lineno">  388</span>                fgets(newJobName, <span class="keyword">sizeof</span>(newJobName), stdin);</div>
 <div class="line"><span class="lineno">  389</span> </div>
-<div class="line"><span class="lineno">  390</span>            <span class="keywordflow">case</span> 11:</div>
-<div class="line"><span class="lineno">  391</span><span class="preprocessor">#pragma region opção 11: remover uma tarefa</span></div>
-<div class="line"><span class="lineno">  392</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 11. Remover uma tarefa\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  393</span> </div>
-<div class="line"><span class="lineno">  394</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  395</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
-<div class="line"><span class="lineno">  396</span>                {</div>
-<div class="line"><span class="lineno">  397</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  398</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  399</span>                }</div>
-<div class="line"><span class="lineno">  400</span> </div>
-<div class="line"><span class="lineno">  401</span>                <span class="keywordtype">int</span> jobIdToDelete;</div>
-<div class="line"><span class="lineno">  402</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa a ser removida: &quot;</span>);</div>
-<div class="line"><span class="lineno">  403</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToDelete);</div>
-<div class="line"><span class="lineno">  404</span> </div>
-<div class="line"><span class="lineno">  405</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a8d4225cfa9cf5f57e0b73bdfd456e7d6">deleteJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToDelete))</div>
-<div class="line"><span class="lineno">  406</span>                {</div>
-<div class="line"><span class="lineno">  407</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a tarefa.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  408</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  409</span>                }</div>
-<div class="line"><span class="lineno">  410</span> </div>
-<div class="line"><span class="lineno">  411</span>                printf(<span class="stringliteral">&quot;Tarefa removida com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  412</span> </div>
-<div class="line"><span class="lineno">  413</span>                <span class="keywordtype">int</span> operationDeletedID = 0;</div>
+<div class="line"><span class="lineno">  390</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newJobName);</div>
+<div class="line"><span class="lineno">  391</span> </div>
+<div class="line"><span class="lineno">  392</span>                <a class="code hl_struct" href="struct_job.html">Job</a>* job = <a class="code hl_function" href="jobs_8c.html#acb9f42cd21203870e4dde91b6c363c4e">newJob</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, newJobName);</div>
+<div class="line"><span class="lineno">  393</span>                <span class="keywordflow">if</span> (job == NULL)</div>
+<div class="line"><span class="lineno">  394</span>                {</div>
+<div class="line"><span class="lineno">  395</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a tarefa.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  396</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  397</span>                }</div>
+<div class="line"><span class="lineno">  398</span> </div>
+<div class="line"><span class="lineno">  399</span>                <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a> = <a class="code hl_function" href="jobs_8c.html#aa8b6bc212b95408dfcdf536979b40d9c">insertJob_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, job);</div>
+<div class="line"><span class="lineno">  400</span>                printf(<span class="stringliteral">&quot;Tarefa adicionada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  401</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  402</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  403</span> </div>
+<div class="line"><span class="lineno">  404</span>            <span class="keywordflow">case</span> 10:</div>
+<div class="line"><span class="lineno">  405</span><span class="preprocessor">#pragma region opção 10: atualizar nome de uma tarefa</span></div>
+<div class="line"><span class="lineno">  406</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 10. Atualizar nome de uma tarefa\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  407</span> </div>
+<div class="line"><span class="lineno">  408</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  409</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
+<div class="line"><span class="lineno">  410</span>                {</div>
+<div class="line"><span class="lineno">  411</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  412</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  413</span>                }</div>
 <div class="line"><span class="lineno">  414</span> </div>
-<div class="line"><span class="lineno">  415</span>                <span class="keywordflow">do</span></div>
-<div class="line"><span class="lineno">  416</span>                {</div>
-<div class="line"><span class="lineno">  417</span>                    <span class="comment">// remover as operações associadas à tarefa</span></div>
-<div class="line"><span class="lineno">  418</span>                    operationDeletedID = <a class="code hl_function" href="lists_8h.html#afa1e7d5692821777099e539d194bd3a2">deleteOperation_ByJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToDelete);</div>
-<div class="line"><span class="lineno">  419</span> </div>
-<div class="line"><span class="lineno">  420</span>                    <span class="comment">// remover as execuções de operações associadas a cada operação</span></div>
-<div class="line"><span class="lineno">  421</span>                    <a class="code hl_function" href="executions_8c.html#aa9b19f4ac19e88e3aa588ae21cc4c11f">deleteExecutions_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationDeletedID);</div>
-<div class="line"><span class="lineno">  422</span>                } <span class="keywordflow">while</span> (operationDeletedID != -1);</div>
-<div class="line"><span class="lineno">  423</span> </div>
-<div class="line"><span class="lineno">  424</span>                printf(<span class="stringliteral">&quot;Operações associadas à tarefa removidas com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  425</span>                printf(<span class="stringliteral">&quot;Execuções de Operações associadas à operação removidas com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  426</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  427</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  428</span> </div>
-<div class="line"><span class="lineno">  429</span>            <span class="keywordflow">case</span> 12:</div>
-<div class="line"><span class="lineno">  430</span><span class="preprocessor">#pragma region opção 12: inserir uma operação</span></div>
-<div class="line"><span class="lineno">  431</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 12. Inserir uma operação\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  432</span> </div>
-<div class="line"><span class="lineno">  433</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  434</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
-<div class="line"><span class="lineno">  435</span>                {</div>
-<div class="line"><span class="lineno">  436</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  437</span>                }</div>
+<div class="line"><span class="lineno">  415</span>                <span class="keywordtype">int</span> jobIdToUpdate;</div>
+<div class="line"><span class="lineno">  416</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa a ser atualizado: &quot;</span>);</div>
+<div class="line"><span class="lineno">  417</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToUpdate);</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span>                <span class="keywordtype">char</span> updatedJobName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  420</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da tarefa: &quot;</span>);</div>
+<div class="line"><span class="lineno">  421</span>                fgets(updatedJobName, <span class="keyword">sizeof</span>(updatedJobName), stdin);</div>
+<div class="line"><span class="lineno">  422</span> </div>
+<div class="line"><span class="lineno">  423</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedJobName);</div>
+<div class="line"><span class="lineno">  424</span> </div>
+<div class="line"><span class="lineno">  425</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a709b46a17a7daaee9f0eaacc7b970902">updateJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToUpdate, updatedJobName))</div>
+<div class="line"><span class="lineno">  426</span>                {</div>
+<div class="line"><span class="lineno">  427</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a tarefa.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  428</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  429</span>                }</div>
+<div class="line"><span class="lineno">  430</span> </div>
+<div class="line"><span class="lineno">  431</span>                printf(<span class="stringliteral">&quot;Tarefa atualizada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  432</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  433</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  434</span> </div>
+<div class="line"><span class="lineno">  435</span>            <span class="keywordflow">case</span> 11:</div>
+<div class="line"><span class="lineno">  436</span><span class="preprocessor">#pragma region opção 11: remover uma tarefa</span></div>
+<div class="line"><span class="lineno">  437</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 11. Remover uma tarefa\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  438</span> </div>
 <div class="line"><span class="lineno">  439</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  440</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
 <div class="line"><span class="lineno">  441</span>                {</div>
 <div class="line"><span class="lineno">  442</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  443</span>                }</div>
-<div class="line"><span class="lineno">  444</span> </div>
-<div class="line"><span class="lineno">  445</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  446</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
-<div class="line"><span class="lineno">  447</span>                {</div>
-<div class="line"><span class="lineno">  448</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  449</span>                }</div>
-<div class="line"><span class="lineno">  450</span> </div>
-<div class="line"><span class="lineno">  451</span>                printf(<span class="stringliteral">&quot;Execuções de Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  452</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#abe6834a2be75b22fc1a593753608a024">displayExecutions_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>))</div>
-<div class="line"><span class="lineno">  453</span>                {</div>
-<div class="line"><span class="lineno">  454</span>                    printf(<span class="stringliteral">&quot;Não existem execuções de operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  455</span>                }</div>
-<div class="line"><span class="lineno">  456</span> </div>
-<div class="line"><span class="lineno">  457</span>                <span class="keywordtype">int</span> jobIdToInsertOperation;</div>
-<div class="line"><span class="lineno">  458</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa à qual deseja adicionar a operação: &quot;</span>);</div>
-<div class="line"><span class="lineno">  459</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToInsertOperation);</div>
-<div class="line"><span class="lineno">  460</span> </div>
-<div class="line"><span class="lineno">  461</span>                <span class="keywordtype">int</span> positionToInsertOperation;</div>
-<div class="line"><span class="lineno">  462</span>                printf(<span class="stringliteral">&quot;Introduza a ordem de execução da operação dentro da tarefa: &quot;</span>);</div>
-<div class="line"><span class="lineno">  463</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;positionToInsertOperation);</div>
+<div class="line"><span class="lineno">  443</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  444</span>                }</div>
+<div class="line"><span class="lineno">  445</span> </div>
+<div class="line"><span class="lineno">  446</span>                <span class="keywordtype">int</span> jobIdToDelete;</div>
+<div class="line"><span class="lineno">  447</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa a ser removida: &quot;</span>);</div>
+<div class="line"><span class="lineno">  448</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToDelete);</div>
+<div class="line"><span class="lineno">  449</span> </div>
+<div class="line"><span class="lineno">  450</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a8d4225cfa9cf5f57e0b73bdfd456e7d6">deleteJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToDelete))</div>
+<div class="line"><span class="lineno">  451</span>                {</div>
+<div class="line"><span class="lineno">  452</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a tarefa.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  453</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  454</span>                }</div>
+<div class="line"><span class="lineno">  455</span> </div>
+<div class="line"><span class="lineno">  456</span>                printf(<span class="stringliteral">&quot;Tarefa removida com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  457</span> </div>
+<div class="line"><span class="lineno">  458</span>                <span class="keywordtype">int</span> operationDeletedID = 0;</div>
+<div class="line"><span class="lineno">  459</span> </div>
+<div class="line"><span class="lineno">  460</span>                <span class="keywordflow">do</span></div>
+<div class="line"><span class="lineno">  461</span>                {</div>
+<div class="line"><span class="lineno">  462</span>                    <span class="comment">// remover as operações associadas à tarefa</span></div>
+<div class="line"><span class="lineno">  463</span>                    operationDeletedID = <a class="code hl_function" href="lists_8h.html#afa1e7d5692821777099e539d194bd3a2">deleteOperation_ByJob</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToDelete);</div>
 <div class="line"><span class="lineno">  464</span> </div>
-<div class="line"><span class="lineno">  465</span>                <span class="keywordtype">char</span> newOperationName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  466</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da operação: &quot;</span>);</div>
-<div class="line"><span class="lineno">  467</span>                fgets(newOperationName, <span class="keyword">sizeof</span>(newOperationName), stdin);</div>
+<div class="line"><span class="lineno">  465</span>                    <span class="comment">// remover as execuções de operações associadas a cada operação</span></div>
+<div class="line"><span class="lineno">  466</span>                    <a class="code hl_function" href="executions_8c.html#aa9b19f4ac19e88e3aa588ae21cc4c11f">deleteExecutions_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationDeletedID);</div>
+<div class="line"><span class="lineno">  467</span>                } <span class="keywordflow">while</span> (operationDeletedID != -1);</div>
 <div class="line"><span class="lineno">  468</span> </div>
-<div class="line"><span class="lineno">  469</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newOperationName);</div>
-<div class="line"><span class="lineno">  470</span> </div>
-<div class="line"><span class="lineno">  471</span>                <span class="keywordtype">int</span> machineIdToInsertOperation;</div>
-<div class="line"><span class="lineno">  472</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina onde a operação será realizada: &quot;</span>);</div>
-<div class="line"><span class="lineno">  473</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToInsertOperation);</div>
-<div class="line"><span class="lineno">  474</span> </div>
-<div class="line"><span class="lineno">  475</span>                <span class="keywordtype">int</span> runtimeToInsertExecution;</div>
-<div class="line"><span class="lineno">  476</span>                printf(<span class="stringliteral">&quot;Introduza o tempo de execução associada à execução da operação: &quot;</span>);</div>
-<div class="line"><span class="lineno">  477</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;runtimeToInsertExecution);</div>
-<div class="line"><span class="lineno">  478</span> </div>
-<div class="line"><span class="lineno">  479</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#acb39186105e381d629e2db05d66ddbaa">searchJob</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToInsertOperation) || !<a class="code hl_function" href="lists_8h.html#abab511c59eca20b8d1960a5a2cad6436">searchMachine</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToInsertOperation)</div>
-<div class="line"><span class="lineno">  480</span>                    || positionToInsertOperation &lt; 1 || runtimeToInsertExecution &lt; 1)</div>
-<div class="line"><span class="lineno">  481</span>                {</div>
-<div class="line"><span class="lineno">  482</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a operação. A tarefa e a máquina têm de existir, e a ordem e o tempo têm de ser maiores que 0.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  483</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  484</span>                }</div>
-<div class="line"><span class="lineno">  485</span> </div>
-<div class="line"><span class="lineno">  486</span>                <a class="code hl_struct" href="struct_operation.html">Operation</a>* operation = <a class="code hl_function" href="lists_8h.html#ad6bab7302b857085e790a22896eb33c1">newOperation</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToInsertOperation, positionToInsertOperation, newOperationName);</div>
-<div class="line"><span class="lineno">  487</span>                <span class="keywordflow">if</span> (operation == NULL)</div>
-<div class="line"><span class="lineno">  488</span>                {</div>
-<div class="line"><span class="lineno">  489</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  490</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  491</span>                }</div>
-<div class="line"><span class="lineno">  492</span> </div>
-<div class="line"><span class="lineno">  493</span>                <span class="comment">// inserir nova operação</span></div>
-<div class="line"><span class="lineno">  494</span>                <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a> = <a class="code hl_function" href="lists_8h.html#a738597c7756493ff091418a0a283ac25">insertOperation_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operation);</div>
-<div class="line"><span class="lineno">  495</span>                printf(<span class="stringliteral">&quot;Operação adicionada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  496</span> </div>
-<div class="line"><span class="lineno">  497</span>                <a class="code hl_struct" href="struct_execution.html">Execution</a>* execution = <a class="code hl_function" href="executions_8c.html#ae39c2c7c8130a6883f8cbd371e374725">newExecution</a>(operation-&gt;<a class="code hl_variable" href="struct_operation.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, machineIdToInsertOperation, runtimeToInsertExecution);</div>
-<div class="line"><span class="lineno">  498</span>                <span class="keywordflow">if</span> (execution == NULL)</div>
-<div class="line"><span class="lineno">  499</span>                {</div>
-<div class="line"><span class="lineno">  500</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a execução de operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  501</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  502</span>                }</div>
-<div class="line"><span class="lineno">  503</span> </div>
-<div class="line"><span class="lineno">  504</span>                <span class="comment">// inserir nova execução de uma operação</span></div>
-<div class="line"><span class="lineno">  505</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="executions_8c.html#a6c9b801e5a5276639bad0c449566b0a3">insertExecution_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, execution) == NULL)</div>
-<div class="line"><span class="lineno">  506</span>                {</div>
-<div class="line"><span class="lineno">  507</span>                    free(execution);</div>
-<div class="line"><span class="lineno">  508</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a execução de operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  509</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  510</span>                }</div>
-<div class="line"><span class="lineno">  511</span> </div>
-<div class="line"><span class="lineno">  512</span>                printf(<span class="stringliteral">&quot;Execução de operação adicionada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  513</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  514</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  469</span>                printf(<span class="stringliteral">&quot;Operações associadas à tarefa removidas com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  470</span>                printf(<span class="stringliteral">&quot;Execuções de Operações associadas à operação removidas com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  471</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  472</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  473</span> </div>
+<div class="line"><span class="lineno">  474</span>            <span class="keywordflow">case</span> 12:</div>
+<div class="line"><span class="lineno">  475</span><span class="preprocessor">#pragma region opção 12: inserir uma operação</span></div>
+<div class="line"><span class="lineno">  476</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 12. Inserir uma operação\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  477</span> </div>
+<div class="line"><span class="lineno">  478</span>                printf(<span class="stringliteral">&quot;Máquinas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  479</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#aa54244730868e6e7083ed3035581e01a">displayMachines</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>))</div>
+<div class="line"><span class="lineno">  480</span>                {</div>
+<div class="line"><span class="lineno">  481</span>                    printf(<span class="stringliteral">&quot;Não existem máquinas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  482</span>                }</div>
+<div class="line"><span class="lineno">  483</span> </div>
+<div class="line"><span class="lineno">  484</span>                printf(<span class="stringliteral">&quot;Tarefas:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  485</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#a91295985e34799e3cea579e2fe66d0a8">displayJobs</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>))</div>
+<div class="line"><span class="lineno">  486</span>                {</div>
+<div class="line"><span class="lineno">  487</span>                    printf(<span class="stringliteral">&quot;Não existem tarefas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  488</span>                }</div>
+<div class="line"><span class="lineno">  489</span> </div>
+<div class="line"><span class="lineno">  490</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  491</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
+<div class="line"><span class="lineno">  492</span>                {</div>
+<div class="line"><span class="lineno">  493</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  494</span>                }</div>
+<div class="line"><span class="lineno">  495</span> </div>
+<div class="line"><span class="lineno">  496</span>                printf(<span class="stringliteral">&quot;Execuções de Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  497</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#abe6834a2be75b22fc1a593753608a024">displayExecutions_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>))</div>
+<div class="line"><span class="lineno">  498</span>                {</div>
+<div class="line"><span class="lineno">  499</span>                    printf(<span class="stringliteral">&quot;Não existem execuções de operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  500</span>                }</div>
+<div class="line"><span class="lineno">  501</span> </div>
+<div class="line"><span class="lineno">  502</span>                <span class="keywordtype">int</span> jobIdToInsertOperation;</div>
+<div class="line"><span class="lineno">  503</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa à qual deseja adicionar a operação: &quot;</span>);</div>
+<div class="line"><span class="lineno">  504</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToInsertOperation);</div>
+<div class="line"><span class="lineno">  505</span> </div>
+<div class="line"><span class="lineno">  506</span>                <span class="keywordtype">int</span> positionToInsertOperation;</div>
+<div class="line"><span class="lineno">  507</span>                printf(<span class="stringliteral">&quot;Introduza a ordem de execução da operação dentro da tarefa: &quot;</span>);</div>
+<div class="line"><span class="lineno">  508</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;positionToInsertOperation);</div>
+<div class="line"><span class="lineno">  509</span> </div>
+<div class="line"><span class="lineno">  510</span>                <span class="keywordtype">char</span> newOperationName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  511</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da operação: &quot;</span>);</div>
+<div class="line"><span class="lineno">  512</span>                fgets(newOperationName, <span class="keyword">sizeof</span>(newOperationName), stdin);</div>
+<div class="line"><span class="lineno">  513</span> </div>
+<div class="line"><span class="lineno">  514</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(newOperationName);</div>
 <div class="line"><span class="lineno">  515</span> </div>
-<div class="line"><span class="lineno">  516</span>            <span class="keywordflow">case</span> 13:</div>
-<div class="line"><span class="lineno">  517</span><span class="preprocessor">#pragma region opção 13: atualizar nome de uma operação</span></div>
-<div class="line"><span class="lineno">  518</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 13. Atualizar nome de uma operação\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  516</span>                <span class="keywordtype">int</span> machineIdToInsertOperation;</div>
+<div class="line"><span class="lineno">  517</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina onde a operação será realizada: &quot;</span>);</div>
+<div class="line"><span class="lineno">  518</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToInsertOperation);</div>
 <div class="line"><span class="lineno">  519</span> </div>
-<div class="line"><span class="lineno">  520</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  521</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
-<div class="line"><span class="lineno">  522</span>                {</div>
-<div class="line"><span class="lineno">  523</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  524</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  525</span>                }</div>
-<div class="line"><span class="lineno">  526</span> </div>
-<div class="line"><span class="lineno">  527</span>                <span class="keywordtype">int</span> operationIdToUpdate;</div>
-<div class="line"><span class="lineno">  528</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação a ser atualizada: &quot;</span>);</div>
-<div class="line"><span class="lineno">  529</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToUpdate);</div>
+<div class="line"><span class="lineno">  520</span>                <span class="keywordtype">int</span> runtimeToInsertExecution;</div>
+<div class="line"><span class="lineno">  521</span>                printf(<span class="stringliteral">&quot;Introduza o tempo de execução associada à execução da operação: &quot;</span>);</div>
+<div class="line"><span class="lineno">  522</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;runtimeToInsertExecution);</div>
+<div class="line"><span class="lineno">  523</span> </div>
+<div class="line"><span class="lineno">  524</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="jobs_8c.html#acb39186105e381d629e2db05d66ddbaa">searchJob</a>(<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>, jobIdToInsertOperation) || !<a class="code hl_function" href="lists_8h.html#abab511c59eca20b8d1960a5a2cad6436">searchMachine</a>(<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>, machineIdToInsertOperation)</div>
+<div class="line"><span class="lineno">  525</span>                    || positionToInsertOperation &lt; 1 || runtimeToInsertExecution &lt; 1)</div>
+<div class="line"><span class="lineno">  526</span>                {</div>
+<div class="line"><span class="lineno">  527</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a operação. A tarefa e a máquina têm de existir, e a ordem e o tempo têm de ser maiores que 0.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  528</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  529</span>                }</div>
 <div class="line"><span class="lineno">  530</span> </div>
-<div class="line"><span class="lineno">  531</span>                <span class="keywordtype">char</span> updatedOperationName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
-<div class="line"><span class="lineno">  532</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da operação: &quot;</span>);</div>
-<div class="line"><span class="lineno">  533</span>                fgets(updatedOperationName, <span class="keyword">sizeof</span>(updatedOperationName), stdin);</div>
-<div class="line"><span class="lineno">  534</span> </div>
-<div class="line"><span class="lineno">  535</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedOperationName);</div>
-<div class="line"><span class="lineno">  536</span> </div>
-<div class="line"><span class="lineno">  537</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#ae5d6c97f8c604d3f7ff66a51b0864cc2">updateOperation_Name</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operationIdToUpdate, updatedOperationName))</div>
-<div class="line"><span class="lineno">  538</span>                {</div>
-<div class="line"><span class="lineno">  539</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  540</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  541</span>                }</div>
-<div class="line"><span class="lineno">  542</span> </div>
-<div class="line"><span class="lineno">  543</span>                printf(<span class="stringliteral">&quot;Operação atualizada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  544</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  545</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  546</span> </div>
-<div class="line"><span class="lineno">  547</span>            <span class="keywordflow">case</span> 14:</div>
-<div class="line"><span class="lineno">  548</span><span class="preprocessor">#pragma region opção 14: atualizar tempo de uma execução de operação</span></div>
-<div class="line"><span class="lineno">  549</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 14. Atualizar tempo de uma execução de operação\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  550</span> </div>
-<div class="line"><span class="lineno">  551</span>                printf(<span class="stringliteral">&quot;Execuções de Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  552</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#abe6834a2be75b22fc1a593753608a024">displayExecutions_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>))</div>
-<div class="line"><span class="lineno">  553</span>                {</div>
-<div class="line"><span class="lineno">  554</span>                    printf(<span class="stringliteral">&quot;Não existem execuções de operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  531</span>                <a class="code hl_struct" href="struct_operation.html">Operation</a>* operation = <a class="code hl_function" href="lists_8h.html#ad6bab7302b857085e790a22896eb33c1">newOperation</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToInsertOperation, positionToInsertOperation, newOperationName);</div>
+<div class="line"><span class="lineno">  532</span>                <span class="keywordflow">if</span> (operation == NULL)</div>
+<div class="line"><span class="lineno">  533</span>                {</div>
+<div class="line"><span class="lineno">  534</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  535</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  536</span>                }</div>
+<div class="line"><span class="lineno">  537</span> </div>
+<div class="line"><span class="lineno">  538</span>                <span class="comment">// inserir nova operação</span></div>
+<div class="line"><span class="lineno">  539</span>                <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a> = <a class="code hl_function" href="lists_8h.html#a738597c7756493ff091418a0a283ac25">insertOperation_AtStart</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operation);</div>
+<div class="line"><span class="lineno">  540</span>                printf(<span class="stringliteral">&quot;Operação adicionada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  541</span> </div>
+<div class="line"><span class="lineno">  542</span>                <a class="code hl_struct" href="struct_execution.html">Execution</a>* execution = <a class="code hl_function" href="executions_8c.html#ae39c2c7c8130a6883f8cbd371e374725">newExecution</a>(operation-&gt;<a class="code hl_variable" href="struct_operation.html#a0be948f2b8f4cdb1a8527811a08ecfd5">operationID</a>, machineIdToInsertOperation, runtimeToInsertExecution);</div>
+<div class="line"><span class="lineno">  543</span>                <span class="keywordflow">if</span> (execution == NULL)</div>
+<div class="line"><span class="lineno">  544</span>                {</div>
+<div class="line"><span class="lineno">  545</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a execução de operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  546</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  547</span>                }</div>
+<div class="line"><span class="lineno">  548</span> </div>
+<div class="line"><span class="lineno">  549</span>                <span class="comment">// inserir nova execução de uma operação</span></div>
+<div class="line"><span class="lineno">  550</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="executions_8c.html#a6c9b801e5a5276639bad0c449566b0a3">insertExecution_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, execution) == NULL)</div>
+<div class="line"><span class="lineno">  551</span>                {</div>
+<div class="line"><span class="lineno">  552</span>                    free(execution);</div>
+<div class="line"><span class="lineno">  553</span>                    printf(<span class="stringliteral">&quot;Não foi possível adicionar a execução de operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  554</span>                    <span class="keywordflow">break</span>;</div>
 <div class="line"><span class="lineno">  555</span>                }</div>
 <div class="line"><span class="lineno">  556</span> </div>
-<div class="line"><span class="lineno">  557</span>                <span class="keywordtype">int</span> operationIdToUpdateRuntime;</div>
-<div class="line"><span class="lineno">  558</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação: &quot;</span>);</div>
-<div class="line"><span class="lineno">  559</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToUpdateRuntime);</div>
+<div class="line"><span class="lineno">  557</span>                printf(<span class="stringliteral">&quot;Execução de operação adicionada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  558</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  559</span>                <span class="keywordflow">break</span>;</div>
 <div class="line"><span class="lineno">  560</span> </div>
-<div class="line"><span class="lineno">  561</span>                <span class="keywordtype">int</span> machineIdToUpdateRuntime;</div>
-<div class="line"><span class="lineno">  562</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina: &quot;</span>);</div>
-<div class="line"><span class="lineno">  563</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToUpdateRuntime);</div>
+<div class="line"><span class="lineno">  561</span>            <span class="keywordflow">case</span> 13:</div>
+<div class="line"><span class="lineno">  562</span><span class="preprocessor">#pragma region opção 13: atualizar nome de uma operação</span></div>
+<div class="line"><span class="lineno">  563</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 13. Atualizar nome de uma operação\n&quot;</span>);</div>
 <div class="line"><span class="lineno">  564</span> </div>
-<div class="line"><span class="lineno">  565</span>                <span class="keywordtype">int</span> runtimeToUpdateRuntime;</div>
-<div class="line"><span class="lineno">  566</span>                printf(<span class="stringliteral">&quot;Introduza o novo tempo de execução: &quot;</span>);</div>
-<div class="line"><span class="lineno">  567</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;runtimeToUpdateRuntime);</div>
-<div class="line"><span class="lineno">  568</span> </div>
-<div class="line"><span class="lineno">  569</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#a81a3464a32ce6443cd325ec8b2c866d4">updateRuntime_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationIdToUpdateRuntime, machineIdToUpdateRuntime, runtimeToUpdateRuntime))</div>
-<div class="line"><span class="lineno">  570</span>                {</div>
-<div class="line"><span class="lineno">  571</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a execução de operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  572</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  573</span>                }</div>
-<div class="line"><span class="lineno">  574</span> </div>
-<div class="line"><span class="lineno">  575</span>                printf(<span class="stringliteral">&quot;Execução de operação atualizada com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  576</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  577</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  578</span> </div>
-<div class="line"><span class="lineno">  579</span>            <span class="keywordflow">case</span> 15:</div>
-<div class="line"><span class="lineno">  580</span><span class="preprocessor">#pragma region opção 15: trocar ordem de 2 operações</span></div>
-<div class="line"><span class="lineno">  581</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 15. Trocar ordem de 2 operações\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  582</span> </div>
-<div class="line"><span class="lineno">  583</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  584</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
-<div class="line"><span class="lineno">  585</span>                {</div>
-<div class="line"><span class="lineno">  586</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  587</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  588</span>                }</div>
-<div class="line"><span class="lineno">  589</span> </div>
-<div class="line"><span class="lineno">  590</span>                <span class="keywordtype">int</span> jobIdToUpdatePositions;</div>
-<div class="line"><span class="lineno">  591</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa que as posições fazem parte: &quot;</span>);</div>
-<div class="line"><span class="lineno">  592</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToUpdatePositions);</div>
-<div class="line"><span class="lineno">  593</span> </div>
-<div class="line"><span class="lineno">  594</span>                <span class="keywordtype">int</span> operation1IdToUpdate;</div>
-<div class="line"><span class="lineno">  595</span>                printf(<span class="stringliteral">&quot;Introduza o ID da 1º operação para trocar: &quot;</span>);</div>
-<div class="line"><span class="lineno">  596</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operation1IdToUpdate);</div>
-<div class="line"><span class="lineno">  597</span> </div>
-<div class="line"><span class="lineno">  598</span>                <span class="keywordtype">int</span> operation2IdToUpdate;</div>
-<div class="line"><span class="lineno">  599</span>                printf(<span class="stringliteral">&quot;Introduza o ID da 2º operação para trocar: &quot;</span>);</div>
-<div class="line"><span class="lineno">  600</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operation2IdToUpdate);</div>
+<div class="line"><span class="lineno">  565</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  566</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
+<div class="line"><span class="lineno">  567</span>                {</div>
+<div class="line"><span class="lineno">  568</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  569</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  570</span>                }</div>
+<div class="line"><span class="lineno">  571</span> </div>
+<div class="line"><span class="lineno">  572</span>                <span class="keywordtype">int</span> operationIdToUpdate;</div>
+<div class="line"><span class="lineno">  573</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação a ser atualizada: &quot;</span>);</div>
+<div class="line"><span class="lineno">  574</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToUpdate);</div>
+<div class="line"><span class="lineno">  575</span> </div>
+<div class="line"><span class="lineno">  576</span>                <span class="keywordtype">char</span> updatedOperationName[<a class="code hl_define" href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a>];</div>
+<div class="line"><span class="lineno">  577</span>                printf(<span class="stringliteral">&quot;Introduza o novo nome da operação: &quot;</span>);</div>
+<div class="line"><span class="lineno">  578</span>                fgets(updatedOperationName, <span class="keyword">sizeof</span>(updatedOperationName), stdin);</div>
+<div class="line"><span class="lineno">  579</span> </div>
+<div class="line"><span class="lineno">  580</span>                <a class="code hl_function" href="utils_8c.html#abc792263c95d9886c7479faeb632a3bd">removeNewLine</a>(updatedOperationName);</div>
+<div class="line"><span class="lineno">  581</span> </div>
+<div class="line"><span class="lineno">  582</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#ae5d6c97f8c604d3f7ff66a51b0864cc2">updateOperation_Name</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operationIdToUpdate, updatedOperationName))</div>
+<div class="line"><span class="lineno">  583</span>                {</div>
+<div class="line"><span class="lineno">  584</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  585</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  586</span>                }</div>
+<div class="line"><span class="lineno">  587</span> </div>
+<div class="line"><span class="lineno">  588</span>                printf(<span class="stringliteral">&quot;Operação atualizada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  589</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  590</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  591</span> </div>
+<div class="line"><span class="lineno">  592</span>            <span class="keywordflow">case</span> 14:</div>
+<div class="line"><span class="lineno">  593</span><span class="preprocessor">#pragma region opção 14: atualizar tempo de uma execução de operação</span></div>
+<div class="line"><span class="lineno">  594</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 14. Atualizar tempo de uma execução de operação\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  595</span> </div>
+<div class="line"><span class="lineno">  596</span>                printf(<span class="stringliteral">&quot;Execuções de Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  597</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#abe6834a2be75b22fc1a593753608a024">displayExecutions_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>))</div>
+<div class="line"><span class="lineno">  598</span>                {</div>
+<div class="line"><span class="lineno">  599</span>                    printf(<span class="stringliteral">&quot;Não existem execuções de operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  600</span>                }</div>
 <div class="line"><span class="lineno">  601</span> </div>
-<div class="line"><span class="lineno">  602</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a029efd25cbcbc8e69b4ba040a9d25556">updateOperation_Position</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToUpdatePositions, operation1IdToUpdate, operation2IdToUpdate))</div>
-<div class="line"><span class="lineno">  603</span>                {</div>
-<div class="line"><span class="lineno">  604</span>                    printf(<span class="stringliteral">&quot;Não foi possível trocar a ordem das operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  605</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  606</span>                }</div>
-<div class="line"><span class="lineno">  607</span> </div>
-<div class="line"><span class="lineno">  608</span>                printf(<span class="stringliteral">&quot;Ordem das operações trocadas com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  609</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  610</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  611</span> </div>
-<div class="line"><span class="lineno">  612</span>            <span class="keywordflow">case</span> 16:</div>
-<div class="line"><span class="lineno">  613</span><span class="preprocessor">#pragma region opção 16: remover uma operação</span></div>
-<div class="line"><span class="lineno">  614</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 16. Remover uma operação\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  615</span> </div>
-<div class="line"><span class="lineno">  616</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  617</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
-<div class="line"><span class="lineno">  618</span>                {</div>
-<div class="line"><span class="lineno">  619</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  620</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  621</span>                }</div>
-<div class="line"><span class="lineno">  622</span> </div>
-<div class="line"><span class="lineno">  623</span>                <span class="keywordtype">int</span> operationIdToDelete;</div>
-<div class="line"><span class="lineno">  624</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação a ser removida: &quot;</span>);</div>
-<div class="line"><span class="lineno">  625</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToDelete);</div>
-<div class="line"><span class="lineno">  626</span> </div>
-<div class="line"><span class="lineno">  627</span>                <span class="comment">// remover operação</span></div>
-<div class="line"><span class="lineno">  628</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a8ed3a9796e2dbcd41a50758c882ba170">deleteOperation</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operationIdToDelete))</div>
-<div class="line"><span class="lineno">  629</span>                {</div>
-<div class="line"><span class="lineno">  630</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  631</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  632</span>                }</div>
-<div class="line"><span class="lineno">  633</span> </div>
-<div class="line"><span class="lineno">  634</span>                printf(<span class="stringliteral">&quot;Operação removida com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  635</span> </div>
-<div class="line"><span class="lineno">  636</span>                <span class="comment">// remover execuções de operações associadas à operação</span></div>
-<div class="line"><span class="lineno">  637</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#aa9b19f4ac19e88e3aa588ae21cc4c11f">deleteExecutions_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationIdToDelete))</div>
-<div class="line"><span class="lineno">  638</span>                {</div>
-<div class="line"><span class="lineno">  639</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover as execuções de operações associadas à operação.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  640</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  641</span>                }</div>
+<div class="line"><span class="lineno">  602</span>                <span class="keywordtype">int</span> operationIdToUpdateRuntime;</div>
+<div class="line"><span class="lineno">  603</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação: &quot;</span>);</div>
+<div class="line"><span class="lineno">  604</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToUpdateRuntime);</div>
+<div class="line"><span class="lineno">  605</span> </div>
+<div class="line"><span class="lineno">  606</span>                <span class="keywordtype">int</span> machineIdToUpdateRuntime;</div>
+<div class="line"><span class="lineno">  607</span>                printf(<span class="stringliteral">&quot;Introduza o ID da máquina: &quot;</span>);</div>
+<div class="line"><span class="lineno">  608</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;machineIdToUpdateRuntime);</div>
+<div class="line"><span class="lineno">  609</span> </div>
+<div class="line"><span class="lineno">  610</span>                <span class="keywordtype">int</span> runtimeToUpdateRuntime;</div>
+<div class="line"><span class="lineno">  611</span>                printf(<span class="stringliteral">&quot;Introduza o novo tempo de execução: &quot;</span>);</div>
+<div class="line"><span class="lineno">  612</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;runtimeToUpdateRuntime);</div>
+<div class="line"><span class="lineno">  613</span> </div>
+<div class="line"><span class="lineno">  614</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#a81a3464a32ce6443cd325ec8b2c866d4">updateRuntime_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationIdToUpdateRuntime, machineIdToUpdateRuntime, runtimeToUpdateRuntime))</div>
+<div class="line"><span class="lineno">  615</span>                {</div>
+<div class="line"><span class="lineno">  616</span>                    printf(<span class="stringliteral">&quot;Não foi possível atualizar a execução de operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  617</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  618</span>                }</div>
+<div class="line"><span class="lineno">  619</span> </div>
+<div class="line"><span class="lineno">  620</span>                printf(<span class="stringliteral">&quot;Execução de operação atualizada com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  621</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  622</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  623</span> </div>
+<div class="line"><span class="lineno">  624</span>            <span class="keywordflow">case</span> 15:</div>
+<div class="line"><span class="lineno">  625</span><span class="preprocessor">#pragma region opção 15: trocar ordem de 2 operações</span></div>
+<div class="line"><span class="lineno">  626</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 15. Trocar ordem de 2 operações\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  627</span> </div>
+<div class="line"><span class="lineno">  628</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  629</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
+<div class="line"><span class="lineno">  630</span>                {</div>
+<div class="line"><span class="lineno">  631</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  632</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  633</span>                }</div>
+<div class="line"><span class="lineno">  634</span> </div>
+<div class="line"><span class="lineno">  635</span>                <span class="keywordtype">int</span> jobIdToUpdatePositions;</div>
+<div class="line"><span class="lineno">  636</span>                printf(<span class="stringliteral">&quot;Introduza o ID da tarefa que as posições fazem parte: &quot;</span>);</div>
+<div class="line"><span class="lineno">  637</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;jobIdToUpdatePositions);</div>
+<div class="line"><span class="lineno">  638</span> </div>
+<div class="line"><span class="lineno">  639</span>                <span class="keywordtype">int</span> operation1IdToUpdate;</div>
+<div class="line"><span class="lineno">  640</span>                printf(<span class="stringliteral">&quot;Introduza o ID da 1º operação para trocar: &quot;</span>);</div>
+<div class="line"><span class="lineno">  641</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operation1IdToUpdate);</div>
 <div class="line"><span class="lineno">  642</span> </div>
-<div class="line"><span class="lineno">  643</span>                printf(<span class="stringliteral">&quot;Execuções de operações associadas à operação removidas com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  644</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  645</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  643</span>                <span class="keywordtype">int</span> operation2IdToUpdate;</div>
+<div class="line"><span class="lineno">  644</span>                printf(<span class="stringliteral">&quot;Introduza o ID da 2º operação para trocar: &quot;</span>);</div>
+<div class="line"><span class="lineno">  645</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operation2IdToUpdate);</div>
 <div class="line"><span class="lineno">  646</span> </div>
-<div class="line"><span class="lineno">  647</span>            <span class="keywordflow">case</span> 17:</div>
-<div class="line"><span class="lineno">  648</span><span class="preprocessor">#pragma region opção 17: guardar dados</span></div>
-<div class="line"><span class="lineno">  649</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 17. Guardar dados\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  650</span> </div>
-<div class="line"><span class="lineno">  651</span>                <span class="comment">// guardar os dados em ficheiros .csv</span></div>
-<div class="line"><span class="lineno">  652</span>                <a class="code hl_function" href="jobs_8c.html#a9bbb4457591ddd3db7c7c9a4b67524d0">writeJobs_Text</a>(<a class="code hl_define" href="data-types_8h.html#a92d724b49f4c5f6f087396e833e95411">JOBS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
-<div class="line"><span class="lineno">  653</span>                <a class="code hl_function" href="lists_8h.html#a0f9341943cc7f6cf2c9b90aa5193d793">writeMachines_Text</a>(<a class="code hl_define" href="data-types_8h.html#a0cee344c6f8f2c5f0f1c953ae30ad79c">MACHINES_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
-<div class="line"><span class="lineno">  654</span>                <a class="code hl_function" href="lists_8h.html#a2406c791c763134d5ffdb757554ecdf6">writeOperations_Text</a>(<a class="code hl_define" href="data-types_8h.html#ae8a4c9c1d13c9e3db4d2238ef43be113">OPERATIONS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
-<div class="line"><span class="lineno">  655</span>                <a class="code hl_function" href="executions_8c.html#adfa6166b3bf299df4344e5efa2d08a36">writeExecutions_AtTable_Text</a>(<a class="code hl_define" href="data-types_8h.html#a0778c62b500b00edb448466ddcd06d13">EXECUTIONS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
+<div class="line"><span class="lineno">  647</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a029efd25cbcbc8e69b4ba040a9d25556">updateOperation_Position</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, jobIdToUpdatePositions, operation1IdToUpdate, operation2IdToUpdate))</div>
+<div class="line"><span class="lineno">  648</span>                {</div>
+<div class="line"><span class="lineno">  649</span>                    printf(<span class="stringliteral">&quot;Não foi possível trocar a ordem das operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  650</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  651</span>                }</div>
+<div class="line"><span class="lineno">  652</span> </div>
+<div class="line"><span class="lineno">  653</span>                printf(<span class="stringliteral">&quot;Ordem das operações trocadas com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  654</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  655</span>                <span class="keywordflow">break</span>;</div>
 <div class="line"><span class="lineno">  656</span> </div>
-<div class="line"><span class="lineno">  657</span>                <span class="comment">// guardar os dados em ficheiros binários</span></div>
-<div class="line"><span class="lineno">  658</span>                <span class="comment">//writeJobs_Binary(JOBS_FILENAME_BINARY, jobs);</span></div>
-<div class="line"><span class="lineno">  659</span>                <span class="comment">//writeMachines_Binary(MACHINES_FILENAME_BINARY, machines);</span></div>
-<div class="line"><span class="lineno">  660</span>                <span class="comment">//writeOperations_Binary(OPERATIONS_FILENAME_BINARY, operations);</span></div>
-<div class="line"><span class="lineno">  661</span>                <span class="comment">//writeExecutions_AtTable_Binary(EXECUTIONS_FILENAME_BINARY, executionsTable);</span></div>
-<div class="line"><span class="lineno">  662</span> </div>
-<div class="line"><span class="lineno">  663</span>                printf(<span class="stringliteral">&quot;Dados guardados com sucesso!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  664</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  665</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  666</span> </div>
-<div class="line"><span class="lineno">  667</span>            <span class="keywordflow">case</span> 18:</div>
-<div class="line"><span class="lineno">  668</span><span class="preprocessor">#pragma region opção 18: sobre</span></div>
-<div class="line"><span class="lineno">  669</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 18. Sobre\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  670</span> </div>
-<div class="line"><span class="lineno">  671</span>                printf(<span class="stringliteral">&quot;Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de vários produtos numa fábrica, que envolve várias operações e a utilização de várias máquinas.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  672</span>                printf(<span class="stringliteral">&quot;Neste contexto, uma tarefa (trabalho) refere-se à produção de um produto e uma operação a cada um dos passos dessa produção, feitos por ordem e cada um numa das máquinas capazes de o executar.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  673</span>                printf(<span class="stringliteral">&quot;A proposta começa pelas tarefas a que falta mais tempo, dá cada operação à máquina que a acaba mais cedo e, no fim, testa até %d trocas para encurtar o plano.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>);</div>
-<div class="line"><span class="lineno">  674</span>                printf(<span class="stringliteral">&quot;Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, da Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais do Instituto Politécnico do Cávado e do Ave, entre 14 e 31 de março de 2022, no 2º semestre do 1º ano. Revisto em 2026, quando ganhou também uma interface web.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  675</span><span class="preprocessor">#pragma endregion</span></div>
-<div class="line"><span class="lineno">  676</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  677</span> </div>
-<div class="line"><span class="lineno">  678</span>            <span class="keywordflow">case</span> 0:</div>
-<div class="line"><span class="lineno">  679</span>                printf(<span class="stringliteral">&quot;Até à próxima!\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  680</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  681</span> </div>
-<div class="line"><span class="lineno">  682</span>            <span class="keywordflow">default</span>:</div>
-<div class="line"><span class="lineno">  683</span>                printf(<span class="stringliteral">&quot;Opção inválida. Tente novamente.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  684</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  685</span>            }</div>
-<div class="line"><span class="lineno">  686</span>        }</div>
+<div class="line"><span class="lineno">  657</span>            <span class="keywordflow">case</span> 16:</div>
+<div class="line"><span class="lineno">  658</span><span class="preprocessor">#pragma region opção 16: remover uma operação</span></div>
+<div class="line"><span class="lineno">  659</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 16. Remover uma operação\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  660</span> </div>
+<div class="line"><span class="lineno">  661</span>                printf(<span class="stringliteral">&quot;Operações:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  662</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a1cac0b2d491be7953af600a2b434cc56">displayOperations</a>(<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>))</div>
+<div class="line"><span class="lineno">  663</span>                {</div>
+<div class="line"><span class="lineno">  664</span>                    printf(<span class="stringliteral">&quot;Não existem operações.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  665</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  666</span>                }</div>
+<div class="line"><span class="lineno">  667</span> </div>
+<div class="line"><span class="lineno">  668</span>                <span class="keywordtype">int</span> operationIdToDelete;</div>
+<div class="line"><span class="lineno">  669</span>                printf(<span class="stringliteral">&quot;Introduza o ID da operação a ser removida: &quot;</span>);</div>
+<div class="line"><span class="lineno">  670</span>                <a class="code hl_function" href="utils_8c.html#aa333fa348cbaeba53dd4ae139cb4c7fa">readNumber</a>(&amp;operationIdToDelete);</div>
+<div class="line"><span class="lineno">  671</span> </div>
+<div class="line"><span class="lineno">  672</span>                <span class="comment">// remover operação</span></div>
+<div class="line"><span class="lineno">  673</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="lists_8h.html#a8ed3a9796e2dbcd41a50758c882ba170">deleteOperation</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>, operationIdToDelete))</div>
+<div class="line"><span class="lineno">  674</span>                {</div>
+<div class="line"><span class="lineno">  675</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover a operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  676</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  677</span>                }</div>
+<div class="line"><span class="lineno">  678</span> </div>
+<div class="line"><span class="lineno">  679</span>                printf(<span class="stringliteral">&quot;Operação removida com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  680</span> </div>
+<div class="line"><span class="lineno">  681</span>                <span class="comment">// remover execuções de operações associadas à operação</span></div>
+<div class="line"><span class="lineno">  682</span>                <span class="keywordflow">if</span> (!<a class="code hl_function" href="executions_8c.html#aa9b19f4ac19e88e3aa588ae21cc4c11f">deleteExecutions_ByOperation_AtTable</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>, operationIdToDelete))</div>
+<div class="line"><span class="lineno">  683</span>                {</div>
+<div class="line"><span class="lineno">  684</span>                    printf(<span class="stringliteral">&quot;Não foi possível remover as execuções de operações associadas à operação.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  685</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  686</span>                }</div>
 <div class="line"><span class="lineno">  687</span> </div>
-<div class="line"><span class="lineno">  688</span>        printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  689</span>    } <span class="keywordflow">while</span> (menuOption != 0 &amp;&amp; !feof(stdin));</div>
-<div class="line"><span class="lineno">  690</span> </div>
-<div class="line"><span class="lineno">  691</span>    <span class="comment">// libertar memória das estruturas dinâmicas antes de fechar o programa</span></div>
-<div class="line"><span class="lineno">  692</span>    <a class="code hl_function" href="jobs_8c.html#abe286178dd018bfd7e5b5ac8b35ebbe4">cleanJobs</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
-<div class="line"><span class="lineno">  693</span>    <a class="code hl_function" href="lists_8h.html#a45f26339cdb46eda38926b8dd57ea291">cleanMachines</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
-<div class="line"><span class="lineno">  694</span>    <a class="code hl_function" href="lists_8h.html#af393d314054cf90675e8f89e78e0c016">cleanOperations</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
-<div class="line"><span class="lineno">  695</span>    <a class="code hl_function" href="executions_8c.html#adef2147549ce8886a536315c4cac8387">cleanExecutions_Table</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
-<div class="line"><span class="lineno">  696</span> </div>
-<div class="line"><span class="lineno">  697</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  698</span>}</div>
+<div class="line"><span class="lineno">  688</span>                printf(<span class="stringliteral">&quot;Execuções de operações associadas à operação removidas com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  689</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  690</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  691</span> </div>
+<div class="line"><span class="lineno">  692</span>            <span class="keywordflow">case</span> 17:</div>
+<div class="line"><span class="lineno">  693</span><span class="preprocessor">#pragma region opção 17: guardar dados</span></div>
+<div class="line"><span class="lineno">  694</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 17. Guardar dados\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  695</span> </div>
+<div class="line"><span class="lineno">  696</span>                <span class="comment">// guardar os dados em ficheiros .csv</span></div>
+<div class="line"><span class="lineno">  697</span>                <a class="code hl_function" href="jobs_8c.html#a9bbb4457591ddd3db7c7c9a4b67524d0">writeJobs_Text</a>(<a class="code hl_define" href="data-types_8h.html#a92d724b49f4c5f6f087396e833e95411">JOBS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
+<div class="line"><span class="lineno">  698</span>                <a class="code hl_function" href="lists_8h.html#a0f9341943cc7f6cf2c9b90aa5193d793">writeMachines_Text</a>(<a class="code hl_define" href="data-types_8h.html#a0cee344c6f8f2c5f0f1c953ae30ad79c">MACHINES_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
+<div class="line"><span class="lineno">  699</span>                <a class="code hl_function" href="lists_8h.html#a2406c791c763134d5ffdb757554ecdf6">writeOperations_Text</a>(<a class="code hl_define" href="data-types_8h.html#ae8a4c9c1d13c9e3db4d2238ef43be113">OPERATIONS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
+<div class="line"><span class="lineno">  700</span>                <a class="code hl_function" href="executions_8c.html#adfa6166b3bf299df4344e5efa2d08a36">writeExecutions_AtTable_Text</a>(<a class="code hl_define" href="data-types_8h.html#a0778c62b500b00edb448466ddcd06d13">EXECUTIONS_FILENAME_TEXT</a>, <a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
+<div class="line"><span class="lineno">  701</span> </div>
+<div class="line"><span class="lineno">  702</span>                <span class="comment">// guardar os dados em ficheiros binários</span></div>
+<div class="line"><span class="lineno">  703</span>                <span class="comment">//writeJobs_Binary(JOBS_FILENAME_BINARY, jobs);</span></div>
+<div class="line"><span class="lineno">  704</span>                <span class="comment">//writeMachines_Binary(MACHINES_FILENAME_BINARY, machines);</span></div>
+<div class="line"><span class="lineno">  705</span>                <span class="comment">//writeOperations_Binary(OPERATIONS_FILENAME_BINARY, operations);</span></div>
+<div class="line"><span class="lineno">  706</span>                <span class="comment">//writeExecutions_AtTable_Binary(EXECUTIONS_FILENAME_BINARY, executionsTable);</span></div>
+<div class="line"><span class="lineno">  707</span> </div>
+<div class="line"><span class="lineno">  708</span>                printf(<span class="stringliteral">&quot;Dados guardados com sucesso!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  709</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  710</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  711</span> </div>
+<div class="line"><span class="lineno">  712</span>            <span class="keywordflow">case</span> 18:</div>
+<div class="line"><span class="lineno">  713</span><span class="preprocessor">#pragma region opção 18: sobre</span></div>
+<div class="line"><span class="lineno">  714</span>                printf(<span class="stringliteral">&quot;-&gt; Opção 18. Sobre\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  715</span> </div>
+<div class="line"><span class="lineno">  716</span>                printf(<span class="stringliteral">&quot;Flexible Job Shop Problem - Solução de escalonamento para minimizar o tempo necessário na produção de vários produtos numa fábrica, que envolve várias operações e a utilização de várias máquinas.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  717</span>                printf(<span class="stringliteral">&quot;Neste contexto, uma tarefa (trabalho) refere-se à produção de um produto e uma operação a cada um dos passos dessa produção, feitos por ordem e cada um numa das máquinas capazes de o executar.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  718</span>                printf(<span class="stringliteral">&quot;A proposta começa pelas tarefas a que falta mais tempo, dá cada operação à máquina que a acaba mais cedo e, no fim, testa até %d trocas para encurtar o plano.\n&quot;</span>, <a class="code hl_define" href="data-types_8h.html#a7e1856ac7c6ed757978fc30bb92ace74">MAX_ATTEMPTS</a>);</div>
+<div class="line"><span class="lineno">  719</span>                printf(<span class="stringliteral">&quot;Projeto desenvolvido na unidade curricular Estruturas de Dados Avançadas, da Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais do Instituto Politécnico do Cávado e do Ave, entre 14 e 31 de março de 2022, no 2º semestre do 1º ano. Revisto em 2026, quando ganhou também uma interface web.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  720</span><span class="preprocessor">#pragma endregion</span></div>
+<div class="line"><span class="lineno">  721</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  722</span> </div>
+<div class="line"><span class="lineno">  723</span>            <span class="keywordflow">case</span> 0:</div>
+<div class="line"><span class="lineno">  724</span>                printf(<span class="stringliteral">&quot;Até à próxima!\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  725</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  726</span> </div>
+<div class="line"><span class="lineno">  727</span>            <span class="keywordflow">default</span>:</div>
+<div class="line"><span class="lineno">  728</span>                printf(<span class="stringliteral">&quot;Opção inválida. Tente novamente.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  729</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  730</span>            }</div>
+<div class="line"><span class="lineno">  731</span>        }</div>
+<div class="line"><span class="lineno">  732</span> </div>
+<div class="line"><span class="lineno">  733</span>        printf(<span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  734</span>    } <span class="keywordflow">while</span> (menuOption != 0 &amp;&amp; !feof(stdin));</div>
+<div class="line"><span class="lineno">  735</span> </div>
+<div class="line"><span class="lineno">  736</span>    <span class="comment">// libertar memória das estruturas dinâmicas antes de fechar o programa</span></div>
+<div class="line"><span class="lineno">  737</span>    <a class="code hl_function" href="jobs_8c.html#abe286178dd018bfd7e5b5ac8b35ebbe4">cleanJobs</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a5aba9fa4b62a768af157854c4db1e7ff">jobs</a>);</div>
+<div class="line"><span class="lineno">  738</span>    <a class="code hl_function" href="lists_8h.html#a45f26339cdb46eda38926b8dd57ea291">cleanMachines</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a7c589580d7f2357c2e3c5cbec30dcacf">machines</a>);</div>
+<div class="line"><span class="lineno">  739</span>    <a class="code hl_function" href="lists_8h.html#af393d314054cf90675e8f89e78e0c016">cleanOperations</a>(&amp;<a class="code hl_variable" href="data-types_8h.html#a141d2a58898a5ea72097da30116580ee">operations</a>);</div>
+<div class="line"><span class="lineno">  740</span>    <a class="code hl_function" href="executions_8c.html#adef2147549ce8886a536315c4cac8387">cleanExecutions_Table</a>(<a class="code hl_variable" href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a>);</div>
+<div class="line"><span class="lineno">  741</span> </div>
+<div class="line"><span class="lineno">  742</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  743</span>}</div>
 <div class="ttc" id="adata-types_8h_html_a06f928c4814f71d1aa98651c8b7d98f9"><div class="ttname"><a href="data-types_8h.html#a06f928c4814f71d1aa98651c8b7d98f9">executions</a></div><div class="ttdeci">Execution * executions</div></div>
 <div class="ttc" id="adata-types_8h_html_a0778c62b500b00edb448466ddcd06d13"><div class="ttname"><a href="data-types_8h.html#a0778c62b500b00edb448466ddcd06d13">EXECUTIONS_FILENAME_TEXT</a></div><div class="ttdeci">#define EXECUTIONS_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:34</div></div>
 <div class="ttc" id="adata-types_8h_html_a0cee344c6f8f2c5f0f1c953ae30ad79c"><div class="ttname"><a href="data-types_8h.html#a0cee344c6f8f2c5f0f1c953ae30ad79c">MACHINES_FILENAME_TEXT</a></div><div class="ttdeci">#define MACHINES_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:32</div></div>
@@ -804,6 +849,7 @@ Funções</h2></td></tr>
 <div class="ttc" id="adata-types_8h_html_a834e9a379307f869a10f4da078be5786"><div class="ttname"><a href="data-types_8h.html#a834e9a379307f869a10f4da078be5786">NAME_SIZE</a></div><div class="ttdeci">#define NAME_SIZE</div><div class="ttdef"><b>Definição</b> data-types.h:19</div></div>
 <div class="ttc" id="adata-types_8h_html_a92d724b49f4c5f6f087396e833e95411"><div class="ttname"><a href="data-types_8h.html#a92d724b49f4c5f6f087396e833e95411">JOBS_FILENAME_TEXT</a></div><div class="ttdeci">#define JOBS_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:31</div></div>
 <div class="ttc" id="adata-types_8h_html_a9cca8a4d7145b6602de842ff0421283f"><div class="ttname"><a href="data-types_8h.html#a9cca8a4d7145b6602de842ff0421283f">executionsTable</a></div><div class="ttdeci">ExecutionNode * executionsTable[HASH_TABLE_SIZE]</div><div class="ttdef"><b>Definição</b> web.c:21</div></div>
+<div class="ttc" id="adata-types_8h_html_aa8caa81dc2c21175deb4ab2e5e0622dc"><div class="ttname"><a href="data-types_8h.html#aa8caa81dc2c21175deb4ab2e5e0622dc">PROPOSAL_BY_JOB</a></div><div class="ttdeci">#define PROPOSAL_BY_JOB</div><div class="ttdef"><b>Definição</b> data-types.h:24</div></div>
 <div class="ttc" id="adata-types_8h_html_abfd8510b1fadf533d685965730e2969b"><div class="ttname"><a href="data-types_8h.html#abfd8510b1fadf533d685965730e2969b">HASH_TABLE_SIZE</a></div><div class="ttdeci">#define HASH_TABLE_SIZE</div><div class="ttdef"><b>Definição</b> data-types.h:17</div></div>
 <div class="ttc" id="adata-types_8h_html_ad24db60c59551899be0cf71702a20314"><div class="ttname"><a href="data-types_8h.html#ad24db60c59551899be0cf71702a20314">NUMBER_MACHINES</a></div><div class="ttdeci">#define NUMBER_MACHINES</div><div class="ttdef"><b>Definição</b> data-types.h:18</div></div>
 <div class="ttc" id="adata-types_8h_html_ae8a4c9c1d13c9e3db4d2238ef43be113"><div class="ttname"><a href="data-types_8h.html#ae8a4c9c1d13c9e3db4d2238ef43be113">OPERATIONS_FILENAME_TEXT</a></div><div class="ttdeci">#define OPERATIONS_FILENAME_TEXT</div><div class="ttdef"><b>Definição</b> data-types.h:33</div></div>

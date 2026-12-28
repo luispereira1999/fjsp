@@ -203,8 +203,58 @@ int main()
 				// obter todos os dados das execuções numa lista
 				Execution* executions = getExecutions_AtTable(executionsTable);
 
-				// criar o plano de produção
-				int fullTime = createPlan(plan, jobs, operations, executions, PROPOSAL_IMPROVED, MAX_ATTEMPTS, NULL, 0);
+				// criar os planos das quatro propostas noutra matriz, para comparar os tempos sem perder o plano atual
+				Cell proposalPlan[NUMBER_MACHINES][MAX_TIME];
+				const char* proposalNames[] = { "Produto a produto", "Sempre a mais rápida", "Primeiro os demorados", "Por tentativas" };
+				int proposalTime = 0;
+				int numberOfPlans = 0;
+
+				printf("Planos:\n");
+				for (int i = PROPOSAL_BY_JOB; i <= PROPOSAL_IMPROVED; i++)
+				{
+					proposalTime = createPlan(proposalPlan, jobs, operations, executions, i, MAX_ATTEMPTS, NULL, 0);
+					if (proposalTime == 0) // se não houver operações para planear
+					{
+						break;
+					}
+
+					if (proposalTime == -1)
+					{
+						printf("%d -> %s: não cabe no plano\n", i, proposalNames[i - 1]);
+						continue;
+					}
+
+					printf("%d -> %s: %d horas\n", i, proposalNames[i - 1], proposalTime);
+					numberOfPlans++;
+				}
+
+				if (proposalTime == 0)
+				{
+					printf("Não existem dados para criar um plano.\n");
+					cleanExecutions_List(&executions);
+					break;
+				}
+
+				if (numberOfPlans == 0)
+				{
+					printf("O plano não cabe em %d unidades de tempo e %d máquinas.\n", MAX_TIME, NUMBER_MACHINES);
+					cleanExecutions_List(&executions);
+					break;
+				}
+
+				int proposalToExport;
+				printf("Escolha o plano a guardar: ");
+				readNumber(&proposalToExport);
+
+				if (proposalToExport < PROPOSAL_BY_JOB || proposalToExport > PROPOSAL_IMPROVED)
+				{
+					printf("Esse plano não existe. Nenhum plano foi guardado.\n");
+					cleanExecutions_List(&executions);
+					break;
+				}
+
+				// criar o plano de produção escolhido
+				int fullTime = createPlan(plan, jobs, operations, executions, proposalToExport, MAX_ATTEMPTS, NULL, 0);
 				int minTime = getMinTime_ToCompleteAllJobs(jobs, operations, executions, countMachines(machines));
 				cleanExecutions_List(&executions);
 
@@ -214,12 +264,7 @@ int main()
 					break;
 				}
 
-				if (!displayPlan(plan))
-				{
-					printf("Não existem dados para criar um plano.\n");
-					break;
-				}
-
+				displayPlan(plan);
 				printf("Tempo total do plano: %d (mínimo teórico: %d)\n", fullTime, minTime);
 
 				// obter as células do plano, ordenadas por máquina

@@ -16,7 +16,7 @@ O código em C usa listas ligadas para os trabalhos, máquinas e operações, um
 2. **Escolher:** cada operação vai para a máquina que a acaba mais cedo, mesmo que não seja a mais rápida.
 3. **Melhorar:** troca a ordem de uma operação de cada vez, até 20 000 vezes, e desfaz a troca se o plano ficar mais demorado.
 
-A interface web compara esta proposta com outras três, mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
+A interface web e a consola comparam esta proposta com outras três, mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
 
 | Proposta | Como decide | Tempo total |
 |---|---|---|
