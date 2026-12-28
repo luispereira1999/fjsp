@@ -11,11 +11,12 @@ const MAX_SUMMARY_NAMES = 8; // número de máquinas até ao qual cabem os nomes
 const MAX_TIME = 200; // igual ao MAX_TIME do código C
 
 const ATTEMPTS = [100, 1000, 20000]; // tentativas que se podem escolher (a última é igual ao MAX_ATTEMPTS do código C)
+const BY_JOB_ID = 1; // proposta em que se pode escolher a ordem dos produtos
 const IMPROVED_ID = 4; // proposta que usa as tentativas
 
 // propostas de escalonamento, com os mesmos números do código C
 const PROPOSALS = [
-	{ id: 1, name: "Produto a produto", text: "Planeia todos os passos de um produto antes de passar ao seguinte." },
+	{ id: BY_JOB_ID, name: "Produto a produto", text: "Planeia todos os passos de um produto antes de passar ao seguinte." },
 	{ id: 2, name: "Sempre a mais rápida", text: "Planeia um passo de cada produto à vez, sempre na máquina mais rápida, mesmo que seja preciso esperar por ela." },
 	{ id: 3, name: "Primeiro os demorados", text: "Dá prioridade aos produtos a que falta mais trabalho. Cada passo vai para a máquina que o acaba mais cedo." },
 	{ id: IMPROVED_ID, name: "Por tentativas", text: "Testa até {tentativas} trocas, como cortar a mesa antes do armário, e fica com o plano mais rápido que encontrar." }
@@ -28,6 +29,7 @@ let jobs = [];
 let machines = [];
 let operations = [];
 let executions = [];
+let jobsOrder = []; // identificadores dos produtos, pela ordem escolhida na proposta "Produto a produto"
 let plans = []; // plano de cada proposta
 let previousTimes = []; // tempo de cada proposta antes da última mudança
 let proposalID = IMPROVED_ID; // proposta que está a ser mostrada
@@ -35,7 +37,7 @@ let attempts = ATTEMPTS[ATTEMPTS.length - 1]; // tentativas escolhidas
 let cells = []; // operações colocadas no plano dessa proposta
 let fullTime = 0;
 let pinnedJob = null; // produto destacado ao clicar na legenda
-let undoCount = 0; // número de mudanças que se podem anular
+let undoOrders = []; // ordem dos produtos antes de cada mudança que se pode anular
 let exampleData = null; // dados iniciais, para saber se há alguma coisa para repor
 let animation = null;
 const visible = new Map(); // que parte de cada elemento se vê no ecrã, para saber quando mostrar o resumo
@@ -92,7 +94,7 @@ async function start() {
 
 /* ligação ao código C */
 
-// chamar uma função do código C, com números ou texto
+// chamar uma função do código C, com números, texto ou listas de números
 function call(name, ...args) {
 	const types = args.map(arg => typeof arg === "number" ? "number" : "array");
 	const values = args.map(arg => typeof arg === "number" ? arg : toBytes(arg));
@@ -100,8 +102,12 @@ function call(name, ...args) {
 	return fjsp.ccall(name, "number", types, values);
 }
 
-// texto para a codificação do código C, terminado em 0 como as strings em C
+// texto para a codificação do código C, terminado em 0 como as strings em C, ou uma lista de números para um int[]
 function toBytes(text) {
+	if (Array.isArray(text)) {
+		return new Uint8Array(new Int32Array(text).buffer);
+	}
+
 	const bytes = Array.from(text, character => character.charCodeAt(0) > 255 ? 63 : character.charCodeAt(0));
 
 	return new Uint8Array([...bytes, 0]);
@@ -130,11 +136,15 @@ function readData() {
 	executions = readRows("executions.csv")
 		.map(row => ({ operationID: Number(row[0]), machineID: Number(row[1]), runtime: Number(row[2]) }))
 		.sort((x, y) => x.operationID - y.operationID || x.machineID - y.machineID);
+
+	// tirar da ordem os produtos removidos e pôr os novos no fim
+	const ids = jobs.map(job => job.id);
+	jobsOrder = [...jobsOrder.filter(id => ids.includes(id)), ...ids.filter(id => !jobsOrder.includes(id))];
 }
 
 // criar o plano de uma proposta no código C e lê-lo
 function createPlan(proposal) {
-	const time = call("createPlan_Web", PLAN_FILE, proposal.id, attempts);
+	const time = call("createPlan_Web", PLAN_FILE, proposal.id, attempts, jobsOrder, jobsOrder.length);
 
 	// -1 se não couber nos limites do plano e 0 se não houver operações
 	if (time < 1) {
@@ -163,13 +173,15 @@ function choosePlan() {
 
 function loadExample() {
 	pinnedJob = null;
+	jobsOrder = [];
 
 	return call("loadData_Web", EXAMPLE_FOLDER);
 }
 
 // mudar os dados com uma função que diz se funcionou, guardando antes uma cópia para se poder anular
 function change(action, rebuildEditor = true, changesTime = true) {
-	const folder = `${UNDO_FOLDER}/${undoCount + 1}`;
+	const folder = `${UNDO_FOLDER}/${undoOrders.length + 1}`;
+	const order = jobsOrder;
 
 	fjsp.FS.mkdirTree(folder);
 	call("saveData_Web", folder);
@@ -178,16 +190,28 @@ function change(action, rebuildEditor = true, changesTime = true) {
 		return false;
 	}
 
-	undoCount++;
+	undoOrders.push(order);
 	update(rebuildEditor, changesTime);
 
 	return true;
 }
 
 function undo() {
-	call("loadData_Web", `${UNDO_FOLDER}/${undoCount}`);
-	undoCount--;
+	call("loadData_Web", `${UNDO_FOLDER}/${undoOrders.length}`);
+	jobsOrder = undoOrders.pop();
 	update();
+}
+
+// trocar um produto com o que está antes (-1) ou depois (1) na ordem de produção
+function moveJob(jobID, step) {
+	const index = jobsOrder.indexOf(jobID);
+	const order = [...jobsOrder];
+
+	order[index] = jobsOrder[index + step];
+	order[index + step] = jobID;
+	jobsOrder = order;
+
+	return true;
 }
 
 // refazer o plano e a página depois de mudar os dados
@@ -200,7 +224,6 @@ function update(rebuildEditor = true, changesTime = true) {
 	plans = PROPOSALS.map(createPlan);
 
 	showProposals();
-	showLegend();
 
 	if (rebuildEditor) {
 		showEditor();
@@ -217,6 +240,7 @@ function showPlan() {
 	choosePlan();
 
 	const positions = getBarPositions();
+	showLegend();
 	showGantt();
 	moveBars(positions);
 	showSummaryGantt();
@@ -410,10 +434,10 @@ function showEffect() {
 
 // só se pode anular ou repor quando há mudanças
 function showButtons() {
-	const data = JSON.stringify([jobs, machines, operations, executions]);
+	const data = JSON.stringify([jobs, machines, operations, executions, jobsOrder]);
 	exampleData ??= data; // os primeiros dados são os do exemplo
 
-	undoButtons.forEach(button => button.disabled = undoCount === 0);
+	undoButtons.forEach(button => button.disabled = undoOrders.length === 0);
 	reset.disabled = data === exampleData;
 }
 
@@ -459,22 +483,39 @@ function showLegend() {
 		pinnedJob = null;
 	}
 
-	legend.replaceChildren(...jobs.map(job => {
+	const showsOrder = proposalID === BY_JOB_ID;
+	const legendJobs = showsOrder ? jobsOrder.map(id => jobs.find(job => job.id === id)) : jobs;
+
+	legend.classList.toggle("legend--order", showsOrder);
+	legend.replaceChildren(...legendJobs.map((job, index) => {
+		const group = createElement("div", "legend__job");
 		const item = createElement("button", `legend__item ${getColor(job.id)}`);
+		const earlier = `earlier-${job.id}`;
+		const later = `later-${job.id}`;
 		item.type = "button";
 		item.setAttribute("aria-pressed", job.id === pinnedJob);
 		item.append(createElement("span", "legend__color"), job.name);
 
 		item.addEventListener("click", () => {
 			pinnedJob = pinnedJob === job.id ? null : job.id;
-			[...legend.children].forEach((child, index) => child.setAttribute("aria-pressed", jobs[index].id === pinnedJob));
+			legend.querySelectorAll(".legend__item").forEach((child, index) => child.setAttribute("aria-pressed", legendJobs[index].id === pinnedJob));
 			focusJob(pinnedJob);
 		});
 		item.addEventListener("pointerenter", () => focusJob(job.id));
 		item.addEventListener("pointerleave", () => focusJob(pinnedJob));
 
-		return item;
+		group.append(item);
+		if (showsOrder) {
+			group.prepend(createIconButton("←", `Antecipar ${job.name}`, () => moveJob(job.id, -1), [earlier, later], index === 0));
+			group.append(createIconButton("→", `Adiar ${job.name}`, () => moveJob(job.id, 1), [later, earlier], index === jobs.length - 1));
+		}
+
+		return group;
 	}));
+
+	if (showsOrder && jobs.length > 0) {
+		legend.prepend(createElement("span", "legend__label", "Ordem"));
+	}
 }
 
 function showGantt() {

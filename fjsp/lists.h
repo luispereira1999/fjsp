@@ -109,6 +109,7 @@ WorkPlan* insertWorkPlan_ByProposal_AtList(WorkPlan* head, WorkPlan* new, int pr
 bool displayWorkPlans(WorkPlan* head);
 WorkPlan* sortWorkPlans_ByProposal(WorkPlan* head, int proposal);
 WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* executions);
+bool updateJobPositions_AtWorkPlans(WorkPlan* head, const int jobsOrder[], int numberOfJobs);
 int getMinTime_ToCompleteAllJobs(Job* jobs, Operation* operations, Execution* executions, int numberOfMachines);
 int countWorkPlans(WorkPlan* head);
 WorkPlan* getWorkPlan_AtIndex(WorkPlan* head, int index);
@@ -130,7 +131,7 @@ bool fillCells(Cell plan[][MAX_TIME], int machineID, int jobID, int operationID,
 Cell getLastCellFilled_InMachine(Cell plan[][MAX_TIME], int machineID);
 int getTimeOfPlan(Cell plan[][MAX_TIME]);
 bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans);
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts);
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts, const int jobsOrder[], int numberOfJobs);
 bool displayPlan(Cell plan[][MAX_TIME]);
 bool searchActiveCells(Cell plan[][MAX_TIME], int machineID, int initialTime, int finalTime);
 

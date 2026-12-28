@@ -21,7 +21,7 @@
 #define MAX_ATTEMPTS 20000 // máximo de tentativas para melhorar um plano
 
 // propostas de escalonamento
-#define PROPOSAL_BY_JOB 1 // um trabalho a seguir ao outro
+#define PROPOSAL_BY_JOB 1 // um trabalho a seguir ao outro, pela ordem que se quiser
 #define PROPOSAL_BY_TURN 2 // uma operação de cada trabalho à vez, sempre na máquina mais rápida
 #define PROPOSAL_BY_REMAINING_TIME 3 // primeiro os trabalhos a que falta mais tempo
 #define PROPOSAL_IMPROVED 4 // a anterior, melhorada com trocas
@@ -127,6 +127,7 @@ typedef struct WorkPlan
 	int runtime;
 	int remainingTime; // tempo que falta para acabar o trabalho, a contar com esta operação
 	int position; // posição da operação dentro do trabalho
+	int jobPosition; // posição do trabalho na PROPOSAL_BY_JOB
 	int initialTime; // quando começa no plano
 	int finalTime; // quando acaba no plano
 	struct WorkPlan* next;

@@ -175,12 +175,15 @@ bool fillAllPlan(Cell plan[][MAX_TIME], WorkPlan* workPlans)
  * @param	executions		Lista de execuções de operações
  * @param	proposal		Proposta de escalonamento
  * @param	attempts		Quantidade máxima de tentativas para melhorar o plano (só conta na PROPOSAL_IMPROVED)
+ * @param	jobsOrder		Identificadores dos trabalhos, do primeiro ao último (só conta na PROPOSAL_BY_JOB, NULL para usar a ordem dos identificadores)
+ * @param	numberOfJobs	Quantidade de identificadores em jobsOrder
  * @return	Tempo total do plano (ou -1 se não couber nos limites do plano)
 */
-int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts)
+int createPlan(Cell plan[][MAX_TIME], Job* jobs, Operation* operations, Execution* executions, int proposal, int attempts, const int jobsOrder[], int numberOfJobs)
 {
 	// obter todos os planos de trabalhos necessários para realizar um plano de produção
 	WorkPlan* workPlans = getAllWorkPlans(jobs, operations, executions);
+	updateJobPositions_AtWorkPlans(workPlans, jobsOrder, numberOfJobs);
 	workPlans = sortWorkPlans_ByProposal(workPlans, proposal);
 
 	if (proposal == PROPOSAL_IMPROVED)

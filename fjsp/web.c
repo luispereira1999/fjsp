@@ -79,15 +79,17 @@ EMSCRIPTEN_KEEPALIVE bool saveData_Web(const char* folder)
 
 /**
  * @brief	Criar o plano de produção e exportá-lo para um ficheiro .csv
- * @param	fileName	Nome do ficheiro
- * @param	proposal	Proposta de escalonamento
- * @param	attempts	Quantidade máxima de tentativas para melhorar o plano
+ * @param	fileName		Nome do ficheiro
+ * @param	proposal		Proposta de escalonamento
+ * @param	attempts		Quantidade máxima de tentativas para melhorar o plano
+ * @param	jobsOrder		Identificadores dos trabalhos, pela ordem escolhida na interface
+ * @param	numberOfJobs	Quantidade de identificadores
  * @return	Tempo total do plano (0 se não existirem operações para planear ou -1 se não couber nos limites do plano)
 */
-EMSCRIPTEN_KEEPALIVE int createPlan_Web(char fileName[], int proposal, int attempts)
+EMSCRIPTEN_KEEPALIVE int createPlan_Web(char fileName[], int proposal, int attempts, const int jobsOrder[], int numberOfJobs)
 {
 	Execution* executions = getExecutions_AtTable(executionsTable);
-	int time = createPlan(plan, jobs, operations, executions, proposal, attempts);
+	int time = createPlan(plan, jobs, operations, executions, proposal, attempts, jobsOrder, numberOfJobs);
 	cleanExecutions_List(&executions);
 
 	FileCell* cells = getCellsToExport(plan);

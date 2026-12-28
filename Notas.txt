@@ -25,12 +25,15 @@ Parece difícil encontrar a melhor maneira de otimizar o tempo total de produç�
 POR FAZER (dezembro de 2026)
 Já resolvido das notas de cima: limpar work plans, FALTA WORK PLANS, clean_attable e proposta de escalonamento.
 
-1. Commits das correções simples e, depois, do escalonamento novo
-2. Fechar a interface web (plano sempre visível, efeito de cada mudança, anular e repor dados, plano à largura do telemóvel) e fazer commit
-   Feito: exemplo da carpintaria, horas e quatro propostas de escalonamento
-3. Rever o README: já está reescrito, falta juntar imagem e link da demo
-4. Gerar de novo a documentação do Doxygen (docs/)
-5. Abrir o projeto no Visual Studio e confirmar que compila
+Já feito: commits das correções e do escalonamento novo, e a interface web fechada (exemplo da carpintaria, quatro propostas,
+plano sempre visível, efeito de cada mudança, anular e repor o exemplo, plano à largura do telemóvel, foco do teclado,
+número de tentativas e ordem dos produtos).
+
+1. Experimentar a interface num telemóvel a sério, com o teclado aberto
+2. Limpeza: apagar a pasta server/ (substituída por web/) e rever o "Sobre" da consola (opção 18)
+3. Gerar de novo a documentação do Doxygen (docs/)
+4. Visual Studio: não testado. O código da consola compila com o gcc num contentor e dá 18 horas
+5. README: juntar imagem e link da demo
 6. Portefólio, na pasta luispereiralabs e a seguir o CLAUDE.md de lá:
    - ativar a entrada comentada do js/data.js e acertar os id
    - criar projetos/flexible-job-shop-problem.html e juntar ao sitemap.xml

@@ -352,6 +352,31 @@ body {
 	margin: 1rem 0 0.5rem -0.5rem;
 }
 
+/* na proposta "Produto a produto", a legenda tem setas para mudar a ordem */
+.legend--order {
+	align-items: center;
+	margin-left: 0;
+}
+
+.legend__label {
+	color: var(--ink-2);
+	font-size: 0.9375rem;
+	margin-right: 0.25rem;
+}
+
+.legend__job {
+	display: flex;
+}
+
+.legend--order .legend__job {
+	border: 1px solid var(--grid);
+	border-radius: 0.375rem;
+}
+
+.legend--order .legend__item {
+	padding: 0 0.125rem;
+}
+
 .legend__item {
 	align-items: center;
 	background-color: transparent;
@@ -805,6 +830,10 @@ body {
 	.proposals,
 	.stats {
 		grid-template-columns: 1fr 1fr;
+	}
+
+	.legend__label {
+		flex-basis: 100%;
 	}
 
 	/* o nome de cada máquina por cima das barras, para elas ocuparem a largura toda */

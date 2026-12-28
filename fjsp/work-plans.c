@@ -36,6 +36,7 @@ WorkPlan* newWorkPlan(int jobID, int operationID, int machineID, int runtime, in
 	new->runtime = runtime;
 	new->remainingTime = remainingTime;
 	new->position = position;
+	new->jobPosition = jobID; // por omissão, os trabalhos ficam pela ordem dos identificadores
 	new->initialTime = 0; // os tempos no plano são definidos na função schedule
 	new->finalTime = 0;
 	new->next = NULL; // o próximo elemento é associado na função insert
@@ -76,9 +77,9 @@ WorkPlan* insertWorkPlan_AtStart(WorkPlan* head, WorkPlan* new)
 */
 bool isWorkPlan_Before(WorkPlan* x, WorkPlan* y, int proposal)
 {
-	if (proposal == PROPOSAL_BY_JOB && x->jobID != y->jobID)
+	if (proposal == PROPOSAL_BY_JOB && x->jobPosition != y->jobPosition)
 	{
-		return x->jobID < y->jobID;
+		return x->jobPosition < y->jobPosition;
 	}
 
 	if (proposal == PROPOSAL_BY_JOB || proposal == PROPOSAL_BY_TURN)
@@ -222,6 +223,37 @@ WorkPlan* getAllWorkPlans(Job* jobs, Operation* operations, Execution* execution
 	}
 
 	return workPlans;
+}
+
+
+/**
+ * @brief	Atualizar a posição dos trabalhos na PROPOSAL_BY_JOB, segundo uma ordem escolhida
+ * @param	head			Lista de planos de trabalhos
+ * @param	jobsOrder		Identificadores dos trabalhos, do primeiro ao último (NULL para manter a ordem dos identificadores)
+ * @param	numberOfJobs	Quantidade de identificadores
+ * @return	Booleano para o resultado da função (se funcionou ou não)
+*/
+bool updateJobPositions_AtWorkPlans(WorkPlan* head, const int jobsOrder[], int numberOfJobs)
+{
+	if (head == NULL || jobsOrder == NULL)
+	{
+		return false;
+	}
+
+	while (head != NULL)
+	{
+		for (int i = 0; i < numberOfJobs; i++)
+		{
+			if (jobsOrder[i] == head->jobID)
+			{
+				head->jobPosition = i;
+			}
+		}
+
+		head = head->next;
+	}
+
+	return true;
 }
 
 
