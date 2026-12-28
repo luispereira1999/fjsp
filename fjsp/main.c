@@ -540,7 +540,7 @@ int main()
 					break;
 				}
 
-				printf("Opereção atualizada com sucesso!\n");
+				printf("Operação atualizada com sucesso!\n");
 #pragma endregion
 				break;
 

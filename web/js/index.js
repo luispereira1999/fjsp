@@ -648,23 +648,28 @@ function showEditor() {
 	const headRow = createElement("tr");
 
 	headRow.append(createElement("th", "table__first", "Passo"));
-	for (const machine of machines) {
+	machines.forEach((machine, index) => {
 		const cell = createElement("th");
 		const content = createElement("div", "table__machine");
 		content.append(
 			createNameInput("updateMachine_Web", machine, "Nome da máquina"),
-			createIconButton("×", `Remover ${machine.name}`, () => call("deleteMachine_Web", machine.id))
+			createIconButton("×", `Remover ${machine.name}`, () => call("deleteMachine_Web", machine.id), [
+				`deleteMachine-${machine.id}`,
+				`deleteMachine-${machines[index + 1]?.id}`,
+				`deleteMachine-${machines[index - 1]?.id}`,
+				"insertMachine"
+			])
 		);
 		cell.append(content);
 		headRow.append(cell);
-	}
+	});
 	headRow.append(createElement("th"));
 	head.append(headRow);
 
 	editorTable.replaceChildren(head, ...jobs.map(createJobGroup));
 }
 
-function createJobGroup(job) {
+function createJobGroup(job, index) {
 	const group = createElement("tbody", getColor(job.id));
 	const jobRow = createElement("tr", "table__job");
 	const jobName = createElement("th", "table__first");
@@ -676,9 +681,14 @@ function createJobGroup(job) {
 
 	buttons.colSpan = machines.length + 1;
 	buttons.append(
-		createButton("Adicionar passo", "button--small", () => call("insertOperation_Web", job.id, "Novo passo")),
+		createButton("Adicionar passo", "button--small", () => call("insertOperation_Web", job.id, "Novo passo"), [`insertOperation-${job.id}`]),
 		" ",
-		createButton("Remover produto", "button--small", () => call("deleteJob_Web", job.id))
+		createButton("Remover produto", "button--small", () => call("deleteJob_Web", job.id), [
+			`deleteJob-${job.id}`,
+			`deleteJob-${jobs[index + 1]?.id}`,
+			`deleteJob-${jobs[index - 1]?.id}`,
+			"insertJob"
+		])
 	);
 	jobRow.append(jobName, buttons);
 	group.append(jobRow);
@@ -693,14 +703,21 @@ function createJobGroup(job) {
 		const next = jobOperations[index + 1];
 		const swap = other => call("updateOperation_Position_Web", job.id, operation.id, other.id);
 		const label = `${operation.name} (${job.name})`;
+		const up = `up-${operation.id}`;
+		const down = `down-${operation.id}`;
 
 		name.append(createNameInput("updateOperation_Web", operation, "Nome do passo", "input--operation"));
 		row.append(name, ...machines.map(machine => createRuntimeCell(operation, machine, label)));
 
 		actions.append(
-			createIconButton("↑", `Antecipar ${label}`, () => swap(previous), !previous),
-			createIconButton("↓", `Adiar ${label}`, () => swap(next), !next),
-			createIconButton("×", `Remover ${label}`, () => call("deleteOperation_Web", operation.id))
+			createIconButton("↑", `Antecipar ${label}`, () => swap(previous), [up, down], !previous),
+			createIconButton("↓", `Adiar ${label}`, () => swap(next), [down, up], !next),
+			createIconButton("×", `Remover ${label}`, () => call("deleteOperation_Web", operation.id), [
+				`deleteOperation-${operation.id}`,
+				`deleteOperation-${next?.id}`,
+				`deleteOperation-${previous?.id}`,
+				`insertOperation-${job.id}`
+			])
 		);
 		row.append(actions);
 		group.append(row);
@@ -737,8 +754,8 @@ function createNameInput(functionName, item, label, className = "input--name") {
 	return input;
 }
 
-function createIconButton(text, label, action, disabled = false) {
-	const button = createButton(text, "button--icon", action);
+function createIconButton(text, label, action, ids, disabled = false) {
+	const button = createButton(text, "button--icon", action, ids);
 
 	button.title = label;
 	button.disabled = disabled;
@@ -747,12 +764,17 @@ function createIconButton(text, label, action, disabled = false) {
 	return button;
 }
 
-// botão que muda os dados e refaz o plano
-function createButton(text, className, action) {
+// botão que muda os dados e refaz o plano. O primeiro id é o dele e os outros são os dos botões que ficam com o foco
+// se ele já não se puder usar, porque a tabela é refeita e o foco do teclado perdia-se
+function createButton(text, className, action, ids) {
 	const button = createElement("button", `button ${className}`, text);
 
 	button.type = "button";
-	button.addEventListener("click", () => change(action));
+	button.id = ids[0];
+	button.addEventListener("click", () => {
+		change(action);
+		ids.map(id => document.getElementById(id)).find(item => item && !item.disabled)?.focus();
+	});
 
 	return button;
 }
