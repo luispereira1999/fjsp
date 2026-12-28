@@ -5,6 +5,10 @@ Imagina que geres uma carpintaria. Tens vários produtos para fazer, cada um com
 
 Projeto da unidade curricular Estruturas de Dados Avançadas, do Instituto Politécnico do Cávado e do Ave, em 2022. Foi revisto e ganhou uma interface web em 2026.
 
+**[Experimentar a demo](https://luispereiralabs.com/projetos/flexible-job-shop-problem/)**
+
+[![Plano de produção da carpintaria, com as quatro propostas](https://luispereiralabs.com/assets/flexible-job-shop-problem/melhor-plano.webp)](https://luispereiralabs.com/projetos/flexible-job-shop-problem/)
+
 
 ## Como funciona
 O código em C usa listas ligadas para os trabalhos, máquinas e operações, uma tabela hash para os tempos de execução e uma matriz (máquinas × tempo) para o plano. A proposta "Por tentativas", que costuma dar o melhor plano, é feita em 3 fases:

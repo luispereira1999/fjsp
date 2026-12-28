@@ -26,6 +26,7 @@ Segue a estrutura e o estilo do código que já existe, e muda só o que foi ped
 - O `MAX_TIME`, o máximo de máquinas, o máximo de tentativas e os números das propostas estão no `data-types.h` e repetidos na página (`web/`).
 - Na página, um trabalho é um produto, uma operação é um passo e os tempos são horas.
 - `web/js/fjsp.js` é gerado pelo Docker, não existe no repositório.
+- A demo do portefólio (https://luispereiralabs.com/projetos/flexible-job-shop-problem/) é uma cópia do site gerado (`dist`). Se o C ou a pasta `web/` mudarem, é preciso gerá-la outra vez e trocar os ficheiros em `projetos/flexible-job-shop-problem/`, no repositório luispereiralabs.
 
 ## Testar
 
