@@ -164,6 +164,11 @@ body {
 	background-color: var(--hover);
 }
 
+.button:disabled {
+	cursor: default;
+	opacity: 0.3;
+}
+
 .button--primary {
 	background-color: var(--ink);
 	border-color: var(--ink);
@@ -183,11 +188,6 @@ body {
 	min-height: 1.75rem;
 	min-width: 1.75rem;
 	padding: 0;
-}
-
-.button--icon:disabled {
-	cursor: default;
-	opacity: 0.3;
 }
 
 .button--small {
@@ -503,7 +503,7 @@ body {
 .summary__content {
 	display: grid;
 	gap: 1.5rem;
-	grid-template-columns: 15rem minmax(0, 1fr);
+	grid-template-columns: 15rem minmax(0, 1fr) auto;
 	margin: 0 auto;
 	max-width: 76rem;
 	padding: 0.75rem 1.5rem;
@@ -550,6 +550,10 @@ body {
 .summary .proposal__label,
 .summary .proposal__track {
 	display: none;
+}
+
+.summary__undo {
+	align-self: center;
 }
 
 .summary__gantt {
@@ -794,15 +798,16 @@ body {
 		min-width: 8.5rem;
 	}
 
-	/* os quatro tempos lado a lado e, por baixo, só as barras */
+	/* os quatro tempos lado a lado e, por baixo, só as barras e o botão */
 	.summary__content {
 		gap: 0.5rem;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto;
 		padding: 0.5rem 1rem;
 	}
 
 	.summary__proposals {
 		gap: 0.25rem;
+		grid-column: 1 / -1;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
@@ -823,6 +828,10 @@ body {
 	}
 
 	.summary__gantt {
+		height: 2.5rem;
+	}
+
+	.summary__undo {
 		height: 2.5rem;
 	}
 

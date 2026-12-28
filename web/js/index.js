@@ -2,6 +2,7 @@
 
 const EXAMPLE_FOLDER = "/text"; // pasta com os dados da carpintaria
 const WORK_FOLDER = "/work"; // pasta em memória onde o código C guarda os dados atuais
+const UNDO_FOLDER = "/undo"; // pasta em memória com uma cópia dos dados antes de cada mudança: /undo/1, /undo/2...
 const PLAN_FILE = "/work/plan.csv";
 const MOVE_DURATION = 600; // milissegundos que as barras demoram a mudar de sítio
 const NUMBER_COLORS = 8;
@@ -29,6 +30,8 @@ let proposalID = 4; // proposta que está a ser mostrada
 let cells = []; // operações colocadas no plano dessa proposta
 let fullTime = 0;
 let pinnedJob = null; // produto destacado ao clicar na legenda
+let undoCount = 0; // número de mudanças que se podem anular
+let exampleData = null; // dados iniciais, para saber se há alguma coisa para repor
 let animation = null;
 const visible = new Map(); // que parte de cada elemento se vê no ecrã, para saber quando mostrar o resumo
 
@@ -45,6 +48,8 @@ const editorTable = document.getElementById("editorTable");
 const summary = document.getElementById("summary");
 const summaryProposals = document.getElementById("summaryProposals");
 const summaryGantt = document.getElementById("summaryGantt");
+const undoButtons = [document.getElementById("undo"), document.getElementById("summaryUndo")];
+const reset = document.getElementById("reset");
 const tooltip = document.getElementById("tooltip");
 
 
@@ -67,10 +72,13 @@ async function start() {
 	play.addEventListener("click", () => animation ? stopPlan() : playPlan());
 	document.getElementById("insertJob").addEventListener("click", () => insertItem("insertJob_Web", "Produto", jobs));
 	document.getElementById("insertMachine").addEventListener("click", () => insertItem("insertMachine_Web", "Máquina", machines));
+	undoButtons.forEach(button => button.addEventListener("click", undo));
+	reset.addEventListener("click", () => change(loadExample));
 	window.addEventListener("resize", fitLabels);
 	window.addEventListener("scroll", hideTooltip, true);
 
 	loadExample();
+	update();
 	watchSummary();
 }
 
@@ -113,7 +121,8 @@ function readData() {
 		.map(row => ({ id: Number(row[0]), jobID: Number(row[1]), position: Number(row[2]), name: row.slice(3).join(";") }))
 		.sort((x, y) => x.jobID - y.jobID || x.position - y.position || x.id - y.id);
 	executions = readRows("executions.csv")
-		.map(row => ({ operationID: Number(row[0]), machineID: Number(row[1]), runtime: Number(row[2]) }));
+		.map(row => ({ operationID: Number(row[0]), machineID: Number(row[1]), runtime: Number(row[2]) }))
+		.sort((x, y) => x.operationID - y.operationID || x.machineID - y.machineID);
 }
 
 // criar o plano de uma proposta no código C e lê-lo
@@ -146,9 +155,31 @@ function choosePlan() {
 /* ações */
 
 function loadExample() {
-	call("loadData_Web", EXAMPLE_FOLDER);
 	pinnedJob = null;
-	plans = []; // sem tempos anteriores para comparar
+
+	return call("loadData_Web", EXAMPLE_FOLDER);
+}
+
+// mudar os dados com uma função que diz se funcionou, guardando antes uma cópia para se poder anular
+function change(action, rebuildEditor = true, changesTime = true) {
+	const folder = `${UNDO_FOLDER}/${undoCount + 1}`;
+
+	fjsp.FS.mkdirTree(folder);
+	call("saveData_Web", folder);
+
+	if (!action()) {
+		return false;
+	}
+
+	undoCount++;
+	update(rebuildEditor, changesTime);
+
+	return true;
+}
+
+function undo() {
+	call("loadData_Web", `${UNDO_FOLDER}/${undoCount}`);
+	undoCount--;
 	update();
 }
 
@@ -169,6 +200,7 @@ function update(rebuildEditor = true, changesTime = true) {
 	}
 	showPlan();
 	showEffect();
+	showButtons();
 	toggleSummary();
 }
 
@@ -196,12 +228,9 @@ function insertItem(functionName, name, items) {
 		id++;
 	}
 
-	if (!call(functionName, `${name} ${id}`)) {
+	if (!change(() => call(functionName, `${name} ${id}`))) {
 		showMessage("Já tens o máximo de 20 máquinas.");
-		return;
 	}
-
-	update();
 }
 
 function changeRuntime(input, operationID, machineID) {
@@ -215,21 +244,23 @@ function changeRuntime(input, operationID, machineID) {
 	}
 
 	input.value = runtime || "";
-	call("setRuntime_Web", operationID, machineID, runtime);
-	update(false); // não refazer a tabela, para não perder o cursor
+	if (runtime === (getRuntime(operationID, machineID) || 0)) {
+		return;
+	}
+
+	change(() => call("setRuntime_Web", operationID, machineID, runtime), false); // não refazer a tabela, para não perder o cursor
 }
 
 function changeName(input, functionName, item) {
 	const name = input.value.trim();
 
-	if (name === "") {
+	if (name === "" || name === item.name) {
 		input.value = item.name;
 		return;
 	}
 
 	item.name = name;
-	call(functionName, item.id, name);
-	update(false, false); // o nome não muda o tempo
+	change(() => call(functionName, item.id, name), false, false); // o nome não muda o tempo
 }
 
 // percorrer o plano desde o início até ao fim
@@ -340,6 +371,15 @@ function showEffect() {
 	} else {
 		effect.textContent = time > 0 && previousTime !== undefined ? `${PROPOSALS[index].name}: igual, ${getHours(time)}.` : "";
 	}
+}
+
+// só se pode anular ou repor quando há mudanças
+function showButtons() {
+	const data = JSON.stringify([jobs, machines, operations, executions]);
+	exampleData ??= data; // os primeiros dados são os do exemplo
+
+	undoButtons.forEach(button => button.disabled = undoCount === 0);
+	reset.disabled = data === exampleData;
 }
 
 function showStats() {
@@ -692,10 +732,7 @@ function createButton(text, className, action) {
 	const button = createElement("button", `button ${className}`, text);
 
 	button.type = "button";
-	button.addEventListener("click", () => {
-		action();
-		update();
-	});
+	button.addEventListener("click", () => change(action));
 
 	return button;
 }
