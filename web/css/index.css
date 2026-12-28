@@ -754,6 +754,13 @@ body {
 	width: 100%;
 }
 
+/* com letra mais pequena, o iPhone amplia a página ao tocar numa caixa */
+@media (pointer: coarse) {
+	.input {
+		font-size: 1rem;
+	}
+}
+
 .input:hover {
 	border-color: var(--axis);
 }

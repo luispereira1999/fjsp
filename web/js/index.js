@@ -85,6 +85,8 @@ async function start() {
 	reset.addEventListener("click", () => change(loadExample));
 	window.addEventListener("resize", fitGantt);
 	window.addEventListener("scroll", hideTooltip, true);
+	window.visualViewport.addEventListener("resize", placeMessage);
+	window.visualViewport.addEventListener("scroll", placeMessage);
 
 	createAttempts();
 	loadExample();
@@ -496,6 +498,14 @@ function showWarnings() {
 function showMessage(text) {
 	message.textContent = text;
 	message.hidden = text === "";
+}
+
+// subir o aviso quando o teclado do telemóvel tapa o fundo da página
+function placeMessage() {
+	const { height, offsetTop, scale } = window.visualViewport;
+	const covered = Math.max(window.innerHeight - height * scale - offsetTop, 0);
+
+	message.style.marginBottom = `${covered}px`;
 }
 
 function showLegend() {
