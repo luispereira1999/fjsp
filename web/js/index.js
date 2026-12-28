@@ -40,6 +40,7 @@ let pinnedJob = null; // produto destacado ao clicar na legenda
 let undoOrders = []; // ordem dos produtos antes de cada mudança que se pode anular
 let exampleData = null; // dados iniciais, para saber se há alguma coisa para repor
 let animation = null;
+let playedTime = null; // milissegundos já reproduzidos do plano, para continuar depois de uma pausa (null se não começou)
 const visible = new Map(); // que parte de cada elemento se vê no ecrã, para saber quando mostrar o resumo
 
 const play = document.getElementById("play");
@@ -77,7 +78,7 @@ async function start() {
 	fjsp = await createFjsp();
 	fjsp.FS.mkdir(WORK_FOLDER);
 
-	play.addEventListener("click", () => animation ? stopPlan() : playPlan());
+	play.addEventListener("click", () => animation ? pausePlan() : playPlan());
 	document.getElementById("insertJob").addEventListener("click", () => insertItem("insertJob_Web", "Produto", jobs));
 	document.getElementById("insertMachine").addEventListener("click", () => insertItem("insertMachine_Web", "Máquina", machines));
 	undoButtons.forEach(button => button.addEventListener("click", undo));
@@ -294,27 +295,35 @@ function changeName(input, functionName, item) {
 	change(() => call(functionName, item.id, name), false, false); // o nome não muda o tempo
 }
 
-// percorrer o plano desde o início até ao fim
+// percorrer o plano desde o início, ou desde a pausa, até ao fim
 function playPlan() {
 	if (cells.length === 0) {
 		return;
 	}
 
-	const playhead = createElement("div", "gantt__playhead");
-	const time = playhead.appendChild(createElement("span", "gantt__playhead-time"));
+	if (playedTime === null) {
+		const line = createElement("div", "gantt__playhead");
+		line.append(createElement("span", "gantt__playhead-time"));
+		gantt.querySelector(".gantt__lines").append(line);
+		playedTime = 0;
+	}
+
+	const playhead = gantt.querySelector(".gantt__playhead");
+	const time = playhead.querySelector(".gantt__playhead-time");
 	const bars = [...gantt.querySelectorAll(".gantt__bar")];
 	const duration = Math.min(Math.max(fullTime * 250, 3000), 12000);
-	const startTime = performance.now();
+	const startTime = performance.now() - playedTime;
 
-	gantt.querySelector(".gantt__lines").append(playhead);
-	play.textContent = "Parar";
+	play.textContent = "Pausar";
+	play.parentElement.classList.add("options--playing");
 
 	// no telemóvel, o gráfico fica abaixo do botão e fora do ecrã
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	gantt.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
 
 	const step = now => {
-		const current = Math.min((now - startTime) / duration, 1) * fullTime;
+		playedTime = Math.max(now - startTime, 0);
+		const current = Math.min(playedTime / duration, 1) * fullTime;
 
 		playhead.style.left = `${current / fullTime * 100}%`;
 		time.textContent = Math.floor(current);
@@ -335,10 +344,20 @@ function playPlan() {
 	animation = requestAnimationFrame(step);
 }
 
+// congelar o plano na hora em que está
+function pausePlan() {
+	cancelAnimationFrame(animation);
+	animation = null;
+	play.textContent = "Continuar";
+}
+
+// acabar a reprodução e voltar a mostrar o plano completo
 function stopPlan() {
 	cancelAnimationFrame(animation);
 	animation = null;
+	playedTime = null;
 	play.textContent = "Reproduzir plano";
+	play.parentElement.classList.remove("options--playing");
 	gantt.querySelector(".gantt__playhead")?.remove();
 	gantt.querySelectorAll(".gantt__bar").forEach(bar => bar.style.clipPath = "");
 }
