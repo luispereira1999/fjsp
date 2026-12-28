@@ -460,14 +460,15 @@ function showStats() {
 }
 
 function showWarnings() {
-	const withoutMachine = operations.filter(operation => !executions.some(execution => execution.operationID === operation.id)).length;
+	const empty = operations.filter(isEmpty);
 
 	if (fullTime === -1) {
 		showMessage(`Esta proposta não cabe em ${MAX_TIME} horas. Diminui os tempos ou remove passos.`);
-	} else if (withoutMachine === 1) {
-		showMessage("Há 1 passo fora do plano, porque nenhuma máquina o consegue fazer. Escreve um tempo em pelo menos uma máquina.");
-	} else if (withoutMachine > 1) {
-		showMessage(`Há ${withoutMachine} passos fora do plano, porque nenhuma máquina os consegue fazer. Escreve um tempo em pelo menos uma máquina.`);
+	} else if (empty.length === 1) {
+		const job = jobs.find(item => item.id === empty[0].jobID);
+		showMessage(`O passo ${empty[0].name} (${job.name}) não tem horas, por isso ficou fora do plano. Escreve na tabela quanto demora em pelo menos uma máquina.`);
+	} else if (empty.length > 1) {
+		showMessage(`Há ${empty.length} passos sem horas, por isso ficaram fora do plano. Escreve na tabela quanto demora cada um em pelo menos uma máquina.`);
 	} else {
 		showMessage("");
 	}
@@ -850,11 +851,14 @@ function createButton(text, className, action, ids) {
 	return button;
 }
 
-// pintar os tempos escolhidos no plano
+// pintar os tempos escolhidos no plano e marcar os passos sem horas
 function showChosen() {
+	const empty = operations.filter(isEmpty).map(operation => operation.id);
+
 	for (const input of editorTable.querySelectorAll(".input--runtime")) {
 		const chosen = cells.some(cell => cell.operationID === Number(input.dataset.operation) && cell.machineID === Number(input.dataset.machine));
 		input.classList.toggle("input--chosen", chosen);
+		input.classList.toggle("input--empty", empty.includes(Number(input.dataset.operation)));
 	}
 }
 
@@ -863,6 +867,11 @@ function showChosen() {
 
 function getOperations(jobID) {
 	return operations.filter(operation => operation.jobID === jobID);
+}
+
+// se nenhuma máquina tem horas para uma operação
+function isEmpty(operation) {
+	return !executions.some(execution => execution.operationID === operation.id);
 }
 
 function getRuntime(operationID, machineID) {

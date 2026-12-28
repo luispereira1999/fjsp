@@ -780,6 +780,10 @@ body {
 	text-align: center;
 }
 
+.input--empty:not(:focus) {
+	border-color: var(--worst);
+}
+
 .input--chosen:not(:focus) {
 	background-color: var(--job);
 	border-color: var(--job);
