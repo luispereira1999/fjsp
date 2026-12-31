@@ -1,51 +1,97 @@
-# Flexible Job Shop Problem
-Proposta de escalonamento para a produção de um produto que envolve várias operações e a utilização de várias máquinas, para minimizar o tempo necessário na sua produção.
+<p align="center">
+  <a href="https://luispereiralabs.com/projetos/flexible-job-shop-problem.html"><img src="https://luispereiralabs.com/assets/flexible-job-shop-problem/page-cover.webp" alt="Capa do projeto Flexible Job Shop Problem" width="100%"></a>
+</p>
 
-Imagina que geres uma carpintaria. Tens vários produtos para fazer, cada um com passos que têm de seguir uma ordem, e várias máquinas, umas mais rápidas do que outras. Esta aplicação decide que máquina faz o quê, e quando, para acabar tudo o mais cedo possível.
+<h1 align="center">Flexible Job Shop Problem</h1>
 
-Projeto da unidade curricular Estruturas de Dados Avançadas, do Instituto Politécnico do Cávado e do Ave, em 2022. Foi revisto e ganhou uma interface web em 2026.
+<p align="center">Que máquina faz cada passo, e quando, para acabar tudo o mais cedo possível.</p>
 
-**[Experimentar a demo](https://luispereiralabs.com/projetos/flexible-job-shop-problem/)**
+<p align="center">
+  <a href="https://luispereiralabs.com/projetos/flexible-job-shop-problem/"><img src="https://img.shields.io/badge/Experimentar_a_demo-b31ccf?style=for-the-badge&logo=webassembly&logoColor=white" alt="Experimentar a demo"></a>
+  <a href="https://luispereiralabs.com/projetos/flexible-job-shop-problem.html"><img src="https://img.shields.io/badge/Ver_no_portfolio-392358?style=for-the-badge" alt="Ver no portfolio"></a>
+</p>
 
-[![Plano de produção da carpintaria, com as quatro propostas](https://luispereiralabs.com/assets/flexible-job-shop-problem/melhor-plano.webp)](https://luispereiralabs.com/projetos/flexible-job-shop-problem/)
+<p align="center">
+  <img src="https://img.shields.io/badge/C-392358?logo=c&logoColor=03e9f4" alt="C">
+  <img src="https://img.shields.io/badge/WebAssembly-392358?logo=webassembly&logoColor=03e9f4" alt="WebAssembly">
+  <img src="https://img.shields.io/badge/HTML-392358?logo=html5&logoColor=03e9f4" alt="HTML">
+  <img src="https://img.shields.io/badge/CSS-392358?logo=css&logoColor=03e9f4" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-392358?logo=javascript&logoColor=03e9f4" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Docker-392358?logo=docker&logoColor=03e9f4" alt="Docker">
+</p>
 
+## Sobre o projeto
+
+Imagina que geres uma carpintaria. Tens vários produtos para fazer, cada um com passos que têm de seguir uma ordem, e várias máquinas, umas mais rápidas do que outras. Esta aplicação decide que máquina faz o quê, e quando, para acabares tudo o mais cedo possível.
+
+É um problema de otimização conhecido, o *Flexible Job Shop Problem*. O projeto foi feito em 2022, como aplicação de consola. Foi revisto em 2026, quando ganhou a interface web.
+
+| Ano | 2022, revisto em 2026 |
+| :-- | :-- |
+| **Plataforma** | Web e consola |
+| **Contexto** | Projeto universitário de Estruturas de Dados Avançadas, Licenciatura em Engenharia em Desenvolvimento de Jogos Digitais, Instituto Politécnico do Cávado e do Ave |
+| **Equipa** | Luís Pereira |
+
+## Imagens
+
+<p align="center">
+  <img src="https://luispereiralabs.com/assets/flexible-job-shop-problem/melhor-plano.webp" alt="Plano de produção da carpintaria, com as quatro propostas" width="49%">
+  <img src="https://luispereiralabs.com/assets/flexible-job-shop-problem/mudar-horas.webp" alt="Mudar as horas de cada passo" width="49%">
+  <img src="https://luispereiralabs.com/assets/flexible-job-shop-problem/consola.webp" alt="Aplicação de consola" width="49%">
+  <img src="https://luispereiralabs.com/assets/flexible-job-shop-problem/telemovel.webp" alt="Interface web no telemóvel" width="49%">
+</p>
 
 ## Como funciona
-O código em C usa listas ligadas para os trabalhos, máquinas e operações, uma tabela hash para os tempos de execução e uma matriz (máquinas × tempo) para o plano. A proposta "Por tentativas", que costuma dar o melhor plano, é feita em 3 fases:
+
+O código em C usa listas ligadas para os trabalhos, máquinas e operações, uma tabela hash para os tempos de execução e uma matriz (máquinas × tempo) para o plano.
+
+A proposta "Por tentativas", que costuma dar o melhor plano, é feita em 3 fases:
+
 1. **Ordenar:** começa pelos trabalhos a que falta mais tempo para acabar.
 2. **Escolher:** cada operação vai para a máquina que a acaba mais cedo, mesmo que não seja a mais rápida.
 3. **Melhorar:** troca a ordem de uma operação de cada vez, até 20 000 vezes, e desfaz a troca se o plano ficar mais demorado.
 
-A interface web e a consola comparam esta proposta com outras três, mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
+A aplicação compara esta proposta com outras três, mais simples. Com o exemplo da carpintaria (6 produtos, 6 máquinas, 23 operações):
 
 | Proposta | Como decide | Tempo total |
-|---|---|---|
-| Produto a produto | todas as operações de um produto antes de passar ao seguinte | 37 horas |
-| Sempre a mais rápida | uma operação de cada produto à vez, na máquina mais rápida, mesmo que seja preciso esperar por ela | 26 horas |
-| Primeiro os demorados | fases 1 e 2 | 22 horas |
-| Por tentativas | fases 1, 2 e 3 | 18 horas |
+| :-- | :-- | --: |
+| Produto a produto | Todas as operações de um produto antes de passar ao seguinte | 37 horas |
+| Sempre a mais rápida | Uma operação de cada produto à vez, na máquina mais rápida, mesmo que seja preciso esperar por ela | 26 horas |
+| Primeiro os demorados | Fases 1 e 2 | 22 horas |
+| **Por tentativas** | Fases 1, 2 e 3 | **18 horas** |
 
-O mínimo teórico é de 15 horas. É um limite que nenhum plano consegue bater, e pode não ser possível atingi-lo. O método é uma heurística: dá um bom plano muito depressa, mas não garante o melhor de todos.
+> **Nota:** o mínimo teórico é de 15 horas. É um limite que nenhum plano consegue bater, e pode não ser possível atingi-lo. O método é uma heurística: dá um bom plano muito depressa, mas não garante o melhor de todos.
 
+## Como executar
 
-## Instalação
-Clonar o repositório: ```git clone https://github.com/luispereira1999/fjsp.git```
+Clona o repositório:
+
+```sh
+git clone https://github.com/luispereira1999/fjsp.git
+cd fjsp
+```
 
 ### Interface web
-Só precisa do [Docker](https://www.docker.com/). O código C é compilado para WebAssembly e corre no browser.
-1. ```docker compose up --build```
-2. Abrir http://localhost:8080
 
-Para obter só os ficheiros do site, na pasta ```dist```, e pô-los em qualquer alojamento:\
-```docker build --target site --output dist .```
+Só precisas do [Docker](https://www.docker.com). O código C é compilado para WebAssembly e corre no browser.
+
+```sh
+docker compose up --build
+```
+
+Depois, abre http://localhost:8080.
+
+Para obteres só os ficheiros do site, na pasta `dist`, prontos para qualquer alojamento:
+
+```sh
+docker build --target site --output dist .
+```
 
 ### Aplicação de consola
-Abrir ```fjsp.sln``` no Visual Studio (2022 ou superior).
 
+Abre `fjsp.sln` no Visual Studio 2022 ou superior e executa o projeto.
 
-## Desenvolvimento
-### Estrutura
-As pastas e ficheiros que são utilizados no desenvolvimento do projeto estão estruturados da seguinte maneira:
+## Estrutura
 
 ```
 fjsp.sln
@@ -70,33 +116,13 @@ fjsp/
 web/                  página, estilos e JavaScript
 ```
 
+## Regras do código
 
-### Diretivas
-Orientações e normas para o desenvolvimento do projeto:
-
-**Linguagem C**
-- todo o código deve ser sintaticamente válido e estar corretamente indentado e comentado.
-- todo o código deve ser escrito em inglês, apenas comentários podem ser escritos em português.
-- os nomes das variáveis devem utilizar camel case.
-- todas as funcionalidades introduzidas devem ser testadas.
-
-**Ficheiros**
-- devem conter uma descrição no início do ficheiro.
-
-
-## Documentação
-Para criar a documentação do código é utilizado o [Doxygen](https://www.doxygen.nl/index.html).\
-Para atualizar, coloque os ficheiros na pasta ```docs```.
-
-
-## Contribuições
-Qualquer contribuição é sempre bem-vinda e agradecida (desde reportar erros até adicionar novas funcionalidades).\
-Para contribuir em desenvolvimento, ler por favor as diretivas estabelecidas para o desenvolvimento do mesmo descritas acima para que outros desenvolvedores possam seguir o mesmo padrão.
-
-
-## Criadores
-- Luís Pereira
-
+- O código escreve-se em inglês, com variáveis em *camel case*. Os comentários são em português.
+- Cada ficheiro começa com uma descrição.
+- Todas as funcionalidades novas têm de ser testadas.
+- A documentação da pasta `docs/` é gerada com o [Doxygen](https://www.doxygen.nl).
 
 ## Licença
-Ao contribuir para este projeto, concorda com as políticas da licença MIT.
+
+Código disponível com a licença [MIT](LICENSE).
